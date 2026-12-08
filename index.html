@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche de Révision Intelligente — HSK 1 (150 Mots Complets)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+</head>
+<body>
+
+<header>
+  <h1>CN - HSK1 (150 mots)</h1>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="progress-text" id="progressText">Progression : 0 / 150 mots maîtrisés (0%)</div>
+</header>
+
+<div class="toolbar">
+  <div style="display:inline-flex; background:#f1f5f9; padding:3px; border-radius:10px; border:1.5px solid var(--border); gap:3px;" role="tablist" aria-label="Filtre d'apprentissage">
+    <button class="btn active" id="tabAllWords" style="border:none; border-radius:7px;">∞ Tous</button>
+    <button class="btn" id="tabUnlearnedWords" style="border:none; border-radius:7px;">🎯 À réviser (<span id="unlearnedCountBadge">150</span>)</button>
+  </div>
+  <input type="text" id="searchInput" class="search-box" placeholder="🔍 Rechercher (hanzi, pinyin, français, n°)...">
+  <button class="btn" id="btnHidePinyin">👂 Pinyin</button>
+  <button class="btn" id="btnHideMeaning">📖 Traduction</button>
+  <select id="catFilter" class="btn">
+    <option value="all">📚 Toutes les catégories (150)</option>
+    <option value="pronoun">1. Pronoms (1–15)</option>
+    <option value="number">2. Nombres & Classificateurs (16–30)</option>
+    <option value="adverb">3. Adverbes, Particules & Mots-outils (31–43)</option>
+    <option value="noun">4. Noms par thèmes (44–105)</option>
+    <option value="verb">5. Verbes & Formules de politesse (106–141)</option>
+    <option value="adj">6. Adjectifs (142–150)</option>
+  </select>
+  <button class="btn" id="btnResetProgress">🔄 Réinitialiser coches</button>
+</div>
+
+<div class="container">
+
+  <!-- Schémas Visuels & Cartes Mentales SVG -->
+  <div class="schemas-grid" id="schemasGrid">
+
+    <!-- Schéma 1 : Les 4 Tons du Pinyin -->
+    <div class="schema-card">
+      <h3>🎵 Schéma 1 : Les 4 Tons + Ton Neutre (Clé de la prononciation)</h3>
+      <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="175" rx="8" fill="#f8fafc"/>
+        <!-- Repères de hauteur vocale -->
+        <line x1="40" y1="25" x2="340" y2="25" stroke="#cbd5e1" stroke-dasharray="4"/>
+        <line x1="40" y1="60" x2="340" y2="60" stroke="#cbd5e1" stroke-dasharray="4"/>
+        <line x1="40" y1="95" x2="340" y2="95" stroke="#cbd5e1" stroke-dasharray="4"/>
+        <line x1="40" y1="130" x2="340" y2="130" stroke="#cbd5e1" stroke-dasharray="4"/>
+        <text x="10" y="30" font-size="10" fill="#64748b">Aigu (5)</text>
+        <text x="10" y="80" font-size="10" fill="#64748b">Moyen (3)</text>
+        <text x="10" y="133" font-size="10" fill="#64748b">Grave (1)</text>
+        <!-- 1er ton : bleu -->
+        <line x1="55" y1="28" x2="105" y2="28" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+        <text x="80" y="152" font-size="11" font-weight="bold" text-anchor="middle" fill="#2563eb">1er : mā (妈)</text>
+        <text x="80" y="165" font-size="9" text-anchor="middle" fill="#475569">Haut & plat</text>
+        <!-- 2e ton : vert -->
+        <line x1="125" y1="95" x2="170" y2="28" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+        <text x="148" y="152" font-size="11" font-weight="bold" text-anchor="middle" fill="#059669">2e : má (麻)</text>
+        <text x="148" y="165" font-size="9" text-anchor="middle" fill="#475569">Montant (hein?)</text>
+        <!-- 3e ton : rouge -->
+        <polyline points="190,95 215,130 242,75" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="216" y="152" font-size="11" font-weight="bold" text-anchor="middle" fill="#dc2626">3e : mǎ (马)</text>
+        <text x="216" y="165" font-size="9" text-anchor="middle" fill="#475569">Bas & creusé</text>
+        <!-- 4e ton : jaune -->
+        <line x1="262" y1="28" x2="305" y2="130" stroke="#eab308" stroke-width="4" stroke-linecap="round"/>
+        <text x="284" y="152" font-size="11" font-weight="bold" text-anchor="middle" fill="#ca8a04">4e : mà (骂)</text>
+        <text x="284" y="165" font-size="9" text-anchor="middle" fill="#475569">Descendant sec</text>
+        <!-- Ton neutre (5e ton) : noir -->
+        <circle cx="332" cy="85" r="4.5" fill="#0f172a"/>
+        <text x="332" y="152" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">ma (吗)</text>
+        <text x="332" y="165" font-size="9" text-anchor="middle" fill="#475569">Court/léger</text>
+      </svg>
+    </div>
+
+    <!-- Schéma 2 : Repères Spatiaux -->
+    <div class="schema-card">
+      <h3>🧭 Schéma 2 : Axe de l'Espace (51–55)</h3>
+      <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="175" rx="8" fill="#f0f9ff"/>
+        <!-- Espace -->
+        <text x="180" y="20" font-size="11" font-weight="bold" text-anchor="middle" fill="#0369a1">ESPACE (方位词)</text>
+        <rect x="130" y="63" width="100" height="46" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+        <text x="180" y="90" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0c4a6e">里面 lǐmiàn</text>
+        <text x="180" y="43" font-size="11" font-weight="bold" text-anchor="middle" fill="#0284c7">上 shàng (haut / sur)</text>
+        <text x="180" y="132" font-size="11" font-weight="bold" text-anchor="middle" fill="#0284c7">下 xià (bas / sous)</text>
+        <text x="68" y="84" font-size="11" font-weight="bold" text-anchor="middle" fill="#0284c7">前面 (devant)</text>
+        <text x="68" y="98" font-size="9.5" text-anchor="middle" fill="#334155">qiánmiàn</text>
+        <text x="292" y="84" font-size="11" font-weight="bold" text-anchor="middle" fill="#0284c7">后面 (derrière)</text>
+        <text x="292" y="98" font-size="9.5" text-anchor="middle" fill="#334155">hòumiàn</text>
+        <text x="180" y="160" font-size="10" text-anchor="middle" fill="#0369a1">Ex: 桌子上面 (sur la table) • 饭店前面 (devant le restaurant)</text>
+      </svg>
+    </div>
+
+    <!-- Schéma 3 : Structure de la Phrase & Liens Logiques -->
+    <div class="schema-card">
+      <h3>⚙️ Schéma 3 : Syntaxe & Liens Logiques (Sujet + Temps + Lieu + Verbe)</h3>
+      <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="175" rx="8" fill="#f5f3ff"/>
+        <text x="180" y="20" font-size="11" font-weight="bold" text-anchor="middle" fill="#5b21b6">ORDRE D'OR DE LA PHRASE CHINOISE</text>
+
+        <!-- Blocs syntaxiques -->
+        <rect x="12" y="34" width="56" height="42" rx="6" fill="#2563eb"/>
+        <text x="40" y="52" font-size="10" font-weight="bold" text-anchor="middle" fill="white">Sujet</text>
+        <text x="40" y="66" font-size="9" text-anchor="middle" fill="#dbeafe">我 wǒ</text>
+
+        <text x="75" y="59" font-size="12" font-weight="bold" fill="#7c3aed">+</text>
+
+        <rect x="84" y="34" width="64" height="42" rx="6" fill="#d97706"/>
+        <text x="116" y="52" font-size="10" font-weight="bold" text-anchor="middle" fill="white">Temps</text>
+        <text x="116" y="66" font-size="9" text-anchor="middle" fill="#fef3c7">今天 jīntiān</text>
+
+        <text x="155" y="59" font-size="12" font-weight="bold" fill="#7c3aed">+</text>
+
+        <rect x="164" y="34" width="84" height="42" rx="6" fill="#059669"/>
+        <text x="206" y="52" font-size="10" font-weight="bold" text-anchor="middle" fill="white">在 + Lieu</text>
+        <text x="206" y="66" font-size="9" text-anchor="middle" fill="#d1fae5">在学校 zài xuéxiào</text>
+
+        <text x="255" y="59" font-size="12" font-weight="bold" fill="#7c3aed">+</text>
+
+        <rect x="264" y="34" width="84" height="42" rx="6" fill="#dc2626"/>
+        <text x="306" y="52" font-size="10" font-weight="bold" text-anchor="middle" fill="white">Verbe + Obj</text>
+        <text x="306" y="66" font-size="9" text-anchor="middle" fill="#fee2e2">学习汉语</text>
+
+        <!-- 4 Particules Auxiliaires (39-42) -->
+        <text x="180" y="96" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#4c1d95">Les 4 Auxiliaires Clés (N° 39–42) :</text>
+        <rect x="12" y="104" width="80" height="58" rx="5" fill="white" stroke="#c4b5fd"/>
+        <text x="52" y="121" font-size="13" font-weight="bold" text-anchor="middle" fill="#6d28d9">的 de</text>
+        <text x="52" y="136" font-size="8.5" text-anchor="middle" fill="#334155">Possession / Qualité</text>
+        <text x="52" y="150" font-size="8.5" text-anchor="middle" fill="#6d28d9">我的书 (mon livre)</text>
+
+        <rect x="98" y="104" width="80" height="58" rx="5" fill="white" stroke="#c4b5fd"/>
+        <text x="138" y="121" font-size="13" font-weight="bold" text-anchor="middle" fill="#6d28d9">了 le</text>
+        <text x="138" y="136" font-size="8.5" text-anchor="middle" fill="#334155">Action accomplie /</text>
+        <text x="138" y="150" font-size="8.5" text-anchor="middle" fill="#6d28d9">changement d'état</text>
+
+        <rect x="184" y="104" width="80" height="58" rx="5" fill="white" stroke="#c4b5fd"/>
+        <text x="224" y="121" font-size="13" font-weight="bold" text-anchor="middle" fill="#6d28d9">吗 ma</text>
+        <text x="224" y="136" font-size="8.5" text-anchor="middle" fill="#334155">Question fermée</text>
+        <text x="224" y="150" font-size="8.5" text-anchor="middle" fill="#6d28d9">(Oui / Non) en fin</text>
+
+        <rect x="270" y="104" width="78" height="58" rx="5" fill="white" stroke="#c4b5fd"/>
+        <text x="309" y="121" font-size="13" font-weight="bold" text-anchor="middle" fill="#6d28d9">呢 ne</text>
+        <text x="309" y="136" font-size="8.5" text-anchor="middle" fill="#334155">« Et toi ? » /</text>
+        <text x="309" y="150" font-size="8.5" text-anchor="middle" fill="#6d28d9">« Où est... ? »</text>
+      </svg>
+    </div>
+
+  </div>
+
+  <!-- Conteneur dynamique des 150 mots -->
+
+  <!-- Légende du surlignage par ton (Section Vocabulaire) -->
+  <div class="tone-legend">
+    <span style="width:100%; text-align:center; font-size:0.82rem; color:#475569; margin-bottom:0.2rem;">🖌️ <em>Astuce : Cliquez sur n'importe quel caractère chinois ci-dessous pour afficher son tracé calligraphique animé et son étymologie.</em></span>
+    <span>🎨 <strong>Code couleur des tons (Vocabulaire) :</strong></span>
+    <span class="tone-legend-item"><span class="tone-dot tone-1">1er ton (ā)</span> Bleu</span>
+    <span class="tone-legend-item"><span class="tone-dot tone-2">2e ton (á)</span> Vert</span>
+    <span class="tone-legend-item"><span class="tone-dot tone-3">3e ton (ǎ)</span> Rouge</span>
+    <span class="tone-legend-item"><span class="tone-dot tone-4">4e ton (à)</span> Jaune</span>
+    <span class="tone-legend-item"><span class="tone-dot tone-5">5e ton / neutre (a)</span> Sans surlignage</span>
+  </div>
+
+  <div id="emptyUnlearnedMsg" style="display:none; background:#ecfdf5; border:1.5px solid #6ee7b7; color:#065f46; padding:1.4rem; border-radius:12px; text-align:center; margin-bottom:1.8rem; font-weight:600;">
+    🎉 Bravo ! Tous les mots affichés sont déjà cochés comme connus.
+  </div>
+  <div id="vocabularyContainer"></div>
+
+  <!-- Section Histoire Intégrative HSK 1 -->
+  <section class="story-section" id="storySection">
+    <div class="story-header">
+      <h2>📖 Histoire de Synthèse : « Une journée à Pékin » (北京的一天)</h2>
+      <div class="story-controls">
+        <button class="story-btn" id="btnStoryPinyin">👂 Pinyin</button>
+        <button class="story-btn" id="btnStoryTranslation">📖 Traduction</button>
+      </div>
+    </div>
+    <div class="story-intro">
+      🎯 <strong>Objectif mémorisation en contexte :</strong> Ce récit court mobilise plus de <strong>115 mots distincts du HSK 1</strong> dans une progression chronologique naturelle. <br>👆 <strong>Nouveau : Cliquez sur n'importe quel mot ou caractère chinois</strong> dans le texte ci-dessous pour afficher instantanément son <em>pinyin</em> et sa traduction !
+    </div>
+
+    <div class="story-body">
+      <!-- Histoire 1 -->
+      <div class="story-paragraph">
+        <span class="story-tag">1. Présentation & Famille (Pronoms, Nombres, Famille, Adjectifs)</span>
+        <div class="story-hsk2-inline">
+          <h4>📜 Fiche d'aide (Mots HSK 2 - Histoire 1)</h4>
+          <ul>
+            <li><strong>忙</strong> (máng) : occupé(e)</li>
+            <li><strong>但是</strong> (dànshì) : mais, cependant</li>
+          </ul>
+        </div>
+        <div class="story-zh">你好！我叫王明，今年二十二岁。我是中国人，现在住在北京。我家有四个人：爸爸、妈妈、一个女儿和我。我爸爸是医生，在医院工作；我妈妈是老师，在学校工作。他们都很<span class="story-word hsk2-word" data-word="忙">忙</span>，<span class="story-word hsk2-word" data-word="但是">但是</span>都很高兴。我有一只小猫和一只大狗，它们都很漂亮！</div>
+        <div class="story-py">Nǐ hǎo! Wǒ jiào Wáng Míng, jīnnián èrshí-èr suì. Wǒ shì Zhōngguórén, xiànzài zhù zài Běijīng. Wǒ jiā yǒu sì gè rén: bàba, māma, yī gè nǚ'ér hé wǒ. Wǒ bàba shì yīshēng, zài yīyuàn gōngzuò; wǒ māma shì lǎoshī, zài xuéxiào gōngzuò. Tāmen dōu hěn máng, dànshì dōu hěn gāoxìng. Wǒ yǒu yī zhī xiǎo māo hé yī zhī dà gǒu, tāmen dōu hěn piàoliang!</div>
+        <div class="story-fr">Bonjour ! Je m'appelle Wang Ming, j'ai 22 ans cette année. Je suis Chinois et j'habite maintenant à Pékin. Il y a quatre personnes dans ma famille : papa, maman, une fille (ma sœur) et moi. Mon père est médecin et travaille à l'hôpital ; ma mère est professeure et travaille à l'école. Ils sont tous très occupés, mais tous très heureux. J'ai un petit chat et un grand chien, ils sont tous les deux très jolis !</div>
+      </div>
+
+      <!-- Histoire 2 -->
+      <div class="story-paragraph">
+        <span class="story-tag">2. Le Matin à l'École (Temps, Études, Lieux, Verbes de perception)</span>
+        <div class="story-hsk2-inline">
+          <h4>📜 Fiche d'aide (Mots HSK 2 - Histoire 2)</h4>
+          <ul>
+            <li><strong>还</strong> (hái) : encore, aussi</li>
+            <li><strong>也</strong> (yě) : aussi, également</li>
+            <li><strong>新</strong> (xīn) : nouveau / nouvelle</li>
+            <li><strong>一起</strong> (yīqǐ) : ensemble</li>
+          </ul>
+        </div>
+        <div class="story-zh">今天是九月十号，星期三。昨天天气很冷，<span class="story-word hsk2-word" data-word="还">还</span>下雨了；今天不冷<span class="story-word hsk2-word" data-word="也">也</span>不热，天气太好了！上午八点十分，我去学校学习汉语。在学校里，我认识了几个<span class="story-word hsk2-word" data-word="新">新</span>同学。我们<span class="story-word hsk2-word" data-word="一起">一起</span>看书、听老师说话、读汉字，<span class="story-word hsk2-word" data-word="还">还</span>写了很多字。桌子上面有我的三本书和一个杯子，椅子后面是我的电脑。</div>
+        <div class="story-py">Jīntiān shì jiǔ yuè shí hào, xīngqīsān. Zuótiān tiānqì hěn lěng, hái xiàyǔ le; jīntiān bù lěng yě bú rè, tiānqì tài hǎo le! Shàngwǔ bā diǎn shí fēn, wǒ qù xuéxiào xuéxí Hànyǔ. Zài xuéxiào lǐ, wǒ rènshi le jǐ gè xīn tóngxué. Wǒmen yīqǐ kàn shū, tīng lǎoshī shuōhuà, dú Hànzì, hái xiě le hěn duō zì. Zhuōzi shàngmiàn yǒu wǒ de sān běn shū hé yī gè bēizi, yǐzi hòumiàn shì wǒ de diànnǎo.</div>
+        <div class="story-fr">Aujourd'hui, nous sommes le mercredi 10 septembre. Hier, il faisait très froid et il a plu ; aujourd'hui, il ne fait ni froid ni chaud, le temps est magnifique ! À 8h10 du matin, je vais à l'école étudier le chinois. À l'école, j'ai fait la connaissance de quelques nouveaux camarades. Ensemble, nous lisons des livres, écoutons le professeur parler, lisons à voix haute et écrivons beaucoup de caractères. Sur la table, il y a mes trois livres et une tasse ; derrière la chaise se trouve mon ordinateur.</div>
+      </div>
+
+      <!-- Histoire 3 -->
+      <div class="story-paragraph">
+        <span class="story-tag">3. Midi au Restaurant & Appel Téléphonique (Nourriture, Politesse, Interrogatifs)</span>
+        <div class="story-hsk2-inline">
+          <h4>📜 Fiche d'aide (Mots HSK 2 - Histoire 3)</h4>
+          <ul>
+            <li><strong>一起</strong> (yīqǐ) : ensemble</li>
+            <li><strong>问</strong> (wèn) : demander</li>
+            <li><strong>还是</strong> (háishi) : ou bien</li>
+            <li><strong>手机</strong> (shǒujī) : téléphone portable</li>
+          </ul>
+        </div>
+        <div class="story-zh">中午十二点，我和好朋友李小姐<span class="story-word hsk2-word" data-word="一起">一起</span>去饭店吃饭。饭店前面有一辆出租车，里面人很多。李小姐<span class="story-word hsk2-word" data-word="问">问</span>我：「你想吃什么菜？喝茶<span class="story-word hsk2-word" data-word="还是">还是</span>喝水？」我说：「我想吃米饭和一点儿水果，还想喝茶。你呢？」她喜欢吃苹果。吃饭的时候，我的<span class="story-word hsk2-word" data-word="手机">手机</span>响了。我接起电话说：「喂，你好！请问你是谁？」原来是爸爸打电话来！他说下午六点他会回家做饭。</div>
+        <div class="story-py">Zhōngwǔ shí'èr diǎn, wǒ hé hǎo péngyou Lǐ xiǎojiě yīqǐ qù fàndiàn chīfàn. Fàndiàn qiánmiàn yǒu yī liàng chūzūchē, lǐmiàn rén hěn duō. Lǐ xiǎojiě wèn wǒ: « Nǐ xiǎng chī shénme cài? Hē chá háishi hē shuǐ? » Wǒ shuō: « Wǒ xiǎng chī mǐfàn hé yīdiǎnr shuǐguǒ, hái xiǎng hē chá. Nǐ ne? » Tā xǐhuan chī píngguǒ. Chīfàn de shíhou, wǒ de shǒujī xiǎng le. Wǒ jiēqǐ diànhuà shuō: « Wèi, nǐ hǎo! Qǐngwèn nǐ shì shéi? » Yuánlái shì bàba dǎ diànhuà lái! Tā shuō xiàwǔ liù diǎn tā huì huí jiā zuòfàn.</div>
+        <div class="story-fr">À midi pile, mon amie Mademoiselle Li et moi allons ensemble au restaurant pour manger. Devant le restaurant il y a un taxi, et à l'intérieur il y a beaucoup de monde. Mademoiselle Li me demande : « Quel plat veux-tu manger ? Bois-tu du thé ou de l'eau ? » Je dis : « Je veux manger du riz et un peu de fruits, et je veux aussi boire du thé. Et toi ? » Elle aime manger des pommes. Pendant le repas, mon téléphone sonne. Je décroche et dis : « Allô, bonjour ! Qui est à l'appareil s'il vous plaît ? » C'était papa qui téléphonait ! Il dit qu'à 18h il rentrera à la maison cuisiner.</div>
+      </div>
+
+      <!-- Histoire 4 -->
+      <div class="story-paragraph">
+        <span class="story-tag">4. L'Après-midi & Le Soir (Achats, Argent, Capacités 能/会, Futur 明天)</span>
+        <div class="story-hsk2-inline">
+          <h4>📜 Fiche d'aide (Mots HSK 2 - Histoire 4)</h4>
+          <ul>
+            <li><strong>商店</strong> (shāngdiàn) : magasin, boutique</li>
+            <li><strong>服务员</strong> (fúwùyuán) : serveur, vendeur</li>
+            <li><strong>件</strong> (jiàn) : classificateur pour vêtements</li>
+            <li><strong>对</strong> (duì) : envers, à (préposition)</li>
+            <li><strong>要</strong> (yào) : vouloir / futur proche / devoir</li>
+            <li><strong>因为</strong> (yīnwèi) : parce que</li>
+            <li><strong>还</strong> (hái) : encore, aussi</li>
+            <li><strong>晚上</strong> (wǎnshang) : soir, soirée</li>
+          </ul>
+        </div>
+        <div class="story-zh">下午三点，我们去<span class="story-word hsk2-word" data-word="商店">商店</span>买东西。我看见一件衣服，问<span class="story-word hsk2-word" data-word="服务员">服务员</span>：「这件衣服多少钱？」他说：「九十五块钱。」我买了那件衣服，又买了一些水果。我对他说：「谢谢！」他说：「不客气，再见！」回到家，我能坐下来看电视和电影了。明天上午，王先生<span class="story-word hsk2-word" data-word="要">要</span>去飞机场坐飞机去上海工作，我没有去，<span class="story-word hsk2-word" data-word="因为">因为</span>明天我还要去学校呢！<span class="story-word hsk2-word" data-word="晚上">晚上</span>十一点，我睡觉了。</div>
+        <div class="story-py">Xiàwǔ sān diǎn, wǒmen qù shāngdiàn mǎi dōngxi. Wǒ kànjiàn yī jiàn yīfu, wèn fúwùyuán: « Zhè jiàn yīfu duōshǎo qián? » Tā shuō: « Jiǔshí-wǔ kuài qián. » Wǒ mǎi le nà jiàn yīfu, yòu mǎi le yīxiē shuǐguǒ. Wǒ duì tā shuō: « Xièxie! » Tā shuō: « Bú kèqi, zàijiàn! » Huídào jiā, wǒ néng zuò xiàlái kàn diànshì hé diànyǐng le. Míngtiān shàngwǔ, Wáng xiānsheng yào qù fēijīchǎng zuò fēijī qù Shànghǎi gōngzuò, wǒ méiyǒu qù, yīnwèi míngtiān wǒ hái yào qù xuéxiào ne! Wǎnshang shíyī diǎn, wǒ shuìjiào le.</div>
+        <div class="story-fr">À 15h, nous allons au magasin faire des achats. J'aperçois un vêtement et demande au vendeur : « Combien coûte ce vêtement ? » Il répond : « 95 yuans. » J'ai acheté ce vêtement, et j'ai aussi acheté quelques fruits. Je lui dis : « Merci ! » Il répond : « De rien, au revoir ! » De retour à la maison, je peux enfin m'asseoir pour regarder la télévision et un film. Demain matin, Monsieur Wang va prendre l'avion pour aller travailler à Shanghai ; je n'y vais pas, car demain je dois encore aller à l'école ! À 23h le soir, je vais dormir.</div>
+      </div>
+    </div>
+
+    <div class="story-quiz">
+      <h3>🧩 Mini-Quiz de Compréhension (Survolez les zones floutées pour vérifier)</h3>
+      <ol>
+        <li>王明几岁？他在哪儿工作或学习？ → <span class="quiz-ans">他二十二岁，在学校学习汉语。(Il a 22 ans et étudie le chinois à l'école.)</span></li>
+        <li>昨天天气怎么样？今天呢？ → <span class="quiz-ans">昨天很冷，还下雨了；今天不冷也不热，很好。(Hier froid et pluie ; aujourd'hui ni froid ni chaud, très beau.)</span></li>
+        <li>那件衣服多少钱？ → <span class="quiz-ans">九十五块钱。(95 yuans.)</span></li>
+        <li>王先生明天怎么去上海？ → <span class="quiz-ans">他坐飞机去。(Il y va en avion.)</span></li>
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- Modale d'inspection d'un caractère chinois (Tracé calligraphique, Étymologie, Mnémotechnique) -->
+  <div class="char-modal-backdrop" id="charModalBackdrop">
+    <div class="char-modal" role="dialog" aria-modal="true" aria-labelledby="modalCharTitle">
+      <div class="char-modal-header">
+        <div class="char-modal-title-group">
+          <span class="char-modal-big" id="modalCharTitle">汉</span>
+          <span class="char-modal-py" id="modalCharPy">hàn</span>
+          <span class="char-modal-tone-pill" id="modalCharTone">4e ton (descendant)</span>
+        </div>
+        <button class="char-modal-close" id="charModalClose" title="Fermer">✕</button>
+      </div>
+      <div class="char-modal-body">
+        <div class="char-top-grid">
+          <div class="stroke-panel">
+            <div class="stroke-panel-label">🖌️ Ordre &amp; Épaisseur Calligraphique</div>
+            <div class="tian-zige-box" id="tianZigeBox"></div>
+            <div class="stroke-controls">
+              <button class="stroke-btn primary" id="btnReplayStrokes">▶ Rejouer</button>
+              <button class="stroke-btn" id="btnStepStroke">+1 Trait</button>
+            </div>
+            <div class="stroke-counter" id="strokeCounter">Chargement du tracé...</div>
+          </div>
+          <div class="etymology-panel">
+            <div>
+              <h4>📜 Définition &amp; Étymologie</h4>
+              <div class="etymology-def" id="modalCharDef"></div>
+              <p class="etymology-text" id="modalCharEtym" style="margin-top:0.45rem;"></p>
+            </div>
+            <div class="etymology-usage" id="modalCharUsage"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="word-popover" id="wordPopover" role="tooltip">
+    <div class="word-popover-header">
+      <span class="word-popover-zh" id="popZh"></span>
+      <span class="word-popover-py" id="popPy"></span>
+    </div>
+    <div class="word-popover-fr" id="popFr"></div>
+    <div class="word-popover-badge" id="popTag"></div>
+  </div>
+
+
+</div>
+
+<script src="data/characters.js"></script>
+<script src="data/storyLexiconOverrides.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
