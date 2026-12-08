@@ -23,7 +23,10 @@ data/
   cliquables en sont dérivés automatiquement.
 - **Séparation données / logique / interface** : les données vivent dans `data/`,
   les fonctions pures (tons, pinyin, tokenisation, filtre) sont séparées du rendu
-  DOM.
+  DOM. Les cartes sont rendues via un `<template>` cloné (aucune donnée injectée
+  non échappée).
+- **Configuration centralisée** : `CONFIG` (dans `app.js`) porte le niveau
+  (`level`) et la clé de stockage ; le titre de page en est dérivé.
 - **Persistance** : `localStorage` clé `hsk1_learned_v1` (lecture/sauvegarde
   protégées, tolère un stockage corrompu ou indisponible).
 
