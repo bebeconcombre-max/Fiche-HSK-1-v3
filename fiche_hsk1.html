@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche de Révision Intelligente — HSK 1 (150 Mots Complets)</title>
+<style>
+  /* ============================================================
+     1. VARIABLES
+     ============================================================ */
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #dc2626;
+    --pronoun: #2563eb;
+    --pronoun-bg: #eff6ff;
+    --number: #059669;
+    --number-bg: #ecfdf5;
+    --adverb: #7c3aed;
+    --adverb-bg: #f5f3ff;
+    --noun: #0284c7;
+    --noun-bg: #f0f9ff;
+    --verb: #ea580c;
+    --verb-bg: #fff7ed;
+    --adj: #db2777;
+    --adj-bg: #fdf2f8;
+  }
+
+  /* ============================================================
+     2. STRUCTURE (base, en-tête, barre d'outils, conteneur, progression)
+     ============================================================ */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 4rem;
+  }
+
+  header {
+    background: linear-gradient(135deg, #991b1b 0%, #dc2626 55%, #b45309 100%);
+    color: white;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  header h1 {
+    font-size: 1.9rem;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.02em;
+  }
+
+  .toolbar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 0.9rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 1.5rem auto;
+    padding: 0 1.2rem;
+  }
+
+  .progress-wrap {
+    max-width: 500px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.25);
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: #fde047;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .progress-text {
+    font-size: 0.82rem;
+    margin-top: 0.35rem;
+    font-weight: 600;
+  }
+
+  /* ============================================================
+     3. COMPOSANTS
+     ============================================================ */
+
+  /* --- Boutons & recherche --- */
+  .search-box {
+    padding: 0.5rem 0.9rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    min-width: 240px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box:focus { border-color: var(--primary); }
+
+  .btn {
+    padding: 0.5rem 0.9rem;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+  .btn:hover { background: #e2e8f0; }
+  .btn.active,
+  .story-btn.active {
+    background: repeating-linear-gradient(45deg, #fee2e2, #fee2e2 6px, #fecaca 6px, #fecaca 12px) !important;
+    font-weight: 700;
+  }
+
+  /* --- Palette par catégorie : chaque .cat-* déclare ses variables une seule fois --- */
+  .cat-pronoun { --cat: var(--pronoun); --cat-bg: var(--pronoun-bg); --cat-border: #bfdbfe; --cat-dark: #1e3a8a; }
+  .cat-number  { --cat: var(--number);  --cat-bg: var(--number-bg);  --cat-border: #a7f3d0; --cat-dark: #064e3b; }
+  .cat-adverb  { --cat: var(--adverb);  --cat-bg: var(--adverb-bg);  --cat-border: #ddd6fe; --cat-dark: #4c1d95; }
+  .cat-noun    { --cat: var(--noun);    --cat-bg: var(--noun-bg);    --cat-border: #bae6fd; --cat-dark: #0c4a6e; }
+  .cat-verb    { --cat: var(--verb);    --cat-bg: var(--verb-bg);    --cat-border: #fed7aa; --cat-dark: #7c2d12; }
+  .cat-adj     { --cat: var(--adj);     --cat-bg: var(--adj-bg);     --cat-border: #fbcfe8; --cat-dark: #831843; }
+
+  /* --- Schémas visuels & cartes mentales SVG --- */
+  .schemas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin-bottom: 2.2rem;
+    align-items: stretch;
+  }
+
+  .schema-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .schema-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+    color: var(--text);
+    border-bottom: 2px solid var(--bg);
+    padding-bottom: 0.4rem;
+    min-height: 3.1rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .schema-card svg {
+    width: 100%;
+    height: 175px;
+    display: block;
+  }
+
+  /* --- Sections de catégories --- */
+  .category-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+  }
+
+  .category-header {
+    padding: 1rem 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: var(--cat-bg);
+    color: var(--cat);
+  }
+
+  .category-header h2 {
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .badge-count {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-weight: 700;
+    background: var(--cat);
+    color: white;
+  }
+
+  .logic-note {
+    padding: 0.8rem 1.4rem;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border);
+    background: #fafafa;
+  }
+
+  .sub-group-title {
+    padding: 0.6rem 1.4rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    background: #f1f5f9;
+    border-bottom: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+  }
+
+  /* --- Cartes de mots --- */
+  .words-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 0.85rem;
+    padding: 1.2rem;
+  }
+
+  .word-card {
+    border: 1.5px solid var(--border);
+    border-top: 3px solid var(--cat);
+    border-radius: 10px;
+    padding: 0.85rem;
+    background: white;
+    position: relative;
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .word-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.07);
+  }
+
+  .word-card.learned {
+    opacity: 0.55;
+    background: #f8fafc;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.3rem;
+  }
+
+  .word-num {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: #f1f5f9;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+  }
+
+  .check-learned {
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+    accent-color: #059669;
+  }
+
+  .hanzi {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.25;
+    margin: 0.15rem 0;
+  }
+
+  .pinyin {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 0.35rem;
+  }
+
+  .meaning {
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .meaning-en {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .mnemonic {
+    margin-top: 0.55rem;
+    padding-top: 0.45rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.78rem;
+    color: #334155;
+  }
+
+  /* --- Phrases d'exemple assorties à la couleur de la catégorie --- */
+  .cat-examples-box {
+    margin: 1rem 1.4rem;
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--cat-bg);
+    border-color: var(--cat-border);
+    color: var(--cat-dark);
+  }
+  .cat-examples-box h3 {
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+    color: var(--cat);
+  }
+  .cat-examples-box ul {
+    list-style: none;
+    margin-left: 0.2rem;
+    font-size: 0.92rem;
+  }
+  .cat-examples-box li {
+    margin-bottom: 0.45rem;
+  }
+  .cat-examples-box li.ex-hit {
+    background: rgba(250, 204, 21, 0.38);
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    margin-left: -0.4rem;
+  }
+  .ex-num-label {
+    font-weight: 700;
+    margin-right: 0.35rem;
+  }
+  .ex-zh-bold {
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  /* --- Fiche d'aide HSK 2 (récits) --- */
+  .story-hsk2-inline {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.7rem;
+    font-size: 0.88rem;
+    color: #1e3a8a;
+  }
+  .story-hsk2-inline h4 {
+    font-size: 0.9rem;
+    color: #1e40af;
+    margin-bottom: 0.35rem;
+  }
+  .story-hsk2-inline ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+  }
+
+  /* --- Histoire de synthèse --- */
+  .story-section {
+    background: var(--card);
+    border: 2px solid #dc2626;
+    border-radius: 14px;
+    margin-top: 2.5rem;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(220, 38, 38, 0.08);
+  }
+  .story-header {
+    background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+    color: white;
+    padding: 1.1rem 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .story-header h2 {
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .story-controls {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .story-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .story-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .story-intro {
+    padding: 0.85rem 1.4rem;
+    background: #fef2f2;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: #7f1d1d;
+  }
+  .story-body {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+  .story-paragraph {
+    background: #f8fafc;
+    border-left: 4px solid #d97706;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+  }
+  .story-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #b45309;
+    background: #fef3c7;
+    padding: 0.15rem 0.55rem;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+  }
+  .story-zh {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 0.35rem;
+  }
+  .story-py {
+    font-size: 0.95rem;
+    color: #dc2626;
+    font-weight: 500;
+    margin-bottom: 0.45rem;
+    transition: filter 0.2s;
+  }
+  .story-fr {
+    font-size: 0.92rem;
+    color: #334155;
+    border-top: 1px dashed #cbd5e1;
+    padding-top: 0.45rem;
+    transition: filter 0.2s;
+  }
+
+  /* --- Mini-quiz --- */
+  .story-quiz {
+    margin: 0 1.4rem 1.4rem;
+    padding: 1rem 1.2rem;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+  }
+  .story-quiz h3 {
+    font-size: 1rem;
+    color: #1e40af;
+    margin-bottom: 0.6rem;
+  }
+  .story-quiz ol {
+    margin-left: 1.3rem;
+    font-size: 0.9rem;
+    color: #1e3a8a;
+  }
+  .story-quiz li { margin-bottom: 0.4rem; }
+  .quiz-ans {
+    display: inline-block;
+    background: #dbeafe;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-weight: 600;
+    filter: blur(4px);
+    cursor: pointer;
+    transition: filter 0.2s;
+  }
+  .quiz-ans:hover { filter: none; }
+
+  /* --- Mots cliquables de l'histoire (pinyin & traduction au clic) --- */
+  .story-word {
+    cursor: pointer;
+    border-bottom: 1.5px dotted #94a3b8;
+    border-radius: 4px;
+    padding: 0 2px;
+    margin: 0 1px;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    display: inline-block;
+  }
+  .story-word:hover {
+    background-color: #fef3c7;
+    border-bottom-color: #d97706;
+  }
+  .story-word.active-word {
+    background-color: #dc2626;
+    color: #ffffff;
+    border-bottom-color: #991b1b;
+  }
+  .story-word.hsk2-word {
+    background-color: #dbeafe;
+    color: #1e3a8a;
+    border-bottom-color: #2563eb;
+  }
+
+  /* --- Popover de mot (fixed) --- */
+  .word-popover {
+    position: fixed;
+    z-index: 9999;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 0.65rem 0.9rem;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+    border: 1px solid #334155;
+    min-width: 170px;
+    max-width: 280px;
+    pointer-events: auto;
+    display: none;
+    animation: popIn 0.14s ease-out;
+  }
+  .word-popover-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 0.3rem;
+    margin-bottom: 0.35rem;
+  }
+  .word-popover-zh {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fde047;
+  }
+  .word-popover-py {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fca5a5;
+  }
+  .word-popover-fr {
+    font-size: 0.88rem;
+    color: #f8fafc;
+    line-height: 1.35;
+  }
+  .word-popover-badge {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.7rem;
+    background: #1e293b;
+    color: #93c5fd;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+  }
+
+  /* --- Surlignage des tons dans le vocabulaire --- */
+  .tone-char {
+    display: inline-block;
+    padding: 0 4px;
+    margin: 0 1px;
+    border-radius: 6px;
+    line-height: 1.2;
+  }
+  .tone-1 { background-color: #dbeafe; color: #1e3a8a; } /* 1er ton : bleu */
+  .tone-2 { background-color: #dcfce7; color: #14532d; } /* 2e ton : vert */
+  .tone-3 { background-color: #fee2e2; color: #7f1d1d; } /* 3e ton : rouge */
+  .tone-4 { background-color: #fef08a; color: #713f12; } /* 4e ton : jaune */
+  .tone-5 { background-color: transparent; color: inherit; } /* 5e ton (neutre) : sans surlignage */
+
+  .tone-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .tone-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+  }
+  .tone-dot {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border-radius: 5px;
+    font-weight: 700;
+  }
+
+  /* --- Caractères cliquables des cartes de vocabulaire --- */
+  .vocab-char {
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    position: relative;
+  }
+  .vocab-char:hover {
+    transform: translateY(-2px) scale(1.06);
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+    z-index: 2;
+  }
+  .vocab-char::after {
+    content: '';
+    position: absolute;
+    bottom: 1px;
+    left: 20%;
+    right: 20%;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.35;
+    border-radius: 2px;
+  }
+
+  /* --- Modale d'inspection d'un caractère (tracé calligraphique + étymologie) --- */
+  .char-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(3px);
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fadeInBackdrop 0.16s ease-out;
+  }
+  .char-modal-backdrop.open {
+    display: flex;
+  }
+  .char-modal {
+    background: #ffffff;
+    border-radius: 16px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 50px rgba(15, 23, 42, 0.32);
+    border: 1px solid #e2e8f0;
+    animation: modalSlideUp 0.18s ease-out;
+  }
+  .char-modal-header {
+    background: linear-gradient(135deg, #991b1b 0%, #dc2626 65%, #b45309 100%);
+    color: white;
+    padding: 1rem 1.35rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .char-modal-title-group {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .char-modal-big {
+    font-size: 2.3rem;
+    font-weight: 800;
+    line-height: 1;
+    font-family: "KaiTi", "STKaiti", "BiauKai", "DFKai-SB", "Noto Serif CJK SC", "Songti SC", serif;
+  }
+  .char-modal-py {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fde047;
+  }
+  .char-modal-tone-pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+  }
+  .char-modal-close {
+    background: rgba(255,255,255,0.18);
+    border: none;
+    color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: 1.25rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+  .char-modal-close:hover {
+    background: rgba(255,255,255,0.32);
+  }
+  .char-modal-body {
+    padding: 1.25rem 1.35rem 1.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+  .char-top-grid {
+    display: grid;
+    grid-template-columns: 225px 1fr;
+    gap: 1.1rem;
+    align-items: stretch;
+  }
+  .stroke-panel {
+    background: #fffbeb;
+    border: 1.5px solid #fcd34d;
+    border-radius: 12px;
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .stroke-panel-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #92400e;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+  .tian-zige-box {
+    width: 176px;
+    height: 176px;
+    background: #ffffff;
+    border: 2px solid #dc2626;
+    border-radius: 8px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 12px rgba(220, 38, 38, 0.06);
+  }
+  .stroke-controls {
+    display: flex;
+    gap: 0.45rem;
+    margin-top: 0.6rem;
+    width: 100%;
+    justify-content: center;
+  }
+  .stroke-btn {
+    padding: 0.32rem 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #d97706;
+    background: white;
+    color: #92400e;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .stroke-btn:hover {
+    background: #fef3c7;
+  }
+  .stroke-btn.primary {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: white;
+  }
+  .stroke-btn.primary:hover {
+    background: #b91c1c;
+  }
+  .stroke-counter {
+    font-size: 0.76rem;
+    color: #78350f;
+    margin-top: 0.35rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .etymology-panel {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+  .etymology-panel h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #0369a1;
+    margin-bottom: 0.2rem;
+  }
+  .etymology-def {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .etymology-text {
+    font-size: 0.9rem;
+    color: #334155;
+    line-height: 1.5;
+  }
+  .etymology-usage {
+    font-size: 0.83rem;
+    color: #475569;
+    background: #eff6ff;
+    border-left: 3px solid #2563eb;
+    padding: 0.45rem 0.65rem;
+    border-radius: 4px;
+  }
+
+  /* ============================================================
+     4. UTILITAIRES (états interactifs & animations)
+     ============================================================ */
+
+  /* Mode rappel actif : flou pinyin / traduction (fiche + histoire) */
+  body.hide-pinyin .pinyin,
+  body.hide-meaning .meaning, body.hide-meaning .meaning-en, body.hide-meaning .mnemonic,
+  .story-section.blur-story-py .story-py,
+  .story-section.blur-story-fr .story-fr { filter: blur(5px); user-select: none; cursor: pointer; }
+  body.hide-pinyin .pinyin:hover,
+  body.hide-meaning .meaning:hover, body.hide-meaning .meaning-en:hover, body.hide-meaning .mnemonic:hover,
+  .story-section.blur-story-py .story-py:hover,
+  .story-section.blur-story-fr .story-fr:hover { filter: none; }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(4px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes fadeInBackdrop {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes modalSlideUp {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ============================================================
+     5. RESPONSIVE
+     ============================================================ */
+  @media (max-width: 960px) {
+    .schemas-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .char-top-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    .toolbar, .check-learned { display: none !important; }
+    .word-card { break-inside: avoid; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CN - HSK1 (150 mots)</h1>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="progress-text" id="progressText">Progression : 0 / 150 mots maîtrisés (0%)</div>
+</header>
+
+<div class="toolbar">
+  <div style="display:inline-flex; background:#f1f5f9; padding:3px; border-radius:10px; border:1.5px solid var(--border); gap:3px;" role="tablist" aria-label="Filtre d'apprentissage">
+    <button class="btn active" id="tabAllWords" style="border:none; border-radius:7px;">∞ Tous</button>
+    <button class="btn" id="tabUnlearnedWords" style="border:none; border-radius:7px;">🎯 À réviser (<span id="unlearnedCountBadge">150</span>)</button>
+  </div>
+  <input type="text" id="searchInput" class="search-box" placeholder="🔍 Rechercher (hanzi, pinyin, français, n°)...">
+  <button class="btn" id="btnHidePinyin">👂 Pinyin</button>
+  <button class="btn" id="btnHideMeaning">📖 Traduction</button>
+  <select id="catFilter" class="btn">
+    <option value="all">📚 Toutes les catégories (150)</option>
+    <option value="pronoun">1. Pronoms (1–15)</option>
+    <option value="number">2. Nombres & Classificateurs (16–30)</option>
+    <option value="adverb">3. Adverbes, Particules & Mots-outils (31–43)</option>
+    <option value="noun">4. Noms par thèmes (44–105)</option>
+    <option value="verb">5. Verbes & Formules de politesse (106–141)</option>
+    <option value="adj">6. Adjectifs (142–150)</option>
+  </select>
+  <button class="btn" id="btnResetProgress">🔄 Réinitialiser coches</button>
+</div>
+
+<div class="container">
+
+  <!-- Schémas Visuels & Cartes Mentales SVG -->
+  <div class="schemas-grid" id="schemasGrid">
+
+    <!-- Schéma 1 : Les 4 Tons du Pinyin -->
+    <div class="schema-card">
+      <h3>🎵 Schéma 1 : Les 4 Tons + Ton Neutre (Clé de la prononciation)</h3>
+      <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="175" rx="8" fill="#f8fafc"/>
+        <!-- Repères de hauteur vocale -->
+        <line x1="40" y1="25" x2="340" y2="25" stroke="#cbd5e1" stroke-dasharray="4"/>
+        <line x1="40" y1="60" x2="340" y2="60" stroke="#cbd5e1" stroke-dasharray="4"/>
+        <line x1="40" y1="95" x2="340" y2="95" stroke="#cbd5e1" stroke-dasharray="4"/>
+        <line x1="40" y1="130" x2="340" y2="130" stroke="#cbd5e1" stroke-dasharray="4"/>
+        <text x="10" y="30" font-size="10" fill="#64748b">Aigu (5)</text>
+        <text x="10" y="80" font-size="10" fill="#64748b">Moyen (3)</text>
+        <text x="10" y="133" font-size="10" fill="#64748b">Grave (1)</text>
+        <!-- 1er ton : bleu -->
+        <line x1="55" y1="28" x2="105" y2="28" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+        <text x="80" y="152" font-size="11" font-weight="bold" text-anchor="middle" fill="#2563eb">1er : mā (妈)</text>
+        <text x="80" y="165" font-size="9" text-anchor="middle" fill="#475569">Haut & plat</text>
+        <!-- 2e ton : vert -->
+        <line x1="125" y1="95" x2="170" y2="28" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+        <text x="148" y="152" font-size="11" font-weight="bold" text-anchor="middle" fill="#059669">2e : má (麻)</text>
+        <text x="148" y="165" font-size="9" text-anchor="middle" fill="#475569">Montant (hein?)</text>
+        <!-- 3e ton : rouge -->
+        <polyline points="190,95 215,130 242,75" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="216" y="152" font-size="11" font-weight="bold" text-anchor="middle" fill="#dc2626">3e : mǎ (马)</text>
+        <text x="216" y="165" font-size="9" text-anchor="middle" fill="#475569">Bas & creusé</text>
+        <!-- 4e ton : jaune -->
+        <line x1="262" y1="28" x2="305" y2="130" stroke="#eab308" stroke-width="4" stroke-linecap="round"/>
+        <text x="284" y="152" font-size="11" font-weight="bold" text-anchor="middle" fill="#ca8a04">4e : mà (骂)</text>
+        <text x="284" y="165" font-size="9" text-anchor="middle" fill="#475569">Descendant sec</text>
+        <!-- Ton neutre (5e ton) : noir -->
+        <circle cx="332" cy="85" r="4.5" fill="#0f172a"/>
+        <text x="332" y="152" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">ma (吗)</text>
+        <text x="332" y="165" font-size="9" text-anchor="middle" fill="#475569">Court/léger</text>
+      </svg>
+    </div>
+
+    <!-- Schéma 2 : Repères Spatiaux -->
+    <div class="schema-card">
+      <h3>🧭 Schéma 2 : Axe de l'Espace (51–55)</h3>
+      <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="175" rx="8" fill="#f0f9ff"/>
+        <!-- Espace -->
+        <text x="180" y="20" font-size="11" font-weight="bold" text-anchor="middle" fill="#0369a1">ESPACE (方位词)</text>
+        <rect x="130" y="63" width="100" height="46" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+        <text x="180" y="90" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0c4a6e">里面 lǐmiàn</text>
+        <text x="180" y="43" font-size="11" font-weight="bold" text-anchor="middle" fill="#0284c7">上 shàng (haut / sur)</text>
+        <text x="180" y="132" font-size="11" font-weight="bold" text-anchor="middle" fill="#0284c7">下 xià (bas / sous)</text>
+        <text x="68" y="84" font-size="11" font-weight="bold" text-anchor="middle" fill="#0284c7">前面 (devant)</text>
+        <text x="68" y="98" font-size="9.5" text-anchor="middle" fill="#334155">qiánmiàn</text>
+        <text x="292" y="84" font-size="11" font-weight="bold" text-anchor="middle" fill="#0284c7">后面 (derrière)</text>
+        <text x="292" y="98" font-size="9.5" text-anchor="middle" fill="#334155">hòumiàn</text>
+        <text x="180" y="160" font-size="10" text-anchor="middle" fill="#0369a1">Ex: 桌子上面 (sur la table) • 饭店前面 (devant le restaurant)</text>
+      </svg>
+    </div>
+
+    <!-- Schéma 3 : Structure de la Phrase & Liens Logiques -->
+    <div class="schema-card">
+      <h3>⚙️ Schéma 3 : Syntaxe & Liens Logiques (Sujet + Temps + Lieu + Verbe)</h3>
+      <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="175" rx="8" fill="#f5f3ff"/>
+        <text x="180" y="20" font-size="11" font-weight="bold" text-anchor="middle" fill="#5b21b6">ORDRE D'OR DE LA PHRASE CHINOISE</text>
+
+        <!-- Blocs syntaxiques -->
+        <rect x="12" y="34" width="56" height="42" rx="6" fill="#2563eb"/>
+        <text x="40" y="52" font-size="10" font-weight="bold" text-anchor="middle" fill="white">Sujet</text>
+        <text x="40" y="66" font-size="9" text-anchor="middle" fill="#dbeafe">我 wǒ</text>
+
+        <text x="75" y="59" font-size="12" font-weight="bold" fill="#7c3aed">+</text>
+
+        <rect x="84" y="34" width="64" height="42" rx="6" fill="#d97706"/>
+        <text x="116" y="52" font-size="10" font-weight="bold" text-anchor="middle" fill="white">Temps</text>
+        <text x="116" y="66" font-size="9" text-anchor="middle" fill="#fef3c7">今天 jīntiān</text>
+
+        <text x="155" y="59" font-size="12" font-weight="bold" fill="#7c3aed">+</text>
+
+        <rect x="164" y="34" width="84" height="42" rx="6" fill="#059669"/>
+        <text x="206" y="52" font-size="10" font-weight="bold" text-anchor="middle" fill="white">在 + Lieu</text>
+        <text x="206" y="66" font-size="9" text-anchor="middle" fill="#d1fae5">在学校 zài xuéxiào</text>
+
+        <text x="255" y="59" font-size="12" font-weight="bold" fill="#7c3aed">+</text>
+
+        <rect x="264" y="34" width="84" height="42" rx="6" fill="#dc2626"/>
+        <text x="306" y="52" font-size="10" font-weight="bold" text-anchor="middle" fill="white">Verbe + Obj</text>
+        <text x="306" y="66" font-size="9" text-anchor="middle" fill="#fee2e2">学习汉语</text>
+
+        <!-- 4 Particules Auxiliaires (39-42) -->
+        <text x="180" y="96" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#4c1d95">Les 4 Auxiliaires Clés (N° 39–42) :</text>
+        <rect x="12" y="104" width="80" height="58" rx="5" fill="white" stroke="#c4b5fd"/>
+        <text x="52" y="121" font-size="13" font-weight="bold" text-anchor="middle" fill="#6d28d9">的 de</text>
+        <text x="52" y="136" font-size="8.5" text-anchor="middle" fill="#334155">Possession / Qualité</text>
+        <text x="52" y="150" font-size="8.5" text-anchor="middle" fill="#6d28d9">我的书 (mon livre)</text>
+
+        <rect x="98" y="104" width="80" height="58" rx="5" fill="white" stroke="#c4b5fd"/>
+        <text x="138" y="121" font-size="13" font-weight="bold" text-anchor="middle" fill="#6d28d9">了 le</text>
+        <text x="138" y="136" font-size="8.5" text-anchor="middle" fill="#334155">Action accomplie /</text>
+        <text x="138" y="150" font-size="8.5" text-anchor="middle" fill="#6d28d9">changement d'état</text>
+
+        <rect x="184" y="104" width="80" height="58" rx="5" fill="white" stroke="#c4b5fd"/>
+        <text x="224" y="121" font-size="13" font-weight="bold" text-anchor="middle" fill="#6d28d9">吗 ma</text>
+        <text x="224" y="136" font-size="8.5" text-anchor="middle" fill="#334155">Question fermée</text>
+        <text x="224" y="150" font-size="8.5" text-anchor="middle" fill="#6d28d9">(Oui / Non) en fin</text>
+
+        <rect x="270" y="104" width="78" height="58" rx="5" fill="white" stroke="#c4b5fd"/>
+        <text x="309" y="121" font-size="13" font-weight="bold" text-anchor="middle" fill="#6d28d9">呢 ne</text>
+        <text x="309" y="136" font-size="8.5" text-anchor="middle" fill="#334155">« Et toi ? » /</text>
+        <text x="309" y="150" font-size="8.5" text-anchor="middle" fill="#6d28d9">« Où est... ? »</text>
+      </svg>
+    </div>
+
+  </div>
+
+  <!-- Conteneur dynamique des 150 mots -->
+
+  <!-- Légende du surlignage par ton (Section Vocabulaire) -->
+  <div class="tone-legend">
+    <span style="width:100%; text-align:center; font-size:0.82rem; color:#475569; margin-bottom:0.2rem;">🖌️ <em>Astuce : Cliquez sur n'importe quel caractère chinois ci-dessous pour afficher son tracé calligraphique animé et son étymologie.</em></span>
+    <span>🎨 <strong>Code couleur des tons (Vocabulaire) :</strong></span>
+    <span class="tone-legend-item"><span class="tone-dot tone-1">1er ton (ā)</span> Bleu</span>
+    <span class="tone-legend-item"><span class="tone-dot tone-2">2e ton (á)</span> Vert</span>
+    <span class="tone-legend-item"><span class="tone-dot tone-3">3e ton (ǎ)</span> Rouge</span>
+    <span class="tone-legend-item"><span class="tone-dot tone-4">4e ton (à)</span> Jaune</span>
+    <span class="tone-legend-item"><span class="tone-dot tone-5">5e ton / neutre (a)</span> Sans surlignage</span>
+  </div>
+
+  <div id="emptyUnlearnedMsg" style="display:none; background:#ecfdf5; border:1.5px solid #6ee7b7; color:#065f46; padding:1.4rem; border-radius:12px; text-align:center; margin-bottom:1.8rem; font-weight:600;">
+    🎉 Bravo ! Tous les mots affichés sont déjà cochés comme connus.
+  </div>
+  <div id="vocabularyContainer"></div>
+
+  <!-- Section Histoire Intégrative HSK 1 -->
+  <section class="story-section" id="storySection">
+    <div class="story-header">
+      <h2>📖 Histoire de Synthèse : « Une journée à Pékin » (北京的一天)</h2>
+      <div class="story-controls">
+        <button class="story-btn" id="btnStoryPinyin">👂 Pinyin</button>
+        <button class="story-btn" id="btnStoryTranslation">📖 Traduction</button>
+      </div>
+    </div>
+    <div class="story-intro">
+      🎯 <strong>Objectif mémorisation en contexte :</strong> Ce récit court mobilise plus de <strong>115 mots distincts du HSK 1</strong> dans une progression chronologique naturelle. <br>👆 <strong>Nouveau : Cliquez sur n'importe quel mot ou caractère chinois</strong> dans le texte ci-dessous pour afficher instantanément son <em>pinyin</em> et sa traduction !
+    </div>
+
+    <div class="story-body">
+      <!-- Histoire 1 -->
+      <div class="story-paragraph">
+        <span class="story-tag">1. Présentation & Famille (Pronoms, Nombres, Famille, Adjectifs)</span>
+        <div class="story-hsk2-inline">
+          <h4>📜 Fiche d'aide (Mots HSK 2 - Histoire 1)</h4>
+          <ul>
+            <li><strong>忙</strong> (máng) : occupé(e)</li>
+            <li><strong>但是</strong> (dànshì) : mais, cependant</li>
+          </ul>
+        </div>
+        <div class="story-zh">你好！我叫王明，今年二十二岁。我是中国人，现在住在北京。我家有四个人：爸爸、妈妈、一个女儿和我。我爸爸是医生，在医院工作；我妈妈是老师，在学校工作。他们都很<span class="story-word hsk2-word" data-word="忙">忙</span>，<span class="story-word hsk2-word" data-word="但是">但是</span>都很高兴。我有一只小猫和一只大狗，它们都很漂亮！</div>
+        <div class="story-py">Nǐ hǎo! Wǒ jiào Wáng Míng, jīnnián èrshí-èr suì. Wǒ shì Zhōngguórén, xiànzài zhù zài Běijīng. Wǒ jiā yǒu sì gè rén: bàba, māma, yī gè nǚ'ér hé wǒ. Wǒ bàba shì yīshēng, zài yīyuàn gōngzuò; wǒ māma shì lǎoshī, zài xuéxiào gōngzuò. Tāmen dōu hěn máng, dànshì dōu hěn gāoxìng. Wǒ yǒu yī zhī xiǎo māo hé yī zhī dà gǒu, tāmen dōu hěn piàoliang!</div>
+        <div class="story-fr">Bonjour ! Je m'appelle Wang Ming, j'ai 22 ans cette année. Je suis Chinois et j'habite maintenant à Pékin. Il y a quatre personnes dans ma famille : papa, maman, une fille (ma sœur) et moi. Mon père est médecin et travaille à l'hôpital ; ma mère est professeure et travaille à l'école. Ils sont tous très occupés, mais tous très heureux. J'ai un petit chat et un grand chien, ils sont tous les deux très jolis !</div>
+      </div>
+
+      <!-- Histoire 2 -->
+      <div class="story-paragraph">
+        <span class="story-tag">2. Le Matin à l'École (Temps, Études, Lieux, Verbes de perception)</span>
+        <div class="story-hsk2-inline">
+          <h4>📜 Fiche d'aide (Mots HSK 2 - Histoire 2)</h4>
+          <ul>
+            <li><strong>还</strong> (hái) : encore, aussi</li>
+            <li><strong>也</strong> (yě) : aussi, également</li>
+            <li><strong>新</strong> (xīn) : nouveau / nouvelle</li>
+            <li><strong>一起</strong> (yīqǐ) : ensemble</li>
+          </ul>
+        </div>
+        <div class="story-zh">今天是九月十号，星期三。昨天天气很冷，<span class="story-word hsk2-word" data-word="还">还</span>下雨了；今天不冷<span class="story-word hsk2-word" data-word="也">也</span>不热，天气太好了！上午八点十分，我去学校学习汉语。在学校里，我认识了几个<span class="story-word hsk2-word" data-word="新">新</span>同学。我们<span class="story-word hsk2-word" data-word="一起">一起</span>看书、听老师说话、读汉字，<span class="story-word hsk2-word" data-word="还">还</span>写了很多字。桌子上面有我的三本书和一个杯子，椅子后面是我的电脑。</div>
+        <div class="story-py">Jīntiān shì jiǔ yuè shí hào, xīngqīsān. Zuótiān tiānqì hěn lěng, hái xiàyǔ le; jīntiān bù lěng yě bú rè, tiānqì tài hǎo le! Shàngwǔ bā diǎn shí fēn, wǒ qù xuéxiào xuéxí Hànyǔ. Zài xuéxiào lǐ, wǒ rènshi le jǐ gè xīn tóngxué. Wǒmen yīqǐ kàn shū, tīng lǎoshī shuōhuà, dú Hànzì, hái xiě le hěn duō zì. Zhuōzi shàngmiàn yǒu wǒ de sān běn shū hé yī gè bēizi, yǐzi hòumiàn shì wǒ de diànnǎo.</div>
+        <div class="story-fr">Aujourd'hui, nous sommes le mercredi 10 septembre. Hier, il faisait très froid et il a plu ; aujourd'hui, il ne fait ni froid ni chaud, le temps est magnifique ! À 8h10 du matin, je vais à l'école étudier le chinois. À l'école, j'ai fait la connaissance de quelques nouveaux camarades. Ensemble, nous lisons des livres, écoutons le professeur parler, lisons à voix haute et écrivons beaucoup de caractères. Sur la table, il y a mes trois livres et une tasse ; derrière la chaise se trouve mon ordinateur.</div>
+      </div>
+
+      <!-- Histoire 3 -->
+      <div class="story-paragraph">
+        <span class="story-tag">3. Midi au Restaurant & Appel Téléphonique (Nourriture, Politesse, Interrogatifs)</span>
+        <div class="story-hsk2-inline">
+          <h4>📜 Fiche d'aide (Mots HSK 2 - Histoire 3)</h4>
+          <ul>
+            <li><strong>一起</strong> (yīqǐ) : ensemble</li>
+            <li><strong>问</strong> (wèn) : demander</li>
+            <li><strong>还是</strong> (háishi) : ou bien</li>
+            <li><strong>手机</strong> (shǒujī) : téléphone portable</li>
+          </ul>
+        </div>
+        <div class="story-zh">中午十二点，我和好朋友李小姐<span class="story-word hsk2-word" data-word="一起">一起</span>去饭店吃饭。饭店前面有一辆出租车，里面人很多。李小姐<span class="story-word hsk2-word" data-word="问">问</span>我：「你想吃什么菜？喝茶<span class="story-word hsk2-word" data-word="还是">还是</span>喝水？」我说：「我想吃米饭和一点儿水果，还想喝茶。你呢？」她喜欢吃苹果。吃饭的时候，我的<span class="story-word hsk2-word" data-word="手机">手机</span>响了。我接起电话说：「喂，你好！请问你是谁？」原来是爸爸打电话来！他说下午六点他会回家做饭。</div>
+        <div class="story-py">Zhōngwǔ shí'èr diǎn, wǒ hé hǎo péngyou Lǐ xiǎojiě yīqǐ qù fàndiàn chīfàn. Fàndiàn qiánmiàn yǒu yī liàng chūzūchē, lǐmiàn rén hěn duō. Lǐ xiǎojiě wèn wǒ: « Nǐ xiǎng chī shénme cài? Hē chá háishi hē shuǐ? » Wǒ shuō: « Wǒ xiǎng chī mǐfàn hé yīdiǎnr shuǐguǒ, hái xiǎng hē chá. Nǐ ne? » Tā xǐhuan chī píngguǒ. Chīfàn de shíhou, wǒ de shǒujī xiǎng le. Wǒ jiēqǐ diànhuà shuō: « Wèi, nǐ hǎo! Qǐngwèn nǐ shì shéi? » Yuánlái shì bàba dǎ diànhuà lái! Tā shuō xiàwǔ liù diǎn tā huì huí jiā zuòfàn.</div>
+        <div class="story-fr">À midi pile, mon amie Mademoiselle Li et moi allons ensemble au restaurant pour manger. Devant le restaurant il y a un taxi, et à l'intérieur il y a beaucoup de monde. Mademoiselle Li me demande : « Quel plat veux-tu manger ? Bois-tu du thé ou de l'eau ? » Je dis : « Je veux manger du riz et un peu de fruits, et je veux aussi boire du thé. Et toi ? » Elle aime manger des pommes. Pendant le repas, mon téléphone sonne. Je décroche et dis : « Allô, bonjour ! Qui est à l'appareil s'il vous plaît ? » C'était papa qui téléphonait ! Il dit qu'à 18h il rentrera à la maison cuisiner.</div>
+      </div>
+
+      <!-- Histoire 4 -->
+      <div class="story-paragraph">
+        <span class="story-tag">4. L'Après-midi & Le Soir (Achats, Argent, Capacités 能/会, Futur 明天)</span>
+        <div class="story-hsk2-inline">
+          <h4>📜 Fiche d'aide (Mots HSK 2 - Histoire 4)</h4>
+          <ul>
+            <li><strong>商店</strong> (shāngdiàn) : magasin, boutique</li>
+            <li><strong>服务员</strong> (fúwùyuán) : serveur, vendeur</li>
+            <li><strong>件</strong> (jiàn) : classificateur pour vêtements</li>
+            <li><strong>对</strong> (duì) : envers, à (préposition)</li>
+            <li><strong>要</strong> (yào) : vouloir / futur proche / devoir</li>
+            <li><strong>因为</strong> (yīnwèi) : parce que</li>
+            <li><strong>还</strong> (hái) : encore, aussi</li>
+            <li><strong>晚上</strong> (wǎnshang) : soir, soirée</li>
+          </ul>
+        </div>
+        <div class="story-zh">下午三点，我们去<span class="story-word hsk2-word" data-word="商店">商店</span>买东西。我看见一件衣服，问<span class="story-word hsk2-word" data-word="服务员">服务员</span>：「这件衣服多少钱？」他说：「九十五块钱。」我买了那件衣服，又买了一些水果。我对他说：「谢谢！」他说：「不客气，再见！」回到家，我能坐下来看电视和电影了。明天上午，王先生<span class="story-word hsk2-word" data-word="要">要</span>去飞机场坐飞机去上海工作，我没有去，<span class="story-word hsk2-word" data-word="因为">因为</span>明天我还要去学校呢！<span class="story-word hsk2-word" data-word="晚上">晚上</span>十一点，我睡觉了。</div>
+        <div class="story-py">Xiàwǔ sān diǎn, wǒmen qù shāngdiàn mǎi dōngxi. Wǒ kànjiàn yī jiàn yīfu, wèn fúwùyuán: « Zhè jiàn yīfu duōshǎo qián? » Tā shuō: « Jiǔshí-wǔ kuài qián. » Wǒ mǎi le nà jiàn yīfu, yòu mǎi le yīxiē shuǐguǒ. Wǒ duì tā shuō: « Xièxie! » Tā shuō: « Bú kèqi, zàijiàn! » Huídào jiā, wǒ néng zuò xiàlái kàn diànshì hé diànyǐng le. Míngtiān shàngwǔ, Wáng xiānsheng yào qù fēijīchǎng zuò fēijī qù Shànghǎi gōngzuò, wǒ méiyǒu qù, yīnwèi míngtiān wǒ hái yào qù xuéxiào ne! Wǎnshang shíyī diǎn, wǒ shuìjiào le.</div>
+        <div class="story-fr">À 15h, nous allons au magasin faire des achats. J'aperçois un vêtement et demande au vendeur : « Combien coûte ce vêtement ? » Il répond : « 95 yuans. » J'ai acheté ce vêtement, et j'ai aussi acheté quelques fruits. Je lui dis : « Merci ! » Il répond : « De rien, au revoir ! » De retour à la maison, je peux enfin m'asseoir pour regarder la télévision et un film. Demain matin, Monsieur Wang va prendre l'avion pour aller travailler à Shanghai ; je n'y vais pas, car demain je dois encore aller à l'école ! À 23h le soir, je vais dormir.</div>
+      </div>
+    </div>
+
+    <div class="story-quiz">
+      <h3>🧩 Mini-Quiz de Compréhension (Survolez les zones floutées pour vérifier)</h3>
+      <ol>
+        <li>王明几岁？他在哪儿工作或学习？ → <span class="quiz-ans">他二十二岁，在学校学习汉语。(Il a 22 ans et étudie le chinois à l'école.)</span></li>
+        <li>昨天天气怎么样？今天呢？ → <span class="quiz-ans">昨天很冷，还下雨了；今天不冷也不热，很好。(Hier froid et pluie ; aujourd'hui ni froid ni chaud, très beau.)</span></li>
+        <li>那件衣服多少钱？ → <span class="quiz-ans">九十五块钱。(95 yuans.)</span></li>
+        <li>王先生明天怎么去上海？ → <span class="quiz-ans">他坐飞机去。(Il y va en avion.)</span></li>
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- Modale d'inspection d'un caractère chinois (Tracé calligraphique, Étymologie, Mnémotechnique) -->
+  <div class="char-modal-backdrop" id="charModalBackdrop">
+    <div class="char-modal" role="dialog" aria-modal="true" aria-labelledby="modalCharTitle">
+      <div class="char-modal-header">
+        <div class="char-modal-title-group">
+          <span class="char-modal-big" id="modalCharTitle">汉</span>
+          <span class="char-modal-py" id="modalCharPy">hàn</span>
+          <span class="char-modal-tone-pill" id="modalCharTone">4e ton (descendant)</span>
+        </div>
+        <button class="char-modal-close" id="charModalClose" title="Fermer">✕</button>
+      </div>
+      <div class="char-modal-body">
+        <div class="char-top-grid">
+          <div class="stroke-panel">
+            <div class="stroke-panel-label">🖌️ Ordre &amp; Épaisseur Calligraphique</div>
+            <div class="tian-zige-box" id="tianZigeBox"></div>
+            <div class="stroke-controls">
+              <button class="stroke-btn primary" id="btnReplayStrokes">▶ Rejouer</button>
+              <button class="stroke-btn" id="btnStepStroke">+1 Trait</button>
+            </div>
+            <div class="stroke-counter" id="strokeCounter">Chargement du tracé...</div>
+          </div>
+          <div class="etymology-panel">
+            <div>
+              <h4>📜 Définition &amp; Étymologie</h4>
+              <div class="etymology-def" id="modalCharDef"></div>
+              <p class="etymology-text" id="modalCharEtym" style="margin-top:0.45rem;"></p>
+            </div>
+            <div class="etymology-usage" id="modalCharUsage"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="word-popover" id="wordPopover" role="tooltip">
+    <div class="word-popover-header">
+      <span class="word-popover-zh" id="popZh"></span>
+      <span class="word-popover-py" id="popPy"></span>
+    </div>
+    <div class="word-popover-fr" id="popFr"></div>
+    <div class="word-popover-badge" id="popTag"></div>
+  </div>
+
+
+</div>
+
+<script src="charInspector.js" defer></script>
+<script>
+const HSK_WORDS_COUNT = 150;
+const STORAGE_KEY = 'hsk1_learned';
+const STROKE_CANVAS_SIZE = 172;
+const TIAN_ZIGE_SIZE = 176;
+
+const el = (id) => document.getElementById(id);
+const svgEl = (tag, attrs = {}) => {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+};
+const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const categories = [
+  {
+    id: "pronoun",
+    title: "1. Pronoms (Personnels, Démonstratifs & Interrogatifs)",
+    range: "N° 1 à 15",
+    cssClass: "cat-pronoun",
+    logic: "🔗 <strong>Lien logique :</strong> En chinois, il n'y a pas de déclinaison (je/me/moi = <code>我</code>). Le pluriel des personnes s'obtient en ajoutant <code>们 (men)</code>. Les interrogatifs (8–15) se placent <strong>exactement à l'endroit de la réponse</strong> dans la phrase (pas d'inversion sujet-verbe).",
+    subgroups: [
+      {
+        name: "Pronoms Personnels & Démonstratifs (1–7)",
+        words: [
+          { n: 1, zh: "我", py: "wǒ", fr: "je, me, moi", en: "I, me", tip: "Clé de la main (手) + hallebarde (戈)." },
+          { n: 2, zh: "我们", py: "wǒmen", fr: "nous", en: "we, us (pl.)", tip: "我 (moi) + 们 (marque du pluriel humain)." },
+          { n: 3, zh: "你", py: "nǐ", fr: "tu, te, toi", en: "you", tip: "Clé de l'homme debout (亻) à gauche." },
+          { n: 4, zh: "他", py: "tā", fr: "il, lui", en: "he, him", tip: "Clé de l'homme (亻) + 也 (yě)." },
+          { n: 5, zh: "她", py: "tā", fr: "elle", en: "she, her", tip: "Même prononciation que 他, mais clé de la femme (女)." },
+          { n: 6, zh: "这 (这儿)", py: "zhè (zhèr)", fr: "ceci, ce / ici", en: "this (here)", tip: "Proche du locuteur. 添加 儿 (-r) = lieu (« ici »)." },
+          { n: 7, zh: "那 (那儿)", py: "nà (nàr)", fr: "cela, ce / là-bas", en: "that (there)", tip: "Éloigné du locuteur. 添加 儿 (-r) = lieu (« là-bas »)." }
+        ],
+        examples: [
+          "我: 我是中国人。(Wǒ shì Zhōngguórén. - Je suis Chinois.)",
+          "我们: 我们是学生。(Wǒmen shì xuésheng. - Nous sommes étudiants.)",
+          "你: 你好！(Nǐ hǎo! - Bonjour !)",
+          "他: 他是医生。(Tā shì yīshēng. - Il est médecin.)",
+          "她: 她是老师。(Tā shì lǎoshī. - Elle est professeure.)",
+          "这: 这是一本书。(Zhè shì yī běn shū. - Ceci est un livre.)",
+          "那: 那是学校。(Nà shì xuéxiào. - Ça, c'est l'école.)"
+        ]
+      },
+      {
+        name: "Pronoms Interrogatifs (8–15) — Jamais utilisés avec 吗 (ma) !",
+        words: [
+          { n: 8, zh: "哪", py: "nǎ", fr: "quel / lequel", en: "which", tip: "Attention au 3e ton (vs 那 nà 4e ton). Suivi d'un classificateur : 哪个." },
+          { n: 9, zh: "哪儿", py: "nǎr", fr: "où", en: "where", tip: "哪 (quel) + 儿 (lieu) = quel endroit ?" },
+          { n: 10, zh: "谁", py: "shéi", fr: "qui", en: "who", tip: "Clé de la parole (讠). Ex: 他是谁？(Qui est-il ?)" },
+          { n: 11, zh: "什么", py: "shénme", fr: "quoi, quel (parfois pourquoi)", en: "what, why", tip: "Ex: 什么书？(Quel livre ?) / 你吃什么？(Tu manges quoi ?)" },
+          { n: 12, zh: "多少", py: "duōshǎo", fr: "combien (quantité > 10 ou indéfinie)", en: "how many, how much", tip: "Littéralement « beaucoup-peu ». Classificateur facultatif." },
+          { n: 13, zh: "几", py: "jǐ", fr: "combien (< 10) / quelques", en: "a few, how many", tip: "Exige un classificateur : 几个人？(Combien de personnes ?)" },
+          { n: 14, zh: "怎么", py: "zěnme", fr: "comment (manière / cause)", en: "how", tip: "Se place AVANT le verbe : 怎么去？(Comment y aller ?)" },
+          { n: 15, zh: "怎么样", py: "zěnmeyàng", fr: "comment est... / qu'en penses-tu ?", en: "how about", tip: "Se place en FIN de phrase pour demander un avis ou l'état." }
+        ],
+        examples: [
+          "哪: 你是哪国人？ (Nǐ shì nǎ guórén? - De quel pays es-tu ?)",
+          "哪儿: 你去哪儿？ (Nǐ qù nǎr? - Où vas-tu ?)",
+          "谁: 他是谁？ (Tā shì shéi? - C'est qui ?)",
+          "什么: 你吃什么？ (Nǐ chī shénme? - Qu'manges-tu ?)",
+          "多少: 多少钱？ (Duōshǎo qián? - Combien ça coûte ?)",
+          "几: 你几岁？ (Nǐ jǐ suì? - Quel âge as-tu ?)",
+          "怎么: 你怎么去学校？ (Nǐ zěnme qù xuéxiào? - Comment vas-tu à l'école ?)",
+          "怎么样: 天气 怎么样？ (Tiānqì zěnmeyàng? - Quel temps fait-il ?)"
+        ]
+      }
+    ]
+  },
+  {
+    id: "number",
+    title: "2. Nombres (1–10) & Classificateurs / Quantificateurs",
+    range: "N° 16 à 30",
+    cssClass: "cat-number",
+    logic: "🔗 <strong>Lien logique :</strong> De 11 à 99, tout se construit par simple addition/multiplication logique : <code>11 = 十一 (10+1)</code>, <code>20 = 二十 (2×10)</code>, <code>25 = 二十五</code>. Entre un nombre (ou 这/那/哪) et un nom, un <strong>classificateur (26–30)</strong> est obligatoire : <code>Nombre + Classificateur + Nom</code>.",
+    subgroups: [
+      {
+        name: "Nombres cardinaux (16–25)",
+        words: [
+          { n: 16, zh: "一", py: "yī", fr: "un (1)", en: "one", tip: "1 trait horizontal. (Restauré du PDF source)." },
+          { n: 17, zh: "二", py: "èr", fr: "deux (2)", en: "two", tip: "2 traits horizontaux. Utilisé pour compter et les numéros." },
+          { n: 18, zh: "三", py: "sān", fr: "trois (3)", en: "three", tip: "3 traits horizontaux." },
+          { n: 19, zh: "四", py: "sì", fr: "quatre (4)", en: "four", tip: "Homophone proche de 死 (mort) -> chiffre évité." },
+          { n: 20, zh: "五", py: "wǔ", fr: "cinq (5)", en: "five", tip: "Forme croisée évoquant les 5 éléments." },
+          { n: 21, zh: "六", py: "liù", fr: "six (6)", en: "six", tip: "Chiffre porte-bonheur (fluidité)." },
+          { n: 22, zh: "七", py: "qī", fr: "sept (7)", en: "seven", tip: "Ressemble à un 7 inversé." },
+          { n: 23, zh: "八", py: "bā", fr: "huit (8)", en: "eight", tip: "Chiffre le plus chanceux (prospérité 发)." },
+          { n: 24, zh: "九", py: "jiǔ", fr: "neuf (9)", en: "nine", tip: "Symbole de longévité impériale." },
+          { n: 25, zh: "十", py: "shí", fr: "dix (10)", en: "ten", tip: "Une croix (+) représentant la dizaine complète." }
+        ],
+        examples: [
+          "一: 我有一只猫。 (Wǒ yǒu yì zhī māo. - J'ai un chat.)",
+          "二: 二月。 (Èr yuè. - Février.)",
+          "三: 三本书。 (Sān běn shū. - Trois livres.)",
+          "四: 四个人。 (Sì gè rén. - Quatre personnes.)",
+          "五: 五岁。 (Wǔ suì. - Cinq ans.)",
+          "六: 六点。 (Liù diǎn. - 6 heures.)",
+          "七: 七月。 (Qī yuè. - Juillet.)",
+          "八: 八点。 (Bā diǎn. - 8 heures.)",
+          "九: 九月。 (Jiǔ yuè. - Septembre.)",
+          "十: 十个人。 (Shí gè rén. - Dix personnes.)"
+        ]
+      },
+      {
+        name: "Classificateurs & Quantificateurs (26–30)",
+        words: [
+          { n: 26, zh: "个", py: "gè", fr: "classificateur général (objets, personnes)", en: "(for normal objects)", tip: "Le joker universel : 一个人 (une personne), 一个苹果 (une pomme)." },
+          { n: 27, zh: "岁", py: "suì", fr: "an(s) (pour l'âge)", en: "(for age)", tip: "S'utilise directement sans verbe 是 : 我二十岁 (J'ai 20 ans)." },
+          { n: 28, zh: "本", py: "běn", fr: "classificateur des livres / cahiers", en: "(for books)", tip: "Clé de l'arbre (木) + trait à la racine : 一本书 (un livre)." },
+          { n: 29, zh: "些", py: "xiē", fr: "quelques, certains (pluriel indéfini)", en: "some", tip: "S'utilise avec 一 (一些 = quelques), 这 (这些 = ces), 那 (那些 = ceux-là)." },
+          { n: 30, zh: "块", py: "kuài", fr: "morceau / unité monétaire (yuan à l'oral)", en: "piece, chunk", tip: "Ex: 三十块钱 (30 yuans) ou 一块蛋糕 (un morceau de gâteau)." }
+        ],
+        examples: [
+          "个: 一个人 (yī gè rén - une personne)",
+          "岁: 我二十岁 (wǒ èrshí suì - J'ai 20 ans)",
+          "本: 这是一本书 (zhè shì yī běn shū - C'est un livre)",
+          "些: 这些书 (zhèxiē shū - Ces livres)",
+          "块: 十块钱 (shí kuài qián - 10 yuans)"
+        ]
+      }
+    ]
+  },
+  {
+    id: "adverb",
+    title: "3. Adverbes, Conjonction, Préposition, Auxiliaires & Interjection",
+    range: "N° 31 à 43",
+    cssClass: "cat-adverb",
+    logic: "🔗 <strong>Lien logique :</strong> Les adverbes (31–36) se placent <strong>toujours AVANT le verbe ou l'adjectif</strong>. Attention : en chinois, un adjectif attribut a besoin de <code>很 (hěn)</code> comme lien neutre (ex: <code>我很好</code> = je vais bien, et non « je suis très bien »).",
+    subgroups: [
+      {
+        name: "Adverbes de négation, degré et totalité (31–36)",
+        words: [
+          { n: 31, zh: "不", py: "bù", fr: "ne... pas / non (présent, futur, habitude)", en: "no", tip: "Devient bú (2e ton) devant un 4e ton : 不是 (bú shì)." },
+          { n: 32, zh: "没", py: "méi", fr: "ne... pas (pour 有 yǒu et actions passées)", en: "no", tip: "On dit toujours 没有 (méiyǒu), JAMAIS 不有 !" },
+          { n: 33, zh: "很", py: "hěn", fr: "très / lien grammatical devant adjectif", en: "quite, very", tip: "他很高 = Il est grand (neutralise la comparaison)." },
+          { n: 34, zh: "太", py: "tài", fr: "trop / extrêmement", en: "too", tip: "Souvent encadré avec 了 : 太太 / 太过了！(C'est génial !)" },
+          { n: 35, zh: "都", py: "dōu", fr: "tous / tout (totalité)", en: "all", tip: "Se place toujours APRÈS le sujet pluriel et AVANT le verbe : 我们都是学生." },
+          { n: 36, zh: "一点儿", py: "yīdiǎnr", fr: "un peu / un petit peu", en: "a little bit", tip: "Se place APRÈS un verbe ou un adjectif : 大一点儿 (un peu plus grand)." }
+        ],
+        examples: [
+          "不: 我不是医生。 (Wǒ bú shì yīshēng. - Je ne suis pas médecin.)",
+          "没: 我没有猫。 (Wǒ méiyǒu māo. - Je n'ai pas de chat.)",
+          "很: 天气很好。 (Tiānqì hěn hǎo. - Le temps est beau.)",
+          "太: 太好了！ (Tài hǎo le! - C'est super !)",
+          "都: 我们都是中国人。 (Wǒmen dōu shì Zhōngguórén. - Nous sommes tous Chinois.)",
+          "一点儿: 吃一点儿。 (Chī yīdiǎnr. - Manger un petit peu.)"
+        ]
+      },
+      {
+        name: "Mots de liaison, Auxiliaires & Interjection (37–43)",
+        words: [
+          { n: 37, zh: "和", py: "hé", fr: "et (relie uniquement deux noms/pronoms)", en: "and", tip: "⚠️ Ne relie JAMAIS deux verbes ou deux phrases !" },
+          { n: 38, zh: "在", py: "zài", fr: "à, dans, en (préposition de lieu / être à)", en: "in, at", tip: "我在家 (Je suis à la maison) / 我在家吃饭 (Je mange à la maison)." },
+          { n: 39, zh: "的", py: "de", fr: "particule de possession ou de détermination", en: "(auxiliary)", tip: "Possesseur + 的 + Possédé : 妈妈的衣服 (les vêtements de maman)." },
+          { n: 40, zh: "了", py: "le", fr: "particule d'accomplissement / changement", en: "(auxiliary)", tip: "Indique une action terminée ou une nouvelle situation (下雨了 = il s'est mis à pleuvoir)." },
+          { n: 41, zh: "吗", py: "ma", fr: "particule interrogative (question fermée)", en: "(auxiliary)", tip: "Transforme n'importe quelle affirmation en question oui/non en fin de phrase." },
+          { n: 42, zh: "呢", py: "ne", fr: "particule de rebond (« et toi ? ») / localisation", en: "(auxiliary)", tip: "我很好，你呢？(Je vais bien, et toi ?) / 我的猫呢？(Où est mon chat ?)" },
+          { n: 43, zh: "喂", py: "wèi", fr: "allô (au téléphone) / hé !", en: "hello", tip: "Mot d'ouverture standard pour décrocher le téléphone." }
+        ],
+        examples: [
+          "和: 爸爸和妈妈 (bàba hé māma - Papa et maman)",
+          "在: 我在学校 (wǒ zài xuéxiào - Je suis à l'école)",
+          "的: 我的书 (wǒ de shū - Mon livre)",
+          "了: 下雨了 (xiàyǔ le - Il pleut / Il s'est mis à pleuvoir)",
+          "吗: 你是中国人吗？ (nǐ shì Zhōngguórén ma? - Es-tu Chinois ?)",
+          "呢: 你呢？ (nǐ ne? - Et toi ?)",
+          "喂: 喂，你好！ (wèi, nǐ hǎo! - Allô, bonjour !)"
+        ]
+      }
+    ]
+  },
+  {
+    id: "noun",
+    title: "4. Noms (Organisés en 6 Familles Thématiques Logiques)",
+    range: "N° 44 à 105",
+    cssClass: "cat-noun",
+    logic: "🔗 <strong>Lien logique :</strong> Les noms chinois sont invariables (pas de genre masculin/féminin, pas de pluriel). Repérez les <strong>radicaux/morphèmes récurrents</strong> : <code>天</code> (jour/ciel), <code>午</code> (midi), <code>电</code> (électricité : télé, ordi, cinéma), <code>学</code> (étudier : école, élève, camarade).",
+    subgroups: [
+      {
+        name: "A. Lieux & Positions Spatiales (44–55)",
+        words: [
+          { n: 44, zh: "家", py: "jiā", fr: "maison, foyer, famille", en: "home", tip: "Un cochon (豕) sous un toit (宀) = la prospérité du foyer." },
+          { n: 45, zh: "学校", py: "xuéxiào", fr: "école", en: "school", tip: "学 (étudier) + 校 (établissement)." },
+          { n: 46, zh: "饭店", py: "fàndiàn", fr: "restaurant (ou hôtel)", en: "restaurant", tip: "饭 (repas/riz) + 店 (boutique/établissement)." },
+          { n: 47, zh: "商店", py: "shāngdiàn", fr: "magasin, boutique", en: "store", tip: "商 (commerce) + 店 (boutique)." },
+          { n: 48, zh: "医院", py: "yīyuàn", fr: "hôpital", en: "hospital", tip: "医 (médecine) + 院 (cour/institution)." },
+          { n: 49, zh: "中国", py: "Zhōngguó", fr: "Chine", en: "China", tip: "中 (milieu/centre) + 国 (pays) = « Pays du Milieu »." },
+          { n: 50, zh: "北京", py: "Běijīng", fr: "Pékin", en: "Beijing", tip: "北 (nord) + 京 (capitale) = « Capitale du Nord »." },
+          { n: 51, zh: "上", py: "shàng", fr: "haut, sur, dessus (ou précédent)", en: "up", tip: "Trait pointant vers le haut. Ex: 上个月 (le mois dernier)." },
+          { n: 52, zh: "下", py: "xià", fr: "bas, sous, dessous (ou suivant)", en: "down", tip: "Trait pointant vers le bas. Ex: 下个星期 (la semaine prochaine)." },
+          { n: 53, zh: "前面", py: "qiánmiàn", fr: "devant, avant", en: "front", tip: "前 (avant) + 面 (face/côté)." },
+          { n: 54, zh: "后面", py: "hòumiàn", fr: "derrière, arrière", en: "behind", tip: "后 (arrière) + 面 (face/côté)." },
+          { n: 55, zh: "里面", py: "lǐmiàn", fr: "dedans, à l'intérieur", en: "inside", tip: "Note : le tableau PDF écrit 里 avec le pinyin lǐmiàn (里 ou 里面)." }
+        ],
+        examples: [
+          "家: 我回家。 (Wǒ huí jiā. - Je rentre à la maison.)",
+          "学校: 去学校。 (Qù xuéxiào. - Aller à l'école.)",
+          "饭店: 在饭店吃饭。 (Zài fàndiàn chīfàn. - Manger au restaurant.)",
+          "商店: 去商店买东西。 (Qù shāngdiàn mǎi dōngxi. - Aller au magasin faire des achats.)",
+          "医院: 爸爸在医院。 (Bàba zài yīyuàn. - Papa est à l'hôpital.)",
+          "中国: 我在中国。 (Wǒ zài Zhōngguó. - Je suis en Chine.)",
+          "北京: 我住在北京。 (Wǒ zhù zài Běijīng. - J'habite à Pékin.)",
+          "上: 桌子上面。 (Zhuōzi shàngmiàn. - Sur la table.)",
+          "下: 椅子下面。 (Yǐzi xiàmiàn. - Sous la chaise.)",
+          "前面: 饭店前面。 (Fàndiàn qiánmiàn. - Devant le restaurant.)",
+          "后面: 椅子后面。 (Yǐzi hòumiàn. - Derrière la chaise.)",
+          "里面: 里面有人。 (Lǐmiàn yǒu rén. - Il y a du monde à l'intérieur.)"
+        ]
+      },
+      {
+        name: "B. Repères Temporels & Calendrier (56–69)",
+        words: [
+          { n: 56, zh: "今天", py: "jīntiān", fr: "aujourd'hui", en: "today", tip: "今 (présent) + 天 (jour)." },
+          { n: 57, zh: "明天", py: "míngtiān", fr: "demain", en: "tomorrow", tip: "明 (lumineux : soleil 日 + lune 月) + 天 (jour)." },
+          { n: 58, zh: "昨天", py: "zuótiān", fr: "hier", en: "yesterday", tip: "昨 (passé) + 天 (jour)." },
+          { n: 59, zh: "上午", py: "shàngwǔ", fr: "matin (avant midi)", en: "morning", tip: "上 (avant/haut) + 午 (midi)." },
+          { n: 60, zh: "中午", py: "zhōngwǔ", fr: "midi", en: "noon", tip: "中 (milieu) + 午 (midi)." },
+          { n: 61, zh: "下午", py: "xiàwǔ", fr: "après-midi", en: "afternoon", tip: "下 (après/bas) + 午 (midi)." },
+          { n: 62, zh: "年", py: "nián", fr: "année, an", en: "year", tip: "S'énonce chiffre par chiffre : 二〇二六年." },
+          { n: 63, zh: "月", py: "yuè", fr: "mois (et lune)", en: "month", tip: "Nombre + 月 = nom du mois (一月 = janvier, 十二月 = décembre)." },
+          { n: 64, zh: "号", py: "hào", fr: "jour du mois / numéro", en: "number/date", tip: "Nombre + 号 = quantième du mois à l'oral (5号 = le 5)." },
+          { n: 65, zh: "星期", py: "xīngqī", fr: "semaine", en: "week", tip: "星期 + 1 à 6 = lundi à samedi ; 星期天/日 = dimanche." },
+          { n: 66, zh: "点", py: "diǎn", fr: "heure (pile)", en: "o'clock", tip: "三点 = 3 heures." },
+          { n: 67, zh: "分钟", py: "fēnzhōng", fr: "minute (durée ou précision)", en: "minute", tip: "Ex: 三点十分(钟) = 3h10." },
+          { n: 68, zh: "现在", py: "xiànzài", fr: "maintenant", en: "now", tip: "现在几点？(Quelle heure est-il maintenant ?)" },
+          { n: 69, zh: "时候", py: "shíhou", fr: "moment, temps (quand)", en: "time", tip: "什么时候？(Quand ?) / ...的时候 (au moment où...)." }
+        ],
+        examples: [
+          "今天: 今天星期三。 (Jīntiān xīngqīsān. - Aujourd'hui, c'est mercredi.)",
+          "明天: 明天去学校。 (Míngtiān qù xuéxiào. - Demain, aller à l'école.)",
+          "昨天: 昨天很冷。 (Zuótiān hěn lěng. - Hier il faisait froid.)",
+          "上午: 上午八点。 (Shàngwǔ bā diǎn. - 8 heures du matin.)",
+          "中午: 中午吃米饭。 (Zhōngwǔ chī mǐfàn. - Manger du riz à midi.)",
+          "下午: 下午三点。 (Xiàwǔ sān diǎn. - 15 heures.)",
+          "年: 二〇二六年。 (èr líng èr liù nián - Année 2026)",
+          "月: 九月十号。 (Jiǔ yuè shí hào. - 10 septembre.)",
+          "号: 十号。 (Shí hào. - Le 10.)",
+          "星期: 星期三。 (Xīngqīsān. - Mercredi.)",
+          "点: 三点。 (Sān diǎn. - 3 heures.)",
+          "分钟: 十分。 (Shí fēn. - 10 minutes.)",
+          "现在: 现在几点？ (Xiànzài jǐ diǎn? - Quelle heure est-il ?) ",
+          "时候: 吃饭的时候。 (Chīfàn de shíhou. - Pendant le repas.)"
+        ]
+      },
+      {
+        name: "C. Famille, Métiers & Titres de civilité (70–80)",
+        words: [
+          { n: 70, zh: "爸爸", py: "bàba", fr: "papa, père", en: "father", tip: "Redoublement affectueux avec 2e syllabe au ton neutre." },
+          { n: 71, zh: "妈妈", py: "māma", fr: "maman, mère", en: "mother", tip: "Clé de la femme (女) + phonétique 马 (mǎ)." },
+          { n: 72, zh: "儿子", py: "érzi", fr: "fils", en: "son", tip: "儿 (enfant) + 子 (suffixe nominal)." },
+          { n: 73, zh: "女儿", py: "nǚ'ér", fr: "fille (enfant)", en: "daughter", tip: "女 (femme) + 儿 (enfant)." },
+          { n: 74, zh: "老师", py: "lǎoshī", fr: "professeur, enseignant", en: "teacher", tip: "老 (vénérable) + 师 (maître). Titre très respectueux." },
+          { n: 75, zh: "学生", py: "xuésheng", fr: "étudiant, élève", en: "student", tip: "学 (étudier) + 生 (personne/vie)." },
+          { n: 76, zh: "同学", py: "tóngxué", fr: "camarade de classe", en: "classmate", tip: "同 (même) + 学 (étude)." },
+          { n: 77, zh: "朋友", py: "péngyou", fr: "ami(e)", en: "friend", tip: "好朋友 = bon ami." },
+          { n: 78, zh: "医生", py: "yīshēng", fr: "médecin, docteur", en: "doctor", tip: "医 (médecine) + 生 (professionnel)." },
+          { n: 79, zh: "先生", py: "xiānsheng", fr: "Monsieur (ou mari)", en: "sir", tip: "Nom de famille + 先生 : 王先生 (Monsieur Wang)." },
+          { n: 80, zh: "小姐", py: "xiǎojiě", fr: "Mademoiselle", en: "Miss", tip: "Nom de famille + 小姐 : 李小姐 (Mademoiselle Li)." }
+        ],
+        examples: [
+          "爸爸: 我爸爸是医生。 (Wǒ bàba shì yīshēng. - Mon père est médecin.)",
+          "妈妈: 我妈妈是老师。 (Wǒ māma shì lǎoshī. - Ma mère est professeure.)",
+          "儿子: 他是我的儿子。 (Tā shì wǒ de érzi. - C'est mon fils.)",
+          "女儿: 她是我的女儿。 (Tā shì wǒ de nǚ'ér. - C'est ma fille.)",
+          "老师: 老师好！ (Lǎoshī hǎo! - Bonjour professeur !)",
+          "学生: 我们是学生。 (Wǒmen shì xuésheng. - Nous sommes étudiants.)",
+          "同学: 我的新同学。 (Wǒ de tóngxué. - Mon camarade.)",
+          "朋友: 他是我的好朋友。 (Tā shì wǒ de péngyou. - C'est mon ami.)",
+          "医生: 医生在医院。 (Yīshēng zài yīyuàn. - Le médecin est à l'hôpital.)",
+          "先生: 王先生。 (Wáng xiānsheng. - Monsieur Wang.)",
+          "小姐: 李小姐。 (Lǐ xiǎojiě. - Mademoiselle Li.)"
+        ]
+      },
+      {
+        name: "D. Nourriture, Boissons & Objets du quotidien (81–89)",
+        words: [
+          { n: 81, zh: "衣服", py: "yīfu", fr: "vêtement(s)", en: "cloth", tip: "Classificateur : 一件衣服 (un vêtement)." },
+          { n: 82, zh: "水", py: "shuǐ", fr: "eau", en: "water", tip: "Pictogramme d'un cours d'eau." },
+          { n: 83, zh: "菜", py: "cài", fr: "plat cuisiné, légume", en: "dish", tip: "中国菜 = cuisine chinoise / plats chinois." },
+          { n: 84, zh: "米饭", py: "mǐfàn", fr: "riz cuit", en: "rice", tip: "米 (grain de riz) + 饭 (repas)." },
+          { n: 85, zh: "水果", py: "shuǐguǒ", fr: "fruit(s)", en: "fruit", tip: "水 (eau/juteux) + 果 (fruit)." },
+          { n: 86, zh: "苹果", py: "píngguǒ", fr: "pomme", en: "apple", tip: "Clé de l'herbe/plante (艹) en haut." },
+          { n: 87, zh: "茶", py: "chá", fr: "thé", en: "tea", tip: "喝茶 = boire du thé." },
+          { n: 88, zh: "杯子", py: "bēizi", fr: "tasse, verre, gobelet", en: "cup", tip: "Clé du bois (木) + 子." },
+          { n: 89, zh: "钱", py: "qián", fr: "argent (monnaie)", en: "money", tip: "Clé du métal/or (钅) à gauche. 多少钱？(Combien ça coûte ?)" }
+        ],
+        examples: [
+          "衣服: 买衣服。 (Mǎi yīfu. - Acheter des vêtements.)",
+          "水: 喝水。 (Hē shuǐ. - Boire de l'eau.)",
+          "菜: 吃中国菜。 (Chī Zhōngguó cài. - Manger chinois.)",
+          "米饭: 吃米饭。 (Chī mǐfàn. - Manger du riz.)",
+          "水果: 吃水果。 (Chī shuǐguǒ. - Manger des fruits.)",
+          "苹果: 喜欢吃苹果。 (Xǐhuan chī píngguǒ. - Aimer manger des pommes.)",
+          "茶: 喝茶。 (Hē chá. - Boire du thé.)",
+          "杯子: 桌子上有杯子。 (Zhuōzi shàng yǒu bēizi. - Il y a une tasse sur la table.)",
+          "钱: 多少钱？ (Duōshǎo qián? - Combien ça coûte ?)"
+        ]
+      },
+      {
+        name: "E. Transports, Électronique, Météo & Animaux (90–97)",
+        words: [
+          { n: 90, zh: "飞机", py: "fēijī", fr: "avion", en: "airplane", tip: "飞 (voler) + 机 (machine)." },
+          { n: 91, zh: "出租车", py: "chūzūchē", fr: "taxi", en: "taxi", tip: "出租 (louer) + 车 (véhicule)." },
+          { n: 92, zh: "电视", py: "diànshì", fr: "télévision", en: "television", tip: "电 (électricité) + 视 (regarder)." },
+          { n: 93, zh: "电脑", py: "diànnǎo", fr: "ordinateur", en: "computer", tip: "电 (électricité) + 脑 (cerveau) = « cerveau électrique »." },
+          { n: 94, zh: "电影", py: "diànyǐng", fr: "film, cinéma", en: "movie", tip: "电 (électricité) + 影 (ombre/image)." },
+          { n: 95, zh: "天气", py: "tiānqì", fr: "temps (météo)", en: "weather", tip: "天 (ciel) + 气 (air/souffle)." },
+          { n: 96, zh: "猫", py: "māo", fr: "chat", en: "cat", tip: "Clé des animaux (犭) + phonétique 苗 (miáo ~ miaou !)." },
+          { n: 97, zh: "狗", py: "gǒu", fr: "chien", en: "dog", tip: "Clé des animaux (犭) + 句." }
+        ],
+        examples: [
+          "飞机: 坐飞机去北京。 (Zuò fēijī qù Běijīng. - Prendre l'avion pour aller à Pékin.)",
+          "出租车: 坐出租车。 (Zuò chūzūchē. - Prendre le taxi.)",
+          "电视: 看电视。 (Kàn diànshì. - Regarder la télévision.)",
+          "电脑: 椅子后面有电脑。 (Yǐzi hòumiàn yǒu diànnǎo. - Il y a un ordinateur derrière la chaise.)",
+          "电影: 看电影。 (Kàn diànyǐng. - Regarder un film.)",
+          "天气: 今天天气很好。 (Jīntiān tiānqì hěn hǎo. - Le temps est magnifique aujourd'hui.)",
+          "猫: 我有一只小猫。 (Wǒ yǒu yī zhī xiǎo māo. - J'ai un petit chat.)",
+          "狗: 我有一只大狗。 (Wǒ yǒu yì zhī dà gǒu. - J'ai un grand chien.)"
+        ]
+      },
+      {
+        name: "F. Notions générales, Études & Mobilier (98–105)",
+        words: [
+          { n: 98, zh: "东西", py: "dōngxi", fr: "chose, objet, truc", en: "thing", tip: "东 (est) + 西 (ouest) = tout ce qui existe entre l'est et l'ouest." },
+          { n: 99, zh: "人", py: "rén", fr: "personne, être humain", en: "person", tip: "Pictogramme d'un humain marchant sur deux jambes." },
+          { n: 100, zh: "名字", py: "míngzi", fr: "nom, prénom", en: "name", tip: "你叫什么名字？(Comment t'appelles-tu ?)" },
+          { n: 101, zh: "书", py: "shū", fr: "livre", en: "book", tip: "Classificateur : 本 (一本书)." },
+          { n: 102, zh: "汉语", py: "Hànyǔ", fr: "langue chinoise (mandarin)", en: "Mandarin Chinese", tip: "汉 (ethnie Han) + 语 (langue)." },
+          { n: 103, zh: "字", py: "zì", fr: "caractère chinois, mot écrit", en: "character", tip: "汉字 = caractère chinois. 写字 = écrire des caractères." },
+          { n: 104, zh: "桌子", py: "zhuōzi", fr: "table, bureau", en: "desk", tip: "Clé du bois (木) en bas." },
+          { n: 105, zh: "椅子", py: "yǐzi", fr: "chaise", en: "chair", tip: "Clé du bois (木) à gauche." }
+        ],
+        examples: [
+          "东西: 买东西。 (Mǎi dōngxi. - Faire des achats.)",
+          "人: 里面有很多人。 (Lǐmiàn yǒu hěn duō rén. - Il y a beaucoup de monde à l'intérieur.)",
+          "名字: 我的名字叫王明。 (Wǒ de míngzi jiào Wáng Míng. - Je m'appelle Wang Ming.)",
+          "书: 看三本书。 (Kàn sān běn shū. - Lire trois livres.)",
+          "汉语: 学习汉语。 (Xuéxí Hànyǔ. - Étudier le chinois.)",
+          "字: 写汉字。 (Xiě Hànzì. - Écrire des caractères chinois.)",
+          "桌子: 桌子上面有杯子。 (Zhuōzi shàng yǒu bēizi. - Il y a une tasse sur la table.)",
+          "椅子: 椅子后面。 (Yǐzi hòumiàn. - Derrière la chaise.)"
+        ]
+      }
+    ]
+  },
+  {
+    id: "verb",
+    title: "5. Verbes & Expressions Verbales de Politesse",
+    range: "N° 106 à 141",
+    cssClass: "cat-verb",
+    logic: "🔗 <strong>Lien logique :</strong> Aucune conjugaison en chinois ! Le verbe reste identique à toutes les personnes et à tous les temps. On exprime le temps par les repères temporels (56–69) ou la particule <code>了</code>. Notez la différence entre <code>会</code> (savoir-faire appris) et <code>能</code> (possibilité physique/permission).",
+    subgroups: [
+      {
+        name: "A. Formules de politesse & Interaction sociale (106–111)",
+        words: [
+          { n: 106, zh: "谢谢", py: "xièxie", fr: "merci, remercier", en: "thank", tip: "Réponse associée : 不客气 (107)." },
+          { n: 107, zh: "不客气", py: "bú kèqi", fr: "de rien, je vous en prie", en: "you are welcome", tip: "Littéralement : « ne soyez pas cérémonieux »." },
+          { n: 108, zh: "再见", py: "zàijiàn", fr: "au revoir", en: "good-bye", tip: "再 (de nouveau) + 见 (voir) = « à se revoir »." },
+          { n: 109, zh: "请", py: "qǐng", fr: "s'il vous plaît / inviter", en: "please", tip: "En tête de phrase pour politesse : 请坐 (Asseyez-vous svp)." },
+          { n: 110, zh: "对不起", py: "duìbuqǐ", fr: "pardon, désolé", en: "sorry", tip: "Réponse associée : 没关系 (111)." },
+          { n: 111, zh: "没关系", py: "méi guānxi", fr: "ce n'est pas grave, il n'y a pas de quoi", en: "It doesn't matter", tip: "Littéralement : « pas de conséquence/relation »." }
+        ],
+        examples: [
+          "谢谢: 谢谢你！ (Xièxie nǐ! - Merci !)",
+          "不客气: 不客气。 (Bú kèqi. - De rien.)",
+          "再见: 老师，再见！ (Lǎoshī, zàijiàn! - Au revoir professeur !)",
+          "请: 请坐。 (Qǐng zuò. - Asseyez-vous s'il vous plaît.)",
+          "对不起: 对不起！ (Duìbuqǐ! - Désolé !)",
+          "没关系: 没关系。 (Méi guānxi. - Ce n'est pas grave.)"
+        ]
+      },
+      {
+        name: "B. Verbes d'état, Perception & Communication (112–120)",
+        words: [
+          { n: 112, zh: "是", py: "shì", fr: "être (relie deux noms)", en: "be (am, is, are)", tip: "⚠️ Jamais devant un adjectif seul ! Ex: 我是老师 (Je suis prof)." },
+          { n: 113, zh: "有", py: "yǒu", fr: "avoir, posséder / il y a", en: "have", tip: "Négation unique : 没有 (méiyǒu)." },
+          { n: 114, zh: "看", py: "kàn", fr: "regarder, voir, lire (un livre/film)", en: "look", tip: "看书 (lire un livre), 看电影 (regarder un film)." },
+          { n: 115, zh: "听", py: "tīng", fr: "écouter", en: "listen", tip: "Clé de la bouche (口) à gauche." },
+          { n: 116, zh: "说", py: "shuō", fr: "parler, dire", en: "speak", tip: "Clé de la parole (讠). 说汉语 (parler chinois)." },
+          { n: 117, zh: "读", py: "dú", fr: "lire (à voix haute / étudier)", en: "read", tip: "Clé de la parole (讠) + 卖." },
+          { n: 118, zh: "写", py: "xiě", fr: "écrire", en: "write", tip: "写汉字 (écrire des caractères chinois)." },
+          { n: 119, zh: "看见", py: "kànjiàn", fr: "voir, apercevoir (résultat visuel)", en: "see", tip: "看 (regarder) + 见 (percevoir) = action réussie." },
+          { n: 120, zh: "叫", py: "jiào", fr: "s'appeler, appeler", en: "call", tip: "(Caractère restauré du PDF). 我叫... (Je m'appelle...)." }
+        ],
+        examples: [
+          "是: 我是中国人。 (Wǒ shì Zhōngguórén. - Je suis Chinois.)",
+          "有: 我有一只猫。 (Wǒ yǒu yī zhī māo. - J'ai un chat.)",
+          "看: 看书。 (Kàn shū. - Lire un livre.)",
+          "听: 听老师说话。 (Tīng lǎoshī shuōhuà. - Écouter le professeur parler.)",
+          "说: 说汉语。 (Shuō Hànyǔ. - Parler chinois.)",
+          "读: 读汉字。 (Dú Hànzì. - Lire des caractères.)",
+          "写: 写字。 (Xiě zì. - Écrire des caractères.)",
+          "看见: 我看见他。 (Wǒ kànjiàn tā. - Je l'ai aperçu.)",
+          "叫: 我叫王明。 (Wǒ jiào Wáng Míng. - Je m'appelle Wang Ming.)"
+        ]
+      },
+      {
+        name: "C. Mouvement, Actions quotidiennes & Vie (121–135)",
+        words: [
+          { n: 121, zh: "来", py: "lái", fr: "venir (vers le locuteur)", en: "come", tip: "Opposé directionnel de 去 (123)." },
+          { n: 122, zh: "回", py: "huí", fr: "rentrer, retourner", en: "return", tip: "(Caractère restauré du PDF). 回家 (rentrer à la maison)." },
+          { n: 123, zh: "去", py: "qù", fr: "aller (s'éloigner du locuteur)", en: "go", tip: "去学校 (aller à l'école)." },
+          { n: 124, zh: "吃", py: "chī", fr: "manger", en: "eat", tip: "Clé de la bouche (口). 吃饭 (manger / prendre un repas)." },
+          { n: 125, zh: "喝", py: "hē", fr: "boire", en: "drink", tip: "Clé de la bouche (口). 喝水 (boire de l'eau)." },
+          { n: 126, zh: "睡觉", py: "shuìjiào", fr: "dormir", en: "sleep", tip: "Verbe séparable (睡 = dormir + 觉 = sommeil)." },
+          { n: 127, zh: "打电话", py: "dǎ diànhuà", fr: "téléphoner, passer un appel", en: "make phone call", tip: "打 (frapper/composer) + 电话 (téléphone)." },
+          { n: 128, zh: "做", py: "zuò", fr: "faire, fabriquer", en: "do", tip: "做饭 (cuisiner), 做工作 (faire un travail)." },
+          { n: 129, zh: "买", py: "mǎi", fr: "acheter", en: "buy", tip: "买东西 (faire des achats)." },
+          { n: 130, zh: "开", py: "kāi", fr: "ouvrir / conduire / allumer", en: "open", tip: "开车 (conduire une voiture), 开门 (ouvrir la porte)." },
+          { n: 131, zh: "坐", py: "zuò", fr: "s'asseoir / prendre (un transport)", en: "sit", tip: "Deux personnes (人) assises sur la terre (土). 坐飞机 (prendre l'avion)." },
+          { n: 132, zh: "住", py: "zhù", fr: "habiter, résider", en: "live", tip: "我在家北京 (J'habite à Pékin)." },
+          { n: 133, zh: "学习", py: "xuéxí", fr: "étudier, apprendre", en: "study", tip: "学习汉语 (étudier le chinois)." },
+          { n: 134, zh: "工作", py: "gōngzuò", fr: "travailler (ou travail)", en: "work", tip: "À la fois verbe et nom : 在医院工作 (travailler à l'hôpital)." },
+          { n: 135, zh: "下雨", py: "xiàyǔ", fr: "pleuvoir", en: "rain", tip: "下 (tomber) + 雨 (pluie)." }
+        ],
+        examples: [
+          "来: 来北京。 (Lái Běijīng. - Venir à Pékin.)",
+          "回: 回家。 (Huí jiā. - Rentrer à la maison.)",
+          "去: 去学校。 (Qù xuéxiào. - Aller à l'école.)",
+          "吃: 吃饭。 (Chīfàn. - Manger.)",
+          "喝: 喝茶。 (Hē chá. - Boire du thé.)",
+          "睡觉: 睡觉了。 (Shuìjiào le. - Aller dormir.)",
+          "打电话: 打电话。 (Dǎ diànhuà. - Téléphoner.)",
+          "做: 做饭。 (Zuòfàn. - Cuisiner.)",
+          "买: 买东西。 (Mǎi dōngxi. - Faire des achats.)",
+          "开: 开车。 (Kāichē. - Conduire.)",
+          "坐: 坐飞机。 (Zuò fēijī. - Prendre l'avion.)",
+          "住: 住在北京。 (Zhù zài Běijīng. - Habiter à Pékin.)",
+          "学习: 学习汉语。 (Xuéxí Hànyǔ. - Étudier le chinois.)",
+          "工作: 在医院工作。 (Zài yīyuàn gōngzuò. - Travailler à l'hôpital.)",
+          "下雨: 下雨了。 (Xiàyǔ le. - Il pleut.)"
+        ]
+      },
+      {
+        name: "D. Sentiments, Volonté & Verbes modaux (136–141)",
+        words: [
+          { n: 136, zh: "爱", py: "ài", fr: "aimer (amour fort, affection)", en: "love", tip: "我爱你 (Je t'aime)." },
+          { n: 137, zh: "喜欢", py: "xǐhuan", fr: "aimer bien, apprécier", en: "love, like", tip: "Moins fort que 爱, pour les goûts : 喜欢吃苹果." },
+          { n: 138, zh: "想", py: "xiǎng", fr: "vouloir, avoir envie de / penser", en: "want", tip: "我想喝茶 (J'aimerais boire du thé)." },
+          { n: 139, zh: "认识", py: "rènshi", fr: "connaître (quelqu'un), faire connaissance", en: "know", tip: "认识你很高兴 (Enchanté de te connaître)." },
+          { n: 140, zh: "会", py: "huì", fr: "savoir (compétence acquise) / futur probable", en: "can", tip: "我会说汉语 (Je sais parler chinois)." },
+          { n: 141, zh: "能", py: "néng", fr: "pouvoir (capacité physique ou permission)", en: "can, be able to", tip: "我能坐这儿吗？(Puis-je m'asseoir ici ?)" }
+        ],
+        examples: [
+          "爱: 我爱爸爸。 (Wǒ ài bàba. - J'aime mon père.)",
+          "喜欢: 喜欢吃苹果。 (Xǐhuan chī píngguǒ. - Aimer manger des pommes.)",
+          "想: 我想喝水。 (Wǒ xiǎng hē shuǐ. - Je veux boire de l'eau.)",
+          "认识: 认识你很高兴。 (Rènshi nǐ hěn gāoxìng. - Enchanté de te connaître.)",
+          "会: 我会说汉语。 (Wǒ huì shuō Hànyǔ. - Je sais parler chinois.)",
+          "能: 我能去。 (Wǒ néng qù. - Je peux y aller.)"
+        ]
+      }
+    ]
+  },
+  {
+    id: "adj",
+    title: "6. Adjectifs Qualificatifs (Par Paires d'Antonymes)",
+    range: "N° 142 à 150",
+    cssClass: "cat-adj",
+    logic: "🔗 <strong>Lien logique :</strong> En chinois, les adjectifs fonctionnent comme des <strong>verbes d'état</strong> : ils ne prennent jamais <code>是</code>, mais s'accompagnent de <code>很</code> (très/neutre), <code>不</code> (négation) ou <code>太...了</code> (trop). Apprenez-les par paires opposées !",
+    subgroups: [
+      {
+        name: "Les 9 Adjectifs du HSK 1 (142–150)",
+        words: [
+          { n: 142, zh: "好", py: "hǎo", fr: "bon, bien", en: "good", tip: "Clé de la femme (女) + enfant (子) = le bonheur/le bien." },
+          { n: 143, zh: "大", py: "dà", fr: "grand", en: "big", tip: "Une personne (人) les bras grands ouverts. Antonyme : 小 (144)." },
+          { n: 144, zh: "小", py: "xiǎo", fr: "petit", en: "small", tip: "Antonyme de 大 (143)." },
+          { n: 145, zh: "多", py: "duō", fr: "nombreux, beaucoup", en: "many, much", tip: "Antonyme de 少 (146)." },
+          { n: 146, zh: "少", py: "shǎo", fr: "peu nombreux, peu", en: "few, little", tip: "Antonyme de 多 (145)." },
+          { n: 147, zh: "冷", py: "lěng", fr: "froid", en: "cold", tip: "Clé de la glace (冫) à gauche ! (Corrigé vs PDF)." },
+          { n: 148, zh: "热", py: "rè", fr: "chaud", en: "hot", tip: "Clé des 4 gouttes de feu (灬) en bas ! (Corrigé vs PDF)." },
+          { n: 149, zh: "高兴", py: "gāoxìng", fr: "content, heureux, joyeux", en: "happy", tip: "高 (haut) + 兴 (enthousiasme)." },
+          { n: 150, zh: "漂亮", py: "piàoliang", fr: "joli, beau", en: "beautiful", tip: "Très utilisé pour les personnes, vêtements et lieux." }
+        ],
+        examples: [
+          "好: 天气很好。 (Tiānqì hěn hǎo. - Le temps est beau.)",
+          "大: 我有一只大狗。 (Wǒ yǒu yì zhī dà gǒu. - J'ai un grand chien.)",
+          "小: 小猫。 (Xiǎo māo. - Un petit chat.)",
+          "多: 里面人很多。 (Lǐmiàn rén hěn duō. - Il y a beaucoup de monde à l'intérieur.)",
+          "少: 里面人很少。 (Lǐmiàn rén hěn shǎo. - Il y a peu de monde à l'intérieur.)",
+          "冷: 昨天很冷。 (Zuótiān hěn lěng. - Hier il faisait froid.)",
+          "热: 今天很热。 (Jīntiān hěn rè. - Aujourd'hui il fait chaud.)",
+          "高兴: 我很高兴。 (Wǒ hěn gāoxìng. - Je suis très heureux.)",
+          "漂亮: 衣服很漂亮。 (Yīfu hěn piàoliang. - Les vêtements sont très jolis.)"
+        ]
+      }
+    ]
+  }
+];
+
+let learnedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+let storyLexiconReady = false;
+let currentStatusTab = 'all';
+let currentWriter = null;
+let currentCharData = null;
+let currentStepIndex = 0;
+let lastFocusedElement = null;
+
+
+function detectTone(syllable) {
+  if (/[āēīōūǖĀĒĪŌŪǕ]/.test(syllable)) return 1;
+  if (/[áéíóúǘÁÉÍÓÚǗ]/.test(syllable)) return 2;
+  if (/[ǎěǐǒǔǚǍĚǏǑǓǙ]/.test(syllable)) return 3;
+  if (/[àèìòùǜÀÈÌÒÙǛ]/.test(syllable)) return 4;
+  return 5; // neutral tone
+}
+
+function splitPinyinSyllables(pyClean) {
+  const explicitMap = {
+    "women": ["wǒ", "men"],
+    "wǒmen": ["wǒ", "men"],
+    "zhè (zhèr)": ["zhè", "zhèr"],
+    "nà (nàr)": ["nà", "nàr"],
+    "nǎr": ["nǎr"],
+    "shénme": ["shén", "me"],
+    "duōshǎo": ["duō", "shǎo"],
+    "zěnme": ["zěn", "me"],
+    "zěnmeyàng": ["zěn", "me", "yàng"],
+    "yīdiǎnr": ["yī", "diǎnr"],
+    "xuéxiào": ["xué", "xiào"],
+    "fàndiàn": ["fàn", "diàn"],
+    "shāngdiàn": ["shāng", "diàn"],
+    "yīyuàn": ["yī", "yuàn"],
+    "Zhōngguó": ["Zhōng", "guó"],
+    "Běijīng": ["Běi", "jīng"],
+    "qiánmiàn": ["qián", "miàn"],
+    "hòumiàn": ["hòu", "miàn"],
+    "lǐmiàn": ["lǐ", "miàn"],
+    "jīntiān": ["jīn", "tiān"],
+    "míngtiān": ["míng", "tiān"],
+    "zuótiān": ["zuó", "tiān"],
+    "shàngwǔ": ["shàng", "wǔ"],
+    "zhōngwǔ": ["zhōng", "wǔ"],
+    "xiàwǔ": ["xià", "wǔ"],
+    "xīngqī": ["xīng", "qī"],
+    "fēnzhōng": ["fēn", "zhōng"],
+    "xiànzài": ["xiàn", "zài"],
+    "shíhou": ["shí", "hou"],
+    "bàba": ["bà", "ba"],
+    "māma": ["mā", "ma"],
+    "érzi": ["ér", "zi"],
+    "nǚ'ér": ["nǚ", "ér"],
+    "lǎoshī": ["lǎo", "shī"],
+    "xuésheng": ["xué", "sheng"],
+    "tóngxué": ["tóng", "xué"],
+    "péngyou": ["péng", "you"],
+    "yīshēng": ["yī", "shēng"],
+    "xiānsheng": ["xiān", "sheng"],
+    "xiǎojiě": ["xiǎo", "jiě"],
+    "yīfu": ["yī", "fu"],
+    "mǐfàn": ["mǐ", "fàn"],
+    "shuǐguǒ": ["shuǐ", "guǒ"],
+    "píngguǒ": ["píng", "guǒ"],
+    "bēizi": ["bēi", "zi"],
+    "fēijī": ["fēi", "jī"],
+    "chūzūchē": ["chū", "zū", "chē"],
+    "diànshì": ["diàn", "shì"],
+    "diànnǎo": ["diàn", "nǎo"],
+    "diànyǐng": ["diàn", "yǐng"],
+    "tiānqì": ["tiān", "qì"],
+    "dōngxi": ["dōng", "xi"],
+    "míngzi": ["míng", "zi"],
+    "Hànyǔ": ["Hàn", "yǔ"],
+    "zhuōzi": ["zhuō", "zi"],
+    "yǐzi": ["yǐ", "zi"],
+    "xièxie": ["xiè", "xie"],
+    "bú kèqi": ["bú", "kè", "qi"],
+    "zàijiàn": ["zài", "jiàn"],
+    "duìbuqǐ": ["duì", "bu", "qǐ"],
+    "méi guānxi": ["méi", "guān", "xi"],
+    "kànjiàn": ["kàn", "jiàn"],
+    "shuìjiào": ["shuì", "jiào"],
+    "dǎ diànhuà": ["dǎ", "diàn", "huà"],
+    "xuéxí": ["xué", "xí"],
+    "gōngzuò": ["gōng", "zuò"],
+    "xiàyǔ": ["xià", "yǔ"],
+    "xǐhuan": ["xǐ", "huan"],
+    "rènshi": ["rèn", "shi"],
+    "gāoxìng": ["gāo", "xìng"],
+    "piàoliang": ["piào", "liang"]
+  };
+  if (explicitMap[pyClean]) return explicitMap[pyClean];
+  return pyClean.split(/\s+/);
+}
+
+function formatHanziWithTones(zh, py) {
+  const syllables = splitPinyinSyllables(py);
+  let sylIdx = 0;
+  const toneSpan = (ch, tone) => `<span class="tone-char vocab-char tone-${tone}" title="Cliquer pour voir le tracé et l'étymologie" data-char="${ch}">${ch}</span>`;
+  return Array.from(zh).map(ch => {
+    if (!/[\u4e00-\u9fff]/.test(ch)) return ch;
+    if (ch === '儿' && sylIdx > 0 && syllables[sylIdx - 1]?.endsWith('r')) {
+      return toneSpan(ch, detectTone(syllables[sylIdx - 1]));
+    }
+    const syl = syllables[sylIdx] || syllables[syllables.length - 1] || '';
+    sylIdx++;
+    return toneSpan(ch, detectTone(syl));
+  }).join('');
+}
+
+function renderVocabulary() {
+  const container = el('vocabularyContainer');
+  const containerFrag = document.createDocumentFragment();
+
+  categories.forEach(cat => {
+    const section = document.createElement('section');
+    section.className = `category-section ${cat.cssClass}`;
+    section.dataset.cat = cat.id;
+
+    let totalInCat = cat.subgroups.reduce((acc, sg) => acc + sg.words.length, 0);
+
+    let html = `
+      <div class="category-header">
+        <h2>${cat.title}</h2>
+        <span class="badge-count">${cat.range} (${totalInCat} mots)</span>
+      </div>
+      <div class="logic-note">${cat.logic}</div>
+    `;
+
+    cat.subgroups.forEach(sg => {
+      let allSgLearned = sg.words.length > 0 && sg.words.every(w => learnedSet.has(w.n));
+      const hideSg = (currentStatusTab === 'unlearned' && allSgLearned);
+
+      html += `<div class="sub-group-wrapper" data-subgroup-name="${encodeURIComponent(sg.name)}" style="${hideSg ? 'display:none;' : ''}">`;
+      html += `<div class="sub-group-title">${sg.name}</div>`;
+      html += `<div class="words-grid">`;
+      sg.words.forEach(w => {
+        const isLearned = learnedSet.has(w.n);
+        html += `
+          <div class="word-card ${isLearned ? 'learned' : ''}" data-search="${escAttr(`${w.n} ${w.zh} ${w.py} ${w.fr} ${w.en}`.toLowerCase())}" id="card-${w.n}">
+            <div>
+              <div class="card-top">
+                <span class="word-num">N° ${w.n}</span>
+                <input type="checkbox" class="check-learned" title="Marquer comme appris" ${isLearned ? 'checked' : ''}>
+              </div>
+              <div class="hanzi">${formatHanziWithTones(w.zh, w.py)}</div>
+              <div class="pinyin">${w.py}</div>
+              <div class="meaning">${w.fr}</div>
+              <div class="meaning-en">(${w.en})</div>
+            </div>
+            <div class="mnemonic">💡 ${w.tip}</div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+
+      // Phrases d'exemple assorties à la couleur de la catégorie + numérotation HSK + mots cliquables
+      if (sg.examples) {
+        html += `<div class="cat-examples-box">`;
+        html += `<h3>PHRASES D'EXEMPLE ✍️:</h3>`;
+        html += `<ul>`;
+        sg.examples.forEach((ex, idx) => {
+          const wordObj = sg.words[idx];
+          const hskNum = wordObj ? wordObj.n : (idx + 1);
+          const colonIdx = ex.indexOf(':');
+          const rest = colonIdx !== -1 ? ex.slice(colonIdx + 1).trim() : ex;
+          const parenIdx = rest.indexOf('(');
+          let zhPart = rest;
+          let transPart = '';
+          if (parenIdx !== -1) {
+            zhPart = rest.slice(0, parenIdx).trim();
+            transPart = rest.slice(parenIdx).trim();
+          }
+          html += `<li data-n="${hskNum}" data-search="${escAttr(ex.toLowerCase())}"><span class="ex-num-label">n°${hskNum} :</span> <span class="ex-zh-bold tokenize-zh">${zhPart}</span> ${transPart}</li>`;
+        });
+        html += `</ul></div>`;
+      }
+      html += `</div>`;
+    });
+
+    section.innerHTML = html;
+    containerFrag.appendChild(section);
+  });
+
+  container.replaceChildren(containerFrag);
+
+  updateProgress();
+
+  // Les phrases d'exemple viennent d'être recréées : on leur remet leurs mots cliquables
+  // (au premier appel, le lexique n'est pas encore chargé : tokenizeStory() s'en charge alors)
+  if (storyLexiconReady) tokenizeElements('.tokenize-zh');
+}
+
+function hidePopover() {
+  const pop = el('wordPopover');
+  if (pop) pop.style.display = 'none';
+}
+
+function setStatusTab(tab) {
+  currentStatusTab = tab;
+  el('tabAllWords').classList.toggle('active', tab === 'all');
+  el('tabUnlearnedWords').classList.toggle('active', tab === 'unlearned');
+
+  // L'histoire est masquée en mode « À réviser » (display:none : le DOM n'est pas touché,
+  // donc ses mots restent cliquables au retour sur « Tous »)
+  const story = el('storySection');
+  if (story) story.style.display = (tab === 'unlearned') ? 'none' : '';
+  hidePopover();
+  document.querySelectorAll('.story-word.active-word').forEach(s => s.classList.remove('active-word'));
+
+  filterWords();
+}
+
+function toggleLearned(num, checked) {
+  learnedSet[checked ? 'add' : 'delete'](num);
+  el(`card-${num}`).classList.toggle('learned', checked);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedSet]));
+  updateProgress();
+
+  // Pas de re-render complet (sinon les phrases d'exemple perdaient leurs mots cliquables) :
+  // filterWords() suffit à masquer/afficher cartes et sous-parties.
+  filterWords();
+}
+
+function updateProgress() {
+  const count = learnedSet.size;
+  const remaining = HSK_WORDS_COUNT - count;
+  const pct = Math.round((count / HSK_WORDS_COUNT) * 100);
+  el('progressBar').style.width = pct + '%';
+  el('progressText').textContent = `Progression : ${count} / ${HSK_WORDS_COUNT} mots maîtrisés (${pct}%)`;
+  const badge = el('unlearnedCountBadge');
+  if (badge) badge.textContent = remaining;
+}
+
+function resetProgress() {
+  if (confirm("Réinitialiser toutes vos cases cochées ?")) {
+    learnedSet.clear();
+    localStorage.removeItem(STORAGE_KEY);
+    renderVocabulary();
+    filterWords();
+  }
+}
+
+const BLUR_LABELS = {
+  'hide-pinyin':    { on: '🔇 Pinyin',    off: '👂 Pinyin' },
+  'hide-meaning':   { on: '📕 Traduction', off: '📖 Traduction' },
+  'blur-story-py':  { on: '🔇 Pinyin',    off: '👂 Pinyin' },
+  'blur-story-fr':  { on: '📕 Traduction', off: '📖 Traduction' }
+};
+
+function toggleBlur(scopeEl, className, btn) {
+  scopeEl.classList.toggle(className);
+  btn.classList.toggle('active');
+  const labels = BLUR_LABELS[className];
+  btn.innerHTML = btn.classList.contains('active') ? labels.on : labels.off;
+}
+
+function filterWords() {
+  const query = el('searchInput').value.toLowerCase().trim();
+  const selectedCat = el('catFilter').value;
+  let totalVisibleCards = 0;
+
+  // Pendant une recherche : on masque les schémas 1-3 et l'histoire de synthèse
+  const schemas = el('schemasGrid');
+  if (schemas) schemas.style.display = query ? 'none' : '';
+  const storySec = el('storySection');
+  if (storySec) storySec.style.display = (query || currentStatusTab === 'unlearned') ? 'none' : '';
+  if (query) hidePopover();
+
+  document.querySelectorAll('.category-section').forEach(sec => {
+    const catMatch = (selectedCat === 'all' || sec.dataset.cat === selectedCat);
+    if (!catMatch) {
+      sec.style.display = 'none';
+      return;
+    }
+
+    let visibleCardsInSec = 0;
+    sec.querySelectorAll('.sub-group-wrapper').forEach(sgWrap => {
+      let visibleCardsInSg = 0;
+      let allSgLearned = true;
+
+      const visibleNums = new Set();
+
+      sgWrap.querySelectorAll('.word-card').forEach(card => {
+        const text = card.getAttribute('data-search');
+        const wordNum = parseInt(card.id.replace('card-', ''), 10);
+        const isLearned = learnedSet.has(wordNum);
+
+        if (!isLearned) {
+          allSgLearned = false;
+        }
+
+        // Une fiche correspond uniquement si ses propres champs (n°, hanzi, pinyin, français, anglais) contiennent la recherche.
+        const queryMatch = !query || text.includes(query);
+        const statusMatch = (currentStatusTab === 'all') || (!isLearned);
+        if (statusMatch && queryMatch) {
+          visibleNums.add(wordNum);
+          card.style.display = 'flex';
+          visibleCardsInSg++;
+          visibleCardsInSec++;
+          totalVisibleCards++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      // Pendant une recherche, on ne garde que les phrases d'exemple des fiches affichées
+      sgWrap.querySelectorAll('.cat-examples-box li').forEach(li => {
+        const n = parseInt(li.getAttribute('data-n'), 10);
+        li.style.display = (!query || visibleNums.has(n)) ? '' : 'none';
+        li.classList.toggle('ex-hit', !!query && visibleNums.has(n) && (li.getAttribute('data-search') || '').includes(query));
+      });
+      const exBox = sgWrap.querySelector('.cat-examples-box');
+      if (exBox) exBox.style.display = (query && visibleCardsInSg === 0) ? 'none' : '';
+
+      if (currentStatusTab === 'unlearned' && allSgLearned) {
+        sgWrap.style.display = 'none';
+      } else {
+        sgWrap.style.display = (visibleCardsInSg > 0 || !query) ? 'block' : 'none';
+      }
+    });
+
+    sec.style.display = visibleCardsInSec > 0 ? 'block' : 'none';
+  });
+
+  const emptyMsg = el('emptyUnlearnedMsg');
+  if (emptyMsg) {
+    emptyMsg.style.display = (currentStatusTab === 'unlearned' && totalVisibleCards === 0 && !query) ? 'block' : 'none';
+  }
+}
+
+renderVocabulary();
+
+const storyLexicon = {
+  "学生": { py: "xuésheng", fr: "étudiant, élève", tag: "HSK 1 — N°75" },
+  "哪国人": { py: "nǎ guórén", fr: "de quelle nationalité / quel pays", tag: "HSK 1 (N°8 + N°49 + N°99)" },
+  "哪": { py: "nǎ", fr: "quel, lequel", tag: "HSK 1 — N°8" },
+  "国": { py: "guó", fr: "pays, nation", tag: "HSK 1 — N°49" },
+  "哪儿": { py: "nǎr", fr: "où", tag: "HSK 1 — N°9" },
+  "怎么": { py: "zěnme", fr: "comment", tag: "HSK 1 — N°14" },
+  "怎么样": { py: "zěnmeyàng", fr: "comment est... / qu'en penses-tu", tag: "HSK 1 — N°15" },
+  "二": { py: "èr", fr: "deux (2)", tag: "HSK 1 — N°17" },
+  "四": { py: "sì", fr: "quatre (4)", tag: "HSK 1 — N°19" },
+  "五": { py: "wǔ", fr: "cinq (5)", tag: "HSK 1 — N°20" },
+  "七": { py: "qī", fr: "sept (7)", tag: "HSK 1 — N°22" },
+  "二十": { py: "èrshí", fr: "vingt (20)", tag: "HSK 1 (N°17 + N°25)" },
+  "这些": { py: "zhèxiē", fr: "ces (pluriel)", tag: "HSK 1 (N°6 + N°29)" },
+  "中国菜": { py: "Zhōngguó cài", fr: "cuisine chinoise / plats chinois", tag: "HSK 1 (N°49 + N°83)" },
+  "中国": { py: "Zhōngguó", fr: "Chine", tag: "HSK 1 — N°49" },
+  "吗": { py: "ma", fr: "particule interrogative (oui/non)", tag: "HSK 1 — N°41" },
+  "下面": { py: "xiàmiàn", fr: "sous, au-dessous", tag: "HSK 1 — N°52" },
+  "有人": { py: "yǒu rén", fr: "il y a du monde / quelqu'un", tag: "HSK 1 (N°113 + N°99)" },
+  "二〇二六": { py: "èr líng èr liù", fr: "2026", tag: "Année" },
+  "年": { py: "nián", fr: "année, an", tag: "HSK 1 — N°62" },
+  "几点": { py: "jǐ diǎn", fr: "quelle heure", tag: "HSK 1 (N°13 + N°66)" },
+  "儿子": { py: "érzi", fr: "fils", tag: "HSK 1 — N°72" },
+  "桌子": { py: "zhuōzi", fr: "table, bureau", tag: "HSK 1 — N°104" },
+  "上": { py: "shàng", fr: "sur, haut, dessus", tag: "HSK 1 — N°51" },
+  "开车": { py: "kāichē", fr: "conduire une voiture", tag: "HSK 1 — N°130" },
+  "请坐": { py: "qǐng zuò", fr: "asseyez-vous s'il vous plaît", tag: "HSK 1 (N°109 + N°131)" },
+  "对不起": { py: "duìbuqǐ", fr: "pardon, désolé", tag: "HSK 1 — N°110" },
+  "没关系": { py: "méi guānxi", fr: "ce n'est pas grave, de rien", tag: "HSK 1 — N°111" },
+  "爱": { py: "ài", fr: "aimer", tag: "HSK 1 — N°136" },
+  "少": { py: "shǎo", fr: "peu, peu nombreux", tag: "HSK 1 — N°146" },
+  "你好": { py: "nǐ hǎo", fr: "bonjour", tag: "HSK 1 (N°3 + N°142)" },
+  "我": { py: "wǒ", fr: "je, me, moi", tag: "HSK 1 — N°1" },
+  "叫": { py: "jiào", fr: "s'appeler, appeler", tag: "HSK 1 — N°120" },
+  "王明": { py: "Wáng Míng", fr: "Wang Ming (nom propre)", tag: "Nom propre" },
+  "今年": { py: "jīnnián", fr: "cette année", tag: "今 + 年 (N°62)" },
+  "二十二": { py: "èrshí-èr", fr: "vingt-deux (22)", tag: "HSK 1 (N°17 + N°25)" },
+  "岁": { py: "suì", fr: "an(s) (âge)", tag: "HSK 1 — N°27" },
+  "是": { py: "shì", fr: "être", tag: "HSK 1 — N°112" },
+  "中国人": { py: "Zhōngguórén", fr: "Chinois(e) (personne de Chine)", tag: "HSK 1 (N°49 + N°99)" },
+  "现在": { py: "xiànzài", fr: "maintenant", tag: "HSK 1 — N°68" },
+  "住": { py: "zhù", fr: "habiter, résider", tag: "HSK 1 — N°132" },
+  "在": { py: "zài", fr: "à, dans, en", tag: "HSK 1 — N°38" },
+  "北京": { py: "Běijīng", fr: "Pékin", tag: "HSK 1 — N°50" },
+  "家": { py: "jiā", fr: "maison, famille, foyer", tag: "HSK 1 — N°44" },
+  "有": { py: "yǒu", fr: "avoir, il y a", tag: "HSK 1 — N°113" },
+  "个": { py: "gè", fr: "classificateur général", tag: "HSK 1 — N°26" },
+  "人": { py: "rén", fr: "personne, être humain", tag: "HSK 1 — N°99" },
+  "爸爸": { py: "bàba", fr: "papa, père", tag: "HSK 1 — N°70" },
+  "妈妈": { py: "māma", fr: "maman, mère", tag: "HSK 1 — N°71" },
+  "一": { py: "yī", fr: "un (1)", tag: "HSK 1 — N°16" },
+  "女儿": { py: "nǚ'ér", fr: "fille (enfant)", tag: "HSK 1 — N°73" },
+  "和": { py: "hé", fr: "et", tag: "HSK 1 — N°37" },
+  "医生": { py: "yīshēng", fr: "médecin, docteur", tag: "HSK 1 — N°78" },
+  "医院": { py: "yīyuàn", fr: "hôpital", tag: "HSK 1 — N°48" },
+  "工作": { py: "gōngzuò", fr: "travailler / travail", tag: "HSK 1 — N°134" },
+  "老师": { py: "lǎoshī", fr: "professeur, enseignant", tag: "HSK 1 — N°74" },
+  "学校": { py: "xuéxiào", fr: "école", tag: "HSK 1 — N°45" },
+  "他们": { py: "tāmen", fr: "ils, eux", tag: "HSK 1 (N°4 + 们)" },
+  "都": { py: "dōu", fr: "tous, tout", tag: "HSK 1 — N°35" },
+  "很": { py: "hěn", fr: "très (lien devant adjectif)", tag: "HSK 1 — N°33" },
+  "忙": { py: "máng", fr: "occupé(e)", tag: "Mot de liaison (HSK 2)" },
+  "但是": { py: "dànshì", fr: "mais, cependant", tag: "Connecteur (HSK 2)" },
+  "高兴": { py: "gāoxìng", fr: "content, heureux", tag: "HSK 1 — N°149" },
+  "只": { py: "zhī", fr: "classificateur pour animaux", tag: "Classificateur animal" },
+  "小": { py: "xiǎo", fr: "petit", tag: "HSK 1 — N°144" },
+  "猫": { py: "māo", fr: "chat", tag: "HSK 1 — N°96" },
+  "大": { py: "dà", fr: "grand", tag: "HSK 1 — N°143" },
+  "狗": { py: "gǒu", fr: "chien", tag: "HSK 1 — N°97" },
+  "它们": { py: "tāmen", fr: "ils, elles (animaux/choses)", tag: "Pronom pluriel" },
+  "漂亮": { py: "piàoliang", fr: "joli, beau", tag: "HSK 1 — N°150" },
+
+  "今天": { py: "jīntiān", fr: "aujourd'hui", tag: "HSK 1 — N°56" },
+  "九": { py: "jiǔ", fr: "neuf (9)", tag: "HSK 1 — N°24" },
+  "月": { py: "yuè", fr: "mois (九月 = septembre)", tag: "HSK 1 — N°63" },
+  "十": { py: "shí", fr: "dix (10)", tag: "HSK 1 — N°25" },
+  "号": { py: "hào", fr: "jour du mois / numéro", tag: "HSK 1 — N°64" },
+  "星期三": { py: "xīngqīsān", fr: "mercredi", tag: "HSK 1 (N°65 + N°18)" },
+  "昨天": { py: "zuótiān", fr: "hier", tag: "HSK 1 — N°58" },
+  "天气": { py: "tiānqì", fr: "temps (météo)", tag: "HSK 1 — N°95" },
+  "冷": { py: "lěng", fr: "froid", tag: "HSK 1 — N°147" },
+  "还": { py: "hái", fr: "encore, de plus, aussi", tag: "Adverbe (HSK 2)" },
+  "下雨": { py: "xiàyǔ", fr: "pleuvoir", tag: "HSK 1 — N°135" },
+  "了": { py: "le", fr: "particule d'action accomplie / changement", tag: "HSK 1 — N°40" },
+  "不": { py: "bù", fr: "ne... pas / non", tag: "HSK 1 — N°31" },
+  "也": { py: "yě", fr: "aussi, également", tag: "Adverbe (HSK 2)" },
+  "热": { py: "rè", fr: "chaud", tag: "HSK 1 — N°148" },
+  "太": { py: "tài", fr: "trop / extrêmement", tag: "HSK 1 — N°34" },
+  "好": { py: "hǎo", fr: "bon, bien, beau", tag: "HSK 1 — N°142" },
+  "上午": { py: "shàngwǔ", fr: "matin (avant midi)", tag: "HSK 1 — N°59" },
+  "八": { py: "bā", fr: "huit (8)", tag: "HSK 1 — N°23" },
+  "点": { py: "diǎn", fr: "heure (pile)", tag: "HSK 1 — N°66" },
+  "分": { py: "fēn", fr: "minute (abréviation de 分钟)", tag: "HSK 1 — N°67" },
+  "去": { py: "qù", fr: "aller", tag: "HSK 1 — N°123" },
+  "学习": { py: "xuéxí", fr: "étudier, apprendre", tag: "HSK 1 — N°133" },
+  "汉语": { py: "Hànyǔ", fr: "langue chinoise (mandarin)", tag: "HSK 1 — N°102" },
+  "里": { py: "lǐ", fr: "dedans, à l'intérieur", tag: "HSK 1 — N°55" },
+  "认识": { py: "rènshi", fr: "connaître, faire connaissance", tag: "HSK 1 — N°139" },
+  "几": { py: "jǐ", fr: "quelques / combien (< 10)", tag: "HSK 1 — N°13" },
+  "新": { py: "xīn", fr: "nouveau", tag: "Adjectif (HSK 2)" },
+  "同学": { py: "tóngxué", fr: "camarade de classe", tag: "HSK 1 — N°76" },
+  "我们": { py: "wǒmen", fr: "nous", tag: "HSK 1 — N°2" },
+  "一起": { py: "yīqǐ", fr: "ensemble", tag: "Adverbe (HSK 2)" },
+  "看": { py: "kàn", fr: "regarder, lire", tag: "HSK 1 — N°114" },
+  "书": { py: "shū", fr: "livre", tag: "HSK 1 — N°101" },
+  "听": { py: "tīng", fr: "écouter", tag: "HSK 1 — N°115" },
+  "说话": { py: "shuōhuà", fr: "parler (說 = parler)", tag: "HSK 1 — N°116" },
+  "读": { py: "dú", fr: "lire à voix haute", tag: "HSK 1 — N°117" },
+  "汉字": { py: "Hànzì", fr: "caractère(s) chinois", tag: "HSK 1 (N°102 + N°103)" },
+  "写": { py: "xiě", fr: "écrire", tag: "HSK 1 — N°118" },
+  "多": { py: "duō", fr: "nombreux, beaucoup", tag: "HSK 1 — N°145" },
+  "字": { py: "zì", fr: "caractère, mot écrit", tag: "HSK 1 — N°103" },
+  "上面": { py: "shàngmiàn", fr: "sur, au-dessus", tag: "HSK 1 — N°51" },
+  "的": { py: "de", fr: "particule de possession / lien", tag: "HSK 1 — N°39" },
+  "三": { py: "sān", fr: "trois (3)", tag: "HSK 1 — N°18" },
+  "本": { py: "běn", fr: "classificateur des livres", tag: "HSK 1 — N°28" },
+  "杯子": { py: "bēizi", fr: "tasse, verre", tag: "HSK 1 — N°88" },
+  "椅子": { py: "yǐzi", fr: "chaise", tag: "HSK 1 — N°105" },
+  "后面": { py: "hòumiàn", fr: "derrière, arrière", tag: "HSK 1 — N°54" },
+  "电脑": { py: "diànnǎo", fr: "ordinateur", tag: "HSK 1 — N°93" },
+
+  "中午": { py: "zhōngwǔ", fr: "midi", tag: "HSK 1 — N°60" },
+  "十二": { py: "shí'èr", fr: "douze (12)", tag: "HSK 1 (N°25 + N°17)" },
+  "朋友": { py: "péngyou", fr: "ami(e)", tag: "HSK 1 — N°77" },
+  "李": { py: "Lǐ", fr: "Li (nom de famille)", tag: "Nom de famille" },
+  "小姐": { py: "xiǎojiě", fr: "Mademoiselle", tag: "HSK 1 — N°80" },
+  "饭店": { py: "fàndiàn", fr: "restaurant", tag: "HSK 1 — N°46" },
+  "吃饭": { py: "chīfàn", fr: "manger, prendre un repas", tag: "HSK 1 — N°124" },
+  "前面": { py: "qiánmiàn", fr: "devant, avant", tag: "HSK 1 — N°53" },
+  "辆": { py: "liàng", fr: "classificateur pour véhicules", tag: "Classificateur" },
+  "出租车": { py: "chūzūchē", fr: "taxi", tag: "HSK 1 — N°91" },
+  "里面": { py: "lǐmiàn", fr: "dedans, à l'intérieur", tag: "HSK 1 — N°55" },
+  "问": { py: "wèn", fr: "demander, poser une question", tag: "Verbe (HSK 2)" },
+  "你": { py: "nǐ", fr: "tu, te, toi", tag: "HSK 1 — N°3" },
+  "想": { py: "xiǎng", fr: "vouloir, avoir envie de", tag: "HSK 1 — N°138" },
+  "吃": { py: "chī", fr: "manger", tag: "HSK 1 — N°124" },
+  "什么": { py: "shénme", fr: "quoi, quel", tag: "HSK 1 — N°11" },
+  "菜": { py: "cài", fr: "plat cuisiné, légume", tag: "HSK 1 — N°83" },
+  "喝": { py: "hē", fr: "boire", tag: "HSK 1 — N°125" },
+  "茶": { py: "chá", fr: "thé", tag: "HSK 1 — N°87" },
+  "还是": { py: "háishi", fr: "ou bien (dans une question)", tag: "Conjonction (HSK 2)" },
+  "水": { py: "shuǐ", fr: "eau", tag: "HSK 1 — N°82" },
+  "说": { py: "shuō", fr: "parler, dire", tag: "HSK 1 — N°116" },
+  "米饭": { py: "mǐfàn", fr: "riz cuit", tag: "HSK 1 — N°84" },
+  "一点儿": { py: "yīdiǎnr", fr: "un peu, un petit peu", tag: "HSK 1 — N°36" },
+  "水果": { py: "shuǐguǒ", fr: "fruit(s)", tag: "HSK 1 — N°85" },
+  "呢": { py: "ne", fr: "particule de rebond (« et toi ? »)", tag: "HSK 1 — N°42" },
+  "她": { py: "tā", fr: "elle", tag: "HSK 1 — N°5" },
+  "喜欢": { py: "xǐhuan", fr: "aimer bien, apprécier", tag: "HSK 1 — N°137" },
+  "苹果": { py: "píngguǒ", fr: "pomme", tag: "HSK 1 — N°86" },
+  "时候": { py: "shíhou", fr: "moment, temps (quand)", tag: "HSK 1 — N°69" },
+  "手机": { py: "shǒujī", fr: "téléphone portable", tag: "Nom (HSK 2)" },
+  "响": { py: "xiǎng", fr: "sonner, retentir", tag: "Verbe" },
+  "接起": { py: "jiēqǐ", fr: "décrocher, répondre", tag: "Verbe" },
+  "电话": { py: "diànhuà", fr: "téléphone, appel", tag: "HSK 1 — N°127" },
+  "喂": { py: "wèi", fr: "allô (au téléphone)", tag: "HSK 1 — N°43" },
+  "请问": { py: "qǐngwèn", fr: "s'il vous plaît / excusez-moi (请 = N°109)", tag: "HSK 1 — N°109" },
+  "谁": { py: "shéi", fr: "qui", tag: "HSK 1 — N°10" },
+  "原来": { py: "yuánlái", fr: "en fait, il s'avère que", tag: "Adverbe" },
+  "打电话": { py: "dǎ diànhuà", fr: "téléphoner, passer un appel", tag: "HSK 1 — N°127" },
+  "来": { py: "lái", fr: "venir", tag: "HSK 1 — N°121" },
+  "他": { py: "tā", fr: "il, lui", tag: "HSK 1 — N°4" },
+  "下午": { py: "xiàwǔ", fr: "après-midi", tag: "HSK 1 — N°61" },
+  "六": { py: "liù", fr: "six (6)", tag: "HSK 1 — N°21" },
+  "会": { py: "huì", fr: "savoir / futur probable (« va »)", tag: "HSK 1 — N°140" },
+  "回": { py: "huí", fr: "rentrer, retourner", tag: "HSK 1 — N°122" },
+  "做饭": { py: "zuòfàn", fr: "cuisiner, faire à manger (做 = N°128)", tag: "HSK 1 — N°128" },
+
+  "买": { py: "mǎi", fr: "acheter", tag: "HSK 1 — N°129" },
+  "东西": { py: "dōngxi", fr: "chose, objet, truc", tag: "HSK 1 — N°98" },
+  "商店": { py: "shāngdiàn", fr: "magasin, boutique", tag: "HSK 1 — N°47" },
+  "看见": { py: "kànjiàn", fr: "voir, apercevoir", tag: "HSK 1 — N°119" },
+  "件": { py: "jiàn", fr: "classificateur pour vêtements", tag: "Classificateur (HSK 2)" },
+  "衣服": { py: "yīfu", fr: "vêtement(s)", tag: "HSK 1 — N°81" },
+  "服务员": { py: "fúwùyuán", fr: "vendeur, serveur", tag: "Nom (HSK 2)" },
+  "这": { py: "zhè", fr: "ce, ceci", tag: "HSK 1 — N°6" },
+  "多少": { py: "duōshǎo", fr: "combien", tag: "HSK 1 — N°12" },
+  "钱": { py: "qián", fr: "argent (monnaie)", tag: "HSK 1 — N°89" },
+  "九十五": { py: "jiǔshí-wǔ", fr: "quatre-vingt-quinze (95)", tag: "HSK 1 (N°24+N°25+N°20)" },
+  "块": { py: "kuài", fr: "yuan (unité monétaire) / morceau", tag: "HSK 1 — N°30" },
+  "那": { py: "nà", fr: "ce, cela", tag: "HSK 1 — N°7" },
+  "又": { py: "yòu", fr: "de nouveau, en outre", tag: "Adverbe" },
+  "一些": { py: "yīxiē", fr: "quelques (一 + 些 N°29)", tag: "HSK 1 — N°29" },
+  "对": { py: "duì", fr: "envers, à (préposition)", tag: "Préposition (HSK 2)" },
+  "谢谢": { py: "xièxie", fr: "merci", tag: "HSK 1 — N°106" },
+  "不客气": { py: "bú kèqi", fr: "de rien, je vous en prie", tag: "HSK 1 — N°107" },
+  "再见": { py: "zàijiàn", fr: "au revoir", tag: "HSK 1 — N°108" },
+  "回到": { py: "huídào", fr: "revenir à (回 = N°122)", tag: "HSK 1 — N°122" },
+  "能": { py: "néng", fr: "pouvoir (capacité / permission)", tag: "HSK 1 — N°141" },
+  "坐": { py: "zuò", fr: "s'asseoir / prendre (un transport)", tag: "HSK 1 — N°131" },
+  "下来": { py: "xiàlái", fr: "descendre / s'installer (下 = N°52, 来 = N°121)", tag: "HSK 1 (N°52 + N°121)" },
+  "电视": { py: "diànshì", fr: "télévision", tag: "HSK 1 — N°92" },
+  "电影": { py: "diànyǐng", fr: "film, cinéma", tag: "HSK 1 — N°94" },
+  "明天": { py: "míngtiān", fr: "demain", tag: "HSK 1 — N°57" },
+  "王": { py: "Wáng", fr: "Wang (nom de famille)", tag: "Nom de famille" },
+  "先生": { py: "xiānsheng", fr: "Monsieur", tag: "HSK 1 — N°79" },
+  "要": { py: "yào", fr: "aller (futur proche), vouloir, devoir", tag: "Auxiliaire (HSK 2)" },
+  "飞机场": { py: "fēijīchǎng", fr: "aéroport (飞机 = avion N°90)", tag: "HSK 1 — N°90" },
+  "飞机": { py: "fēijī", fr: "avion", tag: "HSK 1 — N°90" },
+  "上海": { py: "Shànghǎi", fr: "Shanghai", tag: "Nom propre" },
+  "没有": { py: "méiyǒu", fr: "ne... pas (passé / ne pas avoir)", tag: "HSK 1 (N°32 + N°113)" },
+  "因为": { py: "yīnwèi", fr: "parce que", tag: "Conjonction (HSK 2)" },
+  "晚上": { py: "wǎnshang", fr: "soir, soirée", tag: "Nom (HSK 2)" },
+  "十一": { py: "shíyī", fr: "onze (11)", tag: "HSK 1 (N°25 + N°16)" },
+  "睡觉": { py: "shuìjiào", fr: "dormir", tag: "HSK 1 — N°126" }
+};
+
+// Clés de segmentation pré-triées UNE seule fois (du plus long au plus court) : évite
+// de re-trier le lexique à chaque appel de tokenizeElements().
+const TOKEN_KEYS = Object.keys(storyLexicon).sort((a, b) => b.length - a.length);
+
+// Transforme le texte chinois des éléments ciblés en mots cliquables.
+// Appelée au chargement (histoire + exemples) puis à chaque re-rendu des phrases d'exemple.
+function tokenizeElements(selector) {
+  document.querySelectorAll(selector).forEach(el => {
+    const raw = el.textContent;
+    const frag = document.createDocumentFragment();
+    let i = 0;
+    while (i < raw.length) {
+      let matched = null;
+      for (const k of TOKEN_KEYS) {
+        if (raw.startsWith(k, i)) {
+          matched = k;
+          break;
+        }
+      }
+      if (matched) {
+        const isHsk2 = storyLexicon[matched].tag.includes("HSK 2");
+        const span = document.createElement('span');
+        span.className = `story-word${isHsk2 ? " hsk2-word" : ""}`;
+        span.setAttribute('data-word', matched);
+        span.textContent = matched;
+        frag.appendChild(span);
+        i += matched.length;
+      } else {
+        frag.appendChild(document.createTextNode(raw[i]));
+        i++;
+      }
+    }
+    el.replaceChildren(frag);
+  });
+}
+
+function tokenizeStory() {
+  tokenizeElements('.story-zh, .tokenize-zh');
+  storyLexiconReady = true;
+
+  // Écouteurs installés UNE seule fois (délégation sur document : valables pour les éléments recréés)
+  const popover = el('wordPopover');
+  let activeSpan = null;
+  const closePopover = () => {
+    popover.style.display = 'none';
+    if (activeSpan) {
+      activeSpan.classList.remove('active-word');
+      activeSpan = null;
+    }
+  };
+
+  document.addEventListener('click', (e) => {
+    const target = e.target.closest('.story-word');
+    if (target) {
+      e.stopPropagation();
+      const word = target.getAttribute('data-word');
+      const info = storyLexicon[word];
+      if (!info) return;
+
+      if (activeSpan) activeSpan.classList.remove('active-word');
+      if (activeSpan === target && popover.style.display === 'block') {
+        popover.style.display = 'none';
+        activeSpan = null;
+        return;
+      }
+
+      activeSpan = target;
+      target.classList.add('active-word');
+
+      el('popZh').textContent = word;
+      el('popPy').textContent = info.py;
+      el('popFr').textContent = info.fr;
+      el('popTag').textContent = info.tag;
+
+      popover.style.display = 'block';
+      const rect = target.getBoundingClientRect();
+      const popRect = popover.getBoundingClientRect();
+
+      let left = rect.left + (rect.width / 2) - (popRect.width / 2);
+      left = Math.max(10, Math.min(left, window.innerWidth - popRect.width - 10));
+
+      let top = rect.top - popRect.height - 8;
+      if (top < 10) {
+        top = rect.bottom + 8;
+      }
+
+      popover.style.left = left + 'px';
+      popover.style.top = top + 'px';
+    } else if (!e.target.closest('.word-popover')) {
+      closePopover();
+    }
+  });
+
+  window.addEventListener('scroll', () => {
+    if (popover.style.display === 'block') closePopover();
+  }, { passive: true });
+}
+
+tokenizeStory();
+
+
+let hanziWriterLoaded = false;
+(function loadHanziWriter() {
+  const s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js';
+  s.async = true;
+  s.onload = () => { hanziWriterLoaded = true; };
+  document.head.appendChild(s);
+})();
+
+const toneInfoMap = {
+  1: { label: "1er ton (ā) — Haut & Plat", curve: "━━━━━ (Voix haute, stable et prolongée)", color: "#2563eb" },
+  2: { label: "2e ton (á) — Montant", curve: "╱ (Monte comme une question « Hein ? »)", color: "#059669" },
+  3: { label: "3e ton (ǎ) — Bas & Creusé", curve: "╲╱ (Descend grave puis remonte)", color: "#dc2626" },
+  4: { label: "4e ton (à) — Descendant sec", curve: "╲ (Chute nette et énergique vers le bas)", color: "#d97706" },
+  5: { label: "5e ton (a) — Neutre / Léger", curve: "• (Court, doux et sans appui)", color: "#64748b" }
+};
+
+function getWordsUsingChar(ch) {
+  const matches = categories
+    .flatMap(cat => cat.subgroups)
+    .flatMap(sg => sg.words)
+    .filter(w => w.zh.includes(ch))
+    .map(w => `<strong>${w.zh}</strong> (${w.py} : ${w.fr})`);
+  return matches.slice(0, 4).join(' • ');
+}
+
+function renderCalligraphicTianZige(ch) {
+  const box = el('tianZigeBox');
+  const counter = el('strokeCounter');
+  box.innerHTML = '';
+  currentWriter = null;
+  currentCharData = null;
+  currentStepIndex = 0;
+
+  const mid = TIAN_ZIGE_SIZE / 2;
+  const gridSvg = svgEl('svg', { viewBox: `0 0 ${TIAN_ZIGE_SIZE} ${TIAN_ZIGE_SIZE}`, width: STROKE_CANVAS_SIZE, height: STROKE_CANVAS_SIZE });
+  gridSvg.style.position = 'absolute';
+  gridSvg.style.inset = '0';
+  gridSvg.style.pointerEvents = 'none';
+  gridSvg.innerHTML = `
+    <line x1="${mid}" y1="0" x2="${mid}" y2="${TIAN_ZIGE_SIZE}" stroke="#fca5a5" stroke-width="1.2" stroke-dasharray="4,4"/>
+    <line x1="0" y1="${mid}" x2="${TIAN_ZIGE_SIZE}" y2="${mid}" stroke="#fca5a5" stroke-width="1.2" stroke-dasharray="4,4"/>
+    <line x1="0" y1="0" x2="${TIAN_ZIGE_SIZE}" y2="${TIAN_ZIGE_SIZE}" stroke="#fecaca" stroke-width="1" stroke-dasharray="3,4"/>
+    <line x1="${TIAN_ZIGE_SIZE}" y1="0" x2="0" y2="${TIAN_ZIGE_SIZE}" stroke="#fecaca" stroke-width="1" stroke-dasharray="3,4"/>
+  `;
+  box.appendChild(gridSvg);
+
+  const targetDiv = document.createElement('div');
+  targetDiv.id = 'hanziWriterTarget';
+  targetDiv.style.width = `${STROKE_CANVAS_SIZE}px`;
+  targetDiv.style.height = `${STROKE_CANVAS_SIZE}px`;
+  targetDiv.style.position = 'relative';
+  targetDiv.style.zIndex = '2';
+  box.appendChild(targetDiv);
+
+  if (window.HanziWriter) {
+    HanziWriter.loadCharacterData(ch).then(charData => {
+      currentCharData = charData;
+      currentStepIndex = charData.strokes.length;
+      counter.textContent = `${charData.strokes.length} trait(s) calligraphique(s) • Pleins & déliés`;
+      currentWriter = HanziWriter.create('hanziWriterTarget', ch, {
+        width: STROKE_CANVAS_SIZE,
+        height: STROKE_CANVAS_SIZE,
+        padding: 10,
+        showOutline: true,
+        outlineColor: '#e2e8f0',
+        strokeColor: '#0f172a',
+        radicalColor: '#dc2626',
+        strokeAnimationSpeed: 1.15,
+        delayBetweenStrokes: 240
+      });
+      currentWriter.animateCharacter();
+    }).catch(() => {
+      renderFallbackCalligraphy(targetDiv, counter, ch);
+    });
+  } else {
+    renderFallbackCalligraphy(targetDiv, counter, ch);
+  }
+}
+
+function renderFallbackCalligraphy(targetDiv, counter, ch) {
+  const glyphSize = Math.round(STROKE_CANVAS_SIZE * 0.73);
+  targetDiv.innerHTML = `<div style="width:${STROKE_CANVAS_SIZE}px;height:${STROKE_CANVAS_SIZE}px;display:flex;align-items:center;justify-content:center;font-size:${glyphSize}px;font-family:'KaiTi','STKaiti','BiauKai','Noto Serif CJK SC',serif;color:#0f172a;line-height:1;">${ch}</div>`;
+  counter.textContent = `Rendu calligraphique KaiTi (pleins & déliés)`;
+}
+
+function replayStrokes() {
+  if (currentWriter && currentCharData) {
+    currentStepIndex = currentCharData.strokes.length;
+    el('strokeCounter').textContent = `Animation complète (${currentCharData.strokes.length} traits)`;
+    currentWriter.animateCharacter();
+  }
+}
+
+function stepStroke() {
+  if (!currentCharData) return;
+  const total = currentCharData.strokes.length;
+  currentStepIndex = (currentStepIndex >= total) ? 1 : currentStepIndex + 1;
+
+  const targetDiv = el('hanziWriterTarget');
+  targetDiv.innerHTML = '';
+  const svg = svgEl('svg', { viewBox: '0 0 1024 1024', width: STROKE_CANVAS_SIZE, height: STROKE_CANVAS_SIZE });
+  const g = svgEl('g', { transform: 'scale(1, -1) translate(0, -900)' });
+
+  currentCharData.strokes.forEach(d => g.appendChild(svgEl('path', { d, fill: '#e2e8f0' })));
+  for (let i = 0; i < currentStepIndex; i++) {
+    g.appendChild(svgEl('path', { d: currentCharData.strokes[i], fill: i === currentStepIndex - 1 ? '#dc2626' : '#0f172a' }));
+  }
+  svg.appendChild(g);
+
+  for (let i = 0; i < currentStepIndex; i++) {
+    const med = currentCharData.medians[i];
+    if (!med || med.length === 0) continue;
+    const [mx, my] = med[0];
+    const sy = 900 - my;
+    const active = i === currentStepIndex - 1;
+    svg.appendChild(svgEl('circle', { cx: mx, cy: sy, r: '44', fill: active ? '#dc2626' : '#2563eb' }));
+    const txt = svgEl('text', { x: mx, y: sy + 16, 'font-size': '46', 'font-weight': 'bold', 'text-anchor': 'middle', fill: '#ffffff' });
+    txt.textContent = String(i + 1);
+    svg.appendChild(txt);
+  }
+
+  targetDiv.appendChild(svg);
+  el('strokeCounter').textContent = `Trait ${currentStepIndex} / ${total} (rouge = trait actif)`;
+}
+
+function openCharModal(ch) {
+  try {
+    const data = charInspectorDB[ch];
+    if (!data) {
+      console.warn(`openCharModal : aucune donnée d'inspection pour le caractère « ${ch} »`);
+      return;
+    }
+    const [py, toneNum, def, etym, mnemonic] = data;
+    const toneMeta = toneInfoMap[toneNum] || toneInfoMap[1];
+
+    if (!el('charModalBackdrop') || !el('modalCharTitle')) {
+      console.error('openCharModal : structure de la modale introuvable dans le DOM');
+      return;
+    }
+
+    el('modalCharTitle').textContent = ch;
+    el('modalCharPy').textContent = py;
+    el('modalCharTone').textContent = toneMeta.label;
+    el('modalCharDef').textContent = def;
+    el('modalCharEtym').textContent = etym;
+
+    const usages = getWordsUsingChar(ch);
+    el('modalCharUsage').innerHTML = usages
+      ? `📌 <strong>Mots HSK 1 utilisant « ${ch} » :</strong> ${usages}`
+      : `📌 <strong>Caractère officiel HSK 1 :</strong> « ${ch} » (${py})`;
+
+    lastFocusedElement = document.activeElement;
+    el('charModalBackdrop').classList.add('open');
+    const closeBtn = el('charModalClose');
+    if (closeBtn) closeBtn.focus();
+    renderCalligraphicTianZige(ch);
+  } catch (err) {
+    console.error(`openCharModal : échec d'ouverture de la modale pour « ${ch} »`, err);
+  }
+}
+
+function closeCharModal() {
+  el('charModalBackdrop').classList.remove('open');
+  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus();
+  }
+  lastFocusedElement = null;
+}
+
+function bindEvents() {
+  el('tabAllWords').addEventListener('click', () => setStatusTab('all'));
+  el('tabUnlearnedWords').addEventListener('click', () => setStatusTab('unlearned'));
+  el('searchInput').addEventListener('input', filterWords);
+  el('catFilter').addEventListener('change', filterWords);
+  el('btnHidePinyin').addEventListener('click', (e) => toggleBlur(document.body, 'hide-pinyin', e.currentTarget));
+  el('btnHideMeaning').addEventListener('click', (e) => toggleBlur(document.body, 'hide-meaning', e.currentTarget));
+  el('btnResetProgress').addEventListener('click', resetProgress);
+  el('btnStoryPinyin').addEventListener('click', (e) => toggleBlur(el('storySection'), 'blur-story-py', e.currentTarget));
+  el('btnStoryTranslation').addEventListener('click', (e) => toggleBlur(el('storySection'), 'blur-story-fr', e.currentTarget));
+
+  el('charModalClose').addEventListener('click', closeCharModal);
+  el('btnReplayStrokes').addEventListener('click', replayStrokes);
+  el('btnStepStroke').addEventListener('click', stepStroke);
+  el('charModalBackdrop').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeCharModal();
+  });
+
+  // Délégation : caractères cliquables + cases « appris » (survit aux re-rendus du conteneur)
+  document.addEventListener('click', (e) => {
+    const charSpan = e.target.closest('.vocab-char');
+    if (charSpan && charSpan.dataset.char) openCharModal(charSpan.dataset.char);
+  });
+  document.addEventListener('change', (e) => {
+    if (!e.target.classList.contains('check-learned')) return;
+    const card = e.target.closest('.word-card');
+    if (card) toggleLearned(parseInt(card.id.replace('card-', ''), 10), e.target.checked);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const backdrop = el('charModalBackdrop');
+    if (!backdrop.classList.contains('open')) return;
+    if (e.key === 'Escape') {
+      closeCharModal();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusables = backdrop.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+}
+
+bindEvents();
+</script>
+
+</body>
+</html>
