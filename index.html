@@ -6,24 +6,23 @@
 <title>Fiche de Révision Intelligente — HSK 1 (150 Mots Complets)</title>
 <link rel="stylesheet" href="styles.css">
 </head>
-</head>
 <body>
 
 <header>
   <h1>CN - HSK1 (150 mots)</h1>
-  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="progress-wrap" id="progressWrap" role="progressbar" aria-label="Progression d'apprentissage" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0"><div class="progress-bar" id="progressBar"></div></div>
   <div class="progress-text" id="progressText">Progression : 0 / 150 mots maîtrisés (0%)</div>
 </header>
 
-<div class="toolbar">
+<nav class="toolbar" aria-label="Outils de révision">
   <div style="display:inline-flex; background:#f1f5f9; padding:3px; border-radius:10px; border:1.5px solid var(--border); gap:3px;" role="tablist" aria-label="Filtre d'apprentissage">
     <button class="btn active" id="tabAllWords" style="border:none; border-radius:7px;">∞ Tous</button>
     <button class="btn" id="tabUnlearnedWords" style="border:none; border-radius:7px;">🎯 À réviser (<span id="unlearnedCountBadge">150</span>)</button>
   </div>
-  <input type="text" id="searchInput" class="search-box" placeholder="🔍 Rechercher (hanzi, pinyin, français, n°)...">
+  <input type="text" id="searchInput" class="search-box" placeholder="🔍 Rechercher (hanzi, pinyin, français, n°)... aria-label="Rechercher un mot"">
   <button class="btn" id="btnHidePinyin">👂 Pinyin</button>
   <button class="btn" id="btnHideMeaning">📖 Traduction</button>
-  <select id="catFilter" class="btn">
+  <select id="catFilter" class="btn" aria-label="Filtrer par catégorie">
     <option value="all">📚 Toutes les catégories (150)</option>
     <option value="pronoun">1. Pronoms (1–15)</option>
     <option value="number">2. Nombres & Classificateurs (16–30)</option>
@@ -33,9 +32,9 @@
     <option value="adj">6. Adjectifs (142–150)</option>
   </select>
   <button class="btn" id="btnResetProgress">🔄 Réinitialiser coches</button>
-</div>
+</nav>
 
-<div class="container">
+<main class="container">
 
   <!-- Schémas Visuels & Cartes Mentales SVG -->
   <div class="schemas-grid" id="schemasGrid">
@@ -311,7 +310,23 @@
   </div>
 
 
-</div>
+</main>
+
+<template id="word-card-template">
+  <article class="word-card">
+    <div>
+      <div class="card-top">
+        <span class="word-num"></span>
+        <input type="checkbox" class="check-learned" title="Marquer comme appris" aria-label="Marquer comme appris">
+      </div>
+      <div class="hanzi"></div>
+      <div class="pinyin"></div>
+      <div class="meaning"></div>
+      <div class="meaning-en"></div>
+    </div>
+    <div class="mnemonic"></div>
+  </article>
+</template>
 
 <script src="data/characters.js"></script>
 <script src="data/storyLexiconOverrides.js"></script>

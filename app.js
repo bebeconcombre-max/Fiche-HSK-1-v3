@@ -1,5 +1,11 @@
 (() => {
-const STORAGE_KEY = 'hsk1_learned_v1';
+const SEARCH_DEBOUNCE_MS = 150;
+
+const CONFIG = {
+  level: 'HSK1',
+  storageKey: 'hsk1_learned_v1',
+};
+const STORAGE_KEY = CONFIG.storageKey;
 const STROKE_CANVAS_SIZE = 172;
 const TIAN_ZIGE_SIZE = 176;
 
@@ -15,6 +21,14 @@ const svgEl = (tag, attrs = {}) => {
   return node;
 };
 const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const debounce = (fn, delay) => {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), delay);
+  };
+};
 
 const categories = [
   {
@@ -523,6 +537,8 @@ const clearLearnedIds = () => {
 };
 
 let learnedSet = new Set(loadLearnedIds());
+
+document.title = 'Fiche de Révision Intelligente — ' + CONFIG.level + ' (' + HSK_WORDS_COUNT + ' Mots Complets)';
 let storyLexiconReady = false;
 let currentStatusTab = 'all';
 let currentWriter = null;
@@ -635,74 +651,60 @@ function formatHanziWithTones(zh, py) {
 function renderVocabulary() {
   const container = DOM.vocabularyContainer;
   const containerFrag = document.createDocumentFragment();
+  const cardTemplate = document.getElementById('word-card-template');
+
+  const buildWordCard = (w, isLearned) => {
+    const card = cardTemplate.content.firstElementChild.cloneNode(true);
+    card.id = `card-${w.n}`;
+    card.dataset.search = `${w.n} ${w.zh} ${w.py} ${w.fr} ${w.en}`.toLowerCase();
+    card.classList.toggle('learned', isLearned);
+    card.querySelector('.word-num').textContent = `N\u00b0 ${w.n}`;
+    card.querySelector('.check-learned').checked = isLearned;
+    card.querySelector('.hanzi').innerHTML = formatHanziWithTones(w.zh, w.py);
+    card.querySelector('.pinyin').textContent = w.py;
+    card.querySelector('.meaning').textContent = w.fr;
+    card.querySelector('.meaning-en').textContent = `(${w.en})`;
+    card.querySelector('.mnemonic').textContent = `\ud83d\udca1 ${w.tip}`;
+    return card;
+  };
 
   categories.forEach(cat => {
     const section = document.createElement('section');
     section.className = `category-section ${cat.cssClass}`;
     section.dataset.cat = cat.id;
 
-    let totalInCat = cat.subgroups.reduce((acc, sg) => acc + sg.words.length, 0);
-
-    let html = `
+    const totalInCat = cat.subgroups.reduce((acc, sg) => acc + sg.words.length, 0);
+    section.innerHTML = `
       <div class="category-header">
-        <h2>${cat.title}</h2>
-        <span class="badge-count">${cat.range} (${totalInCat} mots)</span>
+        <h2>${escHtml(cat.title)}</h2>
+        <span class="badge-count">${escHtml(cat.range)} (${totalInCat} mots)</span>
       </div>
       <div class="logic-note">${cat.logic}</div>
     `;
 
     cat.subgroups.forEach(sg => {
-      let allSgLearned = sg.words.length > 0 && sg.words.every(w => learnedSet.has(w.n));
-      const hideSg = (currentStatusTab === 'unlearned' && allSgLearned);
+      const allSgLearned = sg.words.length > 0 && sg.words.every(w => learnedSet.has(w.n));
 
-      html += `<div class="sub-group-wrapper" data-subgroup-name="${encodeURIComponent(sg.name)}" style="${hideSg ? 'display:none;' : ''}">`;
-      html += `<div class="sub-group-title">${sg.name}</div>`;
-      html += `<div class="words-grid">`;
-      sg.words.forEach(w => {
-        const isLearned = learnedSet.has(w.n);
-        html += `
-          <div class="word-card ${isLearned ? 'learned' : ''}" data-search="${escAttr(`${w.n} ${w.zh} ${w.py} ${w.fr} ${w.en}`.toLowerCase())}" id="card-${w.n}">
-            <div>
-              <div class="card-top">
-                <span class="word-num">N° ${w.n}</span>
-                <input type="checkbox" class="check-learned" title="Marquer comme appris" ${isLearned ? 'checked' : ''}>
-              </div>
-              <div class="hanzi">${formatHanziWithTones(w.zh, w.py)}</div>
-              <div class="pinyin">${w.py}</div>
-              <div class="meaning">${w.fr}</div>
-              <div class="meaning-en">(${w.en})</div>
-            </div>
-            <div class="mnemonic">💡 ${w.tip}</div>
-          </div>
-        `;
-      });
-      html += `</div>`;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'sub-group-wrapper';
+      wrapper.dataset.subgroupName = sg.name;
+      if (currentStatusTab === 'unlearned' && allSgLearned) wrapper.style.display = 'none';
 
-      // Phrases d'exemple assorties à la couleur de la catégorie + numérotation HSK + mots cliquables
-      if (sg.examples) {
-        html += `<div class="cat-examples-box">`;
-        html += `<h3>PHRASES D'EXEMPLE ✍️:</h3>`;
-        html += `<ul>`;
-        sg.examples.forEach((ex, idx) => {
-          const wordObj = sg.words[idx];
-          const hskNum = wordObj ? wordObj.n : (idx + 1);
-          const colonIdx = ex.indexOf(':');
-          const rest = colonIdx !== -1 ? ex.slice(colonIdx + 1).trim() : ex;
-          const parenIdx = rest.indexOf('(');
-          let zhPart = rest;
-          let transPart = '';
-          if (parenIdx !== -1) {
-            zhPart = rest.slice(0, parenIdx).trim();
-            transPart = rest.slice(parenIdx).trim();
-          }
-          html += `<li data-n="${hskNum}" data-search="${escAttr(ex.toLowerCase())}"><span class="ex-num-label">n°${hskNum} :</span> <span class="ex-zh-bold tokenize-zh">${zhPart}</span> ${transPart}</li>`;
-        });
-        html += `</ul></div>`;
-      }
-      html += `</div>`;
+      const title = document.createElement('div');
+      title.className = 'sub-group-title';
+      title.textContent = sg.name;
+      wrapper.appendChild(title);
+
+      const grid = document.createElement('ul');
+      grid.className = 'words-grid';
+      sg.words.forEach(w => grid.appendChild(buildWordCard(w, learnedSet.has(w.n))));
+      wrapper.appendChild(grid);
+
+      if (sg.examples) wrapper.appendChild(buildExamplesBox(sg));
+
+      section.appendChild(wrapper);
     });
 
-    section.innerHTML = html;
     containerFrag.appendChild(section);
   });
 
@@ -710,9 +712,48 @@ function renderVocabulary() {
 
   updateProgress();
 
-  // Les phrases d'exemple viennent d'être recréées : on leur remet leurs mots cliquables
-  // (au premier appel, le lexique n'est pas encore chargé : tokenizeStory() s'en charge alors)
   if (storyLexiconReady) tokenizeElements('.tokenize-zh');
+}
+
+function buildExamplesBox(sg) {
+  const box = document.createElement('div');
+  box.className = 'cat-examples-box';
+
+  const heading = document.createElement('h3');
+  heading.textContent = 'PHRASES D\u2019EXEMPLE \u270d\ufe0f:';
+
+  const list = document.createElement('ul');
+  sg.examples.forEach((ex, idx) => {
+    const wordObj = sg.words[idx];
+    const hskNum = wordObj ? wordObj.n : (idx + 1);
+    const colonIdx = ex.indexOf(':');
+    const rest = colonIdx !== -1 ? ex.slice(colonIdx + 1).trim() : ex;
+    const parenIdx = rest.indexOf('(');
+    const zhPart = parenIdx !== -1 ? rest.slice(0, parenIdx).trim() : rest;
+    const transPart = parenIdx !== -1 ? rest.slice(parenIdx).trim() : '';
+
+    const li = document.createElement('li');
+    li.dataset.n = hskNum;
+    li.dataset.search = ex.toLowerCase();
+
+    const label = document.createElement('span');
+    label.className = 'ex-num-label';
+    label.textContent = `n\u00b0${hskNum} :`;
+    li.appendChild(label);
+    li.appendChild(document.createTextNode(' '));
+
+    const zh = document.createElement('span');
+    zh.className = 'ex-zh-bold tokenize-zh';
+    zh.textContent = zhPart;
+    li.appendChild(zh);
+
+    if (transPart) li.appendChild(document.createTextNode(` ${transPart}`));
+    list.appendChild(li);
+  });
+
+  box.appendChild(heading);
+  box.appendChild(list);
+  return box;
 }
 
 function hidePopover() {
@@ -747,6 +788,7 @@ function toggleLearned(num, checked) {
 }
 
 function updateProgress() {
+  const progressWrap = document.getElementById('progressWrap');
   const count = learnedSet.size;
   const remaining = HSK_WORDS_COUNT - count;
   const pct = Math.round((count / HSK_WORDS_COUNT) * 100);
@@ -754,6 +796,10 @@ function updateProgress() {
   DOM.progressText.textContent = `Progression : ${count} / ${HSK_WORDS_COUNT} mots maîtrisés (${pct}%)`;
   const badge = DOM.unlearnedCountBadge;
   if (badge) badge.textContent = remaining;
+  if (progressWrap) {
+    progressWrap.setAttribute('aria-valuenow', String(count));
+    progressWrap.setAttribute('aria-valuemax', String(HSK_WORDS_COUNT));
+  }
 }
 
 function resetProgress() {
@@ -766,16 +812,21 @@ function resetProgress() {
 }
 
 const BLUR_LABELS = {
-  'hide-pinyin':    { on: '🔇 Pinyin',    off: '👂 Pinyin' },
-  'hide-meaning':   { on: '📕 Traduction', off: '📖 Traduction' },
-  'blur-story-py':  { on: '🔇 Pinyin',    off: '👂 Pinyin' },
-  'blur-story-fr':  { on: '📕 Traduction', off: '📖 Traduction' }
+  pinyin:  { on: '🔇 Pinyin',    off: '👂 Pinyin' },
+  meaning: { on: '📕 Traduction', off: '📖 Traduction' }
+};
+
+const BLUR_KINDS = {
+  'hide-pinyin':   'pinyin',
+  'hide-meaning':  'meaning',
+  'blur-story-py': 'pinyin',
+  'blur-story-fr': 'meaning'
 };
 
 function toggleBlur(scopeEl, className, btn) {
   scopeEl.classList.toggle(className);
   btn.classList.toggle('active');
-  const labels = BLUR_LABELS[className];
+  const labels = BLUR_LABELS[BLUR_KINDS[className]];
   btn.innerHTML = btn.classList.contains('active') ? labels.on : labels.off;
 }
 
@@ -1149,7 +1200,7 @@ function closeCharModal() {
 function bindEvents() {
   DOM.tabAllWords.addEventListener('click', () => setStatusTab('all'));
   DOM.tabUnlearnedWords.addEventListener('click', () => setStatusTab('unlearned'));
-  DOM.searchInput.addEventListener('input', filterWords);
+  DOM.searchInput.addEventListener('input', debounce(filterWords, SEARCH_DEBOUNCE_MS));
   DOM.catFilter.addEventListener('change', filterWords);
   DOM.btnHidePinyin.addEventListener('click', (e) => toggleBlur(document.body, 'hide-pinyin', e.currentTarget));
   DOM.btnHideMeaning.addEventListener('click', (e) => toggleBlur(document.body, 'hide-meaning', e.currentTarget));
