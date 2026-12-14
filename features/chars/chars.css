@@ -1,0 +1,201 @@
+/* Modale d'inspection d'un caractère (tracé calligraphique + étymologie) */
+.chars-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(3px);
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeInBackdrop 0.16s ease-out;
+}
+.chars-modal-backdrop.open {
+  display: flex;
+}
+.chars-modal {
+  background: #ffffff;
+  border-radius: 16px;
+  max-width: 680px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.32);
+  border: 1px solid #e2e8f0;
+  animation: modalSlideUp 0.18s ease-out;
+}
+.chars-modal-header {
+  background: linear-gradient(135deg, #991b1b 0%, #dc2626 65%, #b45309 100%);
+  color: white;
+  padding: 1rem 1.35rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.chars-modal-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.chars-modal-big {
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1;
+  font-family: "KaiTi", "STKaiti", "BiauKai", "DFKai-SB", "Noto Serif CJK SC", "Songti SC", serif;
+}
+.chars-modal-py {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fde047;
+}
+.chars-modal-tone-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+.chars-modal-close {
+  background: rgba(255,255,255,0.18);
+  border: none;
+  color: white;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.chars-modal-close:hover {
+  background: rgba(255,255,255,0.32);
+}
+.chars-modal-body {
+  padding: 1.25rem 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.chars-grid {
+  display: grid;
+  grid-template-columns: 225px 1fr;
+  gap: 1.1rem;
+  align-items: stretch;
+}
+
+/* Panneau de tracé */
+.chars-panel {
+  background: #fffbeb;
+  border: 1.5px solid #fcd34d;
+  border-radius: 12px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+.chars-panel-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #92400e;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+.chars-tianzige {
+  width: 176px;
+  height: 176px;
+  background: #ffffff;
+  border: 2px solid #dc2626;
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 12px rgba(220, 38, 38, 0.06);
+}
+.chars-controls {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+  width: 100%;
+  justify-content: center;
+}
+.chars-btn {
+  padding: 0.32rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1px solid #d97706;
+  background: white;
+  color: #92400e;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.chars-btn:hover {
+  background: #fef3c7;
+}
+.chars-btn.primary {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: white;
+}
+.chars-btn.primary:hover {
+  background: #b91c1c;
+}
+.chars-counter {
+  font-size: 0.76rem;
+  color: #78350f;
+  margin-top: 0.35rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Panneau étymologie */
+.chars-etym-panel {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+.chars-etym-panel h4 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0369a1;
+  margin-bottom: 0.2rem;
+}
+.chars-etym-def {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+.chars-etym-text {
+  font-size: 0.9rem;
+  color: #334155;
+  line-height: 1.5;
+}
+.chars-etym-usage {
+  font-size: 0.83rem;
+  color: #475569;
+  background: #eff6ff;
+  border-left: 3px solid #2563eb;
+  padding: 0.45rem 0.65rem;
+  border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+  .chars-grid {
+    grid-template-columns: 1fr;
+  }
+}

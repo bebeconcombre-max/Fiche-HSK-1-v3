@@ -37,6 +37,14 @@ function splitPinyinSyllables(py, explicitMap) {
   return py.split(/\s+/).filter(Boolean);
 }
 
+function cleanTip(tip) {
+  return String(tip)
+    .replace(/\s*\((?:Restaur\u00e9 du PDF source|Caract\u00e8re restaur\u00e9 du PDF|Corrig\u00e9 vs PDF)\)\.?/g, '')
+    .replace('le tableau PDF', 'le tableau officiel')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 function buildWords(categories, explicitMap) {
   const words = [];
   for (const cat of categories) {
@@ -53,7 +61,7 @@ function buildWords(categories, explicitMap) {
           py: w.py,
           fr: w.fr,
           en: w.en,
-          tip: w.tip,
+          tip: cleanTip(w.tip),
           example: sg.examples ? sg.examples[idx] : null,
         });
       });

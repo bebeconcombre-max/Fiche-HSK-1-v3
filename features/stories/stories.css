@@ -1,0 +1,202 @@
+/* Histoire de synthèse */
+.story-section {
+  background: var(--card);
+  border: 2px solid #dc2626;
+  border-radius: 14px;
+  margin-top: 2.5rem;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.08);
+}
+.story-header {
+  background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+  color: white;
+  padding: 1.1rem 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+.story-header h2 {
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.story-controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.story-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.story-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+.story-intro {
+  padding: 0.85rem 1.4rem;
+  background: #fef2f2;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: #7f1d1d;
+}
+.story-body {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.story-paragraph {
+  background: #f8fafc;
+  border-left: 4px solid #d97706;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+}
+.story-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #b45309;
+  background: #fef3c7;
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+.story-zh {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 0.35rem;
+}
+.story-py {
+  font-size: 0.95rem;
+  color: #dc2626;
+  font-weight: 500;
+  margin-bottom: 0.45rem;
+  transition: filter 0.2s;
+}
+.story-fr {
+  font-size: 0.92rem;
+  color: #334155;
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 0.45rem;
+  transition: filter 0.2s;
+}
+
+/* Mini-quiz */
+.story-quiz {
+  margin: 0 1.4rem 1.4rem;
+  padding: 1rem 1.2rem;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+}
+.story-quiz h3 {
+  font-size: 1rem;
+  color: #1e40af;
+  margin-bottom: 0.6rem;
+}
+.story-quiz ol {
+  margin-left: 1.3rem;
+  font-size: 0.9rem;
+  color: #1e3a8a;
+}
+.story-quiz li { margin-bottom: 0.4rem; }
+.story-quiz-ans {
+  display: inline-block;
+  background: #dbeafe;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  font-weight: 600;
+  filter: blur(4px);
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+.story-quiz-ans:hover { filter: none; }
+
+/* Mots cliquables (pinyin & traduction au clic) */
+.story-word {
+  cursor: pointer;
+  border-bottom: 1.5px dotted #94a3b8;
+  border-radius: 4px;
+  padding: 0 2px;
+  margin: 0 1px;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  display: inline-block;
+}
+.story-word:hover {
+  background-color: #fef3c7;
+  border-bottom-color: #d97706;
+}
+.story-word.active-word {
+  background-color: #dc2626;
+  color: #ffffff;
+  border-bottom-color: #991b1b;
+}
+.story-word.story-above {
+  background-color: #dbeafe;
+  color: #1e3a8a;
+  border-bottom-color: #2563eb;
+}
+
+/* Popover de mot (fixed) */
+.story-popover {
+  position: fixed;
+  z-index: 9999;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+  border: 1px solid #334155;
+  min-width: 170px;
+  max-width: 280px;
+  pointer-events: auto;
+  display: none;
+  animation: popIn 0.14s ease-out;
+}
+.story-popover-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.35rem;
+}
+.story-popover-zh {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fde047;
+}
+.story-popover-py {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fca5a5;
+}
+.story-popover-fr {
+  font-size: 0.88rem;
+  color: #f8fafc;
+  line-height: 1.35;
+}
+.story-popover-badge {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  background: #1e293b;
+  color: #93c5fd;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}

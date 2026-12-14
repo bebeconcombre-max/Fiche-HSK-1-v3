@@ -1,0 +1,212 @@
+/* Structure */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  padding-bottom: 4rem;
+}
+
+header {
+  background: linear-gradient(135deg, #991b1b 0%, #dc2626 55%, #b45309 100%);
+  color: white;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  font-size: 1.9rem;
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.02em;
+}
+
+.main-container {
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  padding: 0 1.2rem;
+}
+
+/* Toolbar & menu de routes */
+.toolbar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.route-menu,
+.tab-group {
+  display: inline-flex;
+  gap: 0.3rem;
+  background: #f1f5f9;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+}
+
+.route-menu button,
+.tab-group .btn {
+  border: none;
+  border-radius: 7px;
+}
+
+.route-menu button {
+  padding: 0.5rem 0.9rem;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.route-menu button.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* Progression */
+.progress-wrap {
+  max-width: 500px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.25);
+  border-radius: 999px;
+  height: 12px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: #fde047;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+.progress-text {
+  font-size: 0.82rem;
+  margin-top: 0.35rem;
+  font-weight: 600;
+}
+
+/* Boutons & recherche */
+.search-box {
+  padding: 0.5rem 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  min-width: 240px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-box:focus { border-color: var(--primary); }
+
+.btn {
+  padding: 0.5rem 0.9rem;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.btn:hover { background: #e2e8f0; }
+.btn.active,
+.story-btn.active {
+  background: repeating-linear-gradient(45deg, #fee2e2, #fee2e2 6px, #fecaca 6px, #fecaca 12px) !important;
+  font-weight: 700;
+}
+
+/* Tons */
+.tone-char {
+  display: inline-block;
+  padding: 0 4px;
+  margin: 0 1px;
+  border-radius: 6px;
+  line-height: 1.2;
+}
+.tone-1 { background-color: var(--tone-1-bg); color: var(--tone-1-text); }
+.tone-2 { background-color: var(--tone-2-bg); color: var(--tone-2-text); }
+.tone-3 { background-color: var(--tone-3-bg); color: var(--tone-3-text); }
+.tone-4 { background-color: var(--tone-4-bg); color: var(--tone-4-text); }
+.tone-5 { background-color: transparent; color: inherit; }
+
+.tone-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.tone-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+.tone-dot {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+/* Mode rappel actif : flou pinyin / traduction (vocabulaire + histoire) */
+body.hide-pinyin .vocab-pinyin,
+body.hide-meaning .vocab-meaning, body.hide-meaning .vocab-meaning-en, body.hide-meaning .vocab-tip,
+.story-section.blur-story-py .story-py,
+.story-section.blur-story-fr .story-fr { filter: blur(5px); user-select: none; cursor: pointer; }
+body.hide-pinyin .vocab-pinyin:hover,
+body.hide-meaning .vocab-meaning:hover, body.hide-meaning .vocab-meaning-en:hover, body.hide-meaning .vocab-tip:hover,
+.story-section.blur-story-py .story-py:hover,
+.story-section.blur-story-fr .story-fr:hover { filter: none; }
+
+/* Contrôles propres au vocabulaire : masqués sur les autres routes */
+body:not([data-route="vocab"]) .vocab-only { display: none !important; }
+
+/* Animations */
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(4px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes fadeInBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Responsive commun */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+  .toolbar {
+    padding: 0.7rem 0.9rem;
+    gap: 0.5rem;
+  }
+}
+
+@media print {
+  .toolbar, .vocab-check { display: none !important; }
+  .vocab-card { break-inside: avoid; }
+  body { background: white; }
+}

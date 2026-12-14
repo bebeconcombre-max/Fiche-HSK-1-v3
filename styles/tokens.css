@@ -1,0 +1,28 @@
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --primary: #dc2626;
+  --pronoun: #2563eb;
+  --pronoun-bg: #eff6ff;
+  --number: #059669;
+  --number-bg: #ecfdf5;
+  --adverb: #7c3aed;
+  --adverb-bg: #f5f3ff;
+  --noun: #0284c7;
+  --noun-bg: #f0f9ff;
+  --verb: #ea580c;
+  --verb-bg: #fff7ed;
+  --adj: #db2777;
+  --adj-bg: #fdf2f8;
+  --tone-1-bg: #dbeafe;
+  --tone-1-text: #1e3a8a;
+  --tone-2-bg: #dcfce7;
+  --tone-2-text: #14532d;
+  --tone-3-bg: #fee2e2;
+  --tone-3-text: #7f1d1d;
+  --tone-4-bg: #fef08a;
+  --tone-4-text: #713f12;
+}
