@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tests lib — Fiche HSK</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; background: #f8fafc; color: #0f172a; }
+  h1 { font-size: 1.3rem; }
+  .summary { font-weight: 700; margin: 1rem 0; padding: 0.8rem 1rem; border-radius: 10px; background: #ecfdf5; border: 1.5px solid #6ee7b7; }
+  .summary.has-failures { background: #fef2f2; border-color: #fca5a5; }
+  ul { list-style: none; padding: 0; }
+  li { padding: 0.35rem 0.6rem; margin: 0.2rem 0; border-radius: 6px; background: #ffffff; border: 1px solid #e2e8f0; font-size: 0.9rem; }
+  li.ok::before { content: "\2714\fe0f "; color: #059669; }
+  li.ko { background: #fef2f2; border-color: #fca5a5; }
+  li.ko::before { content: "\2716\fe0f "; color: #dc2626; }
+  .err { display: block; color: #b91c1c; font-size: 0.82rem; margin-top: 0.15rem; }
+</style>
+</head>
+<body>
+<h1>Tests de <code>lib/</code> (aucun Node requis — double-clic)</h1>
+<div class="summary" id="summary">Exécution…</div>
+<ul id="results"></ul>
+
+<script src="lib/test-harness.js"></script>
+<script src="lib/tones.js"></script>
+<script src="lib/pinyin.js"></script>
+<script src="lib/tokenizer.js"></script>
+<script src="lib/tones.test.js"></script>
+<script src="lib/pinyin.test.js"></script>
+<script src="lib/tokenizer.test.js"></script>
+<script>
+(() => {
+  const summary = window.HSK.tests.runAll((res) => {
+    const summaryEl = document.getElementById('summary');
+    summaryEl.textContent = res.passed + ' / ' + res.total + ' tests réussis' +
+      (res.failed ? ' — ' + res.failed + ' échec(s)' : ' — tout est vert');
+    if (res.failed) summaryEl.classList.add('has-failures');
+    const list = document.getElementById('results');
+    res.results.forEach((r) => {
+      const li = document.createElement('li');
+      li.className = r.ok ? 'ok' : 'ko';
+      li.textContent = r.name;
+      if (!r.ok) {
+        const err = document.createElement('span');
+        err.className = 'err';
+        err.textContent = r.error;
+        li.appendChild(err);
+      }
+      list.appendChild(li);
+    });
+  });
+  if (summary.failed && typeof console !== 'undefined') console.error(summary.failed + ' test(s) en échec');
+})();
+</script>
+</body>
+</html>
