@@ -10,6 +10,7 @@
     'app.emptyDone': '🎉 Bravo ! Tous les mots affichés sont déjà cochés comme connus.',
     'app.export': '💾 Exporter',
     'app.import': '📂 Importer',
+    'app.importError': 'Fichier de progression invalide.',
 
     'nav.vocab': '📖 Vocabulaire',
     'nav.stories': '📕 Histoires',
@@ -29,6 +30,7 @@
     'toolbar.reset': '🔄 Réinitialiser coches',
 
     'vocab.badge': '{range} ({count} mots)',
+    'vocab.cardNum': 'N° {n}',
     'vocab.examplesTitle': "PHRASES D'EXEMPLE ✍️:",
     'vocab.exNum': 'n°{n} :',
     'vocab.charTitle': "Cliquer pour voir le tracé et l'étymologie",
@@ -66,5 +68,18 @@
     'ref.space': "🧭 Schéma 2 : Axe de l'Espace ({range})",
     'ref.syntax': '⚙️ Schéma 3 : Syntaxe & Liens Logiques (Sujet + Temps + Lieu + Verbe)',
     'ref.particles': 'Les 4 Auxiliaires Clés ({range}) :',
+
+    'legend.intro': '🖌️ <em>Astuce : Cliquez sur n’importe quel caractère chinois ci-dessous pour afficher son tracé calligraphique animé et son étymologie.</em>',
+    'legend.title': '<strong>Code couleur des tons (Vocabulaire) :</strong>',
+    'legend.tone1': '1er ton (ā)',
+    'legend.tone2': '2e ton (á)',
+    'legend.tone3': '3e ton (ǎ)',
+    'legend.tone4': '4e ton (à)',
+    'legend.tone5': '5e ton / neutre (a)',
+    'legend.color1': 'Bleu',
+    'legend.color2': 'Vert',
+    'legend.color3': 'Rouge',
+    'legend.color4': 'Jaune',
+    'legend.color5': 'Sans surlignage',
   };
 })();
