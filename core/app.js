@@ -75,7 +75,6 @@
     document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
       el.setAttribute('aria-label', HSK.t(el.dataset.i18nAria, vars));
     });
-    document.title = HSK.t('app.title', vars);
   }
 
   function updateProgress() {
