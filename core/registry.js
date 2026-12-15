@@ -5,6 +5,28 @@
   const features = {};
   const order = [];
 
+  // Données : remplies par les fichiers de data/ via HSK.addWords/addGroups/addStories (voir docs/CONTRACT.md).
+  const DATA = (window.DATA = window.DATA || {});
+  DATA.words = DATA.words || [];
+  DATA.groups = DATA.groups || [];
+  DATA.stories = DATA.stories || [];
+  const loadedChunks = new Set();
+  HSK.currentLevel = 1;
+
+  HSK.setManifest = (manifest) => { DATA.manifest = manifest; };
+  HSK.addWords = (chunkId, list) => {
+    if (loadedChunks.has(chunkId)) return;
+    loadedChunks.add(chunkId);
+    DATA.words.push(...list);
+  };
+  HSK.addGroups = (level, list) => {
+    DATA.groups = DATA.groups.filter((g) => g.level !== level).concat(list.map((g) => Object.assign({ level }, g)));
+  };
+  HSK.addStories = (level, list) => {
+    DATA.stories = DATA.stories.filter((s) => s.level !== level).concat(list.map((s) => Object.assign({ level }, s)));
+  };
+  HSK.levelEntry = (level) => ((DATA.manifest && DATA.manifest.levels) || []).find((l) => l.level === level) || null;
+
   HSK.features = features;
   HSK.registry = {
     register(name, module) {
@@ -68,8 +90,23 @@
     return scriptPromises[url];
   };
 
+  // Charge à la demande tous les fichiers d'un niveau déclarés dans le manifeste (fonctionne en file://).
+  HSK.loadLevel = (level) => {
+    const entry = HSK.levelEntry(level);
+    if (!entry) return Promise.reject(new Error('niveau inconnu : ' + level));
+    const files = entry.chunks.map((c) => c.file);
+    if (entry.groups) files.push(entry.groups);
+    if (entry.stories) files.push(entry.stories);
+    return Promise.all(files.map((f) => HSK.loadScript('data/' + f))).then(() => {
+      DATA.words.sort((a, b) => a.level - b.level || a.ord - b.ord);
+      HSK.currentLevel = level;
+    });
+  };
+
   HSK.createCtx = (featureName) => ({
     feature: featureName,
+    level: HSK.currentLevel,
+    levelCode: () => (HSK.levelEntry(HSK.currentLevel) || {}).code || 'HSK' + HSK.currentLevel,
     t: HSK.t,
     store: HSK.store,
     words: ({ level } = {}) => (window.DATA.words || []).filter((w) => !level || w.level === level),

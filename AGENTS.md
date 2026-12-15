@@ -13,8 +13,14 @@
   `docs/CONTRACT.md`). Dépendance = position dans la liste, pas import.
 - **Tout est dérivé des données.** Interdiction de coder en dur « 150 », un
   pinyin, une plage « N° X–Y » ou un compteur.
-- **Ne jamais éditer `data/words/`, `data/groups/`, `data/stories/`,
-  `data/manifest.js` à la main** : ils sont générés par `scripts/migrate-l1.mjs`.
+- **`data/` est la source de vérité et s'édite directement**, un lot à la fois
+  (jamais plusieurs lots en même temps), puis `node scripts/validate-data.mjs`
+  doit afficher « Aucune erreur ». `scripts/migrate-l1.mjs` est historique (il
+  refuse d'écraser des données). Les IDs de mots `wNNNNN` sont définitifs : ne
+  jamais renuméroter ni réutiliser. `reviewed:true` (manifeste) = relecture humaine
+  uniquement ; le champ `note` d'un mot n'est jamais affiché.
+- **Les données se chargent à la demande** (`HSK.loadLevel`, via `data/manifest.js`) :
+  aucune balise `<script>` pour `data/words|groups|stories`.
 - Ouvrir `index.html` dans un navigateur (double-clic, `file://` fonctionne).
   Progression en `localStorage` (clé `hsk_progress_v2`, migration unique depuis
   `hsk1_learned_v1` — ne jamais supprimer cette ancienne clé). hanzi-writer est
@@ -34,7 +40,7 @@
 
 | Fichier | API exposée | À lire seulement si… |
 |---|---|---|
-| `core/registry.js` (87 l.) | `HSK.registry.register/list/get`, `HSK.t(clef, vars)`, helpers `el/escHtml/escAttr/debounce/loadScript`, fabrique `HSK.createCtx(nom)` → `{t, store, words, wordById, groups, stories, characters, openChar, ui}` | On crée un module, on cherche un helper |
+| `core/registry.js` (87 l.) | `HSK.registry.register/list/get`, `HSK.t(clef, vars)`, helpers `el/escHtml/escAttr/debounce/loadScript`, enregistrement des données `addWords/addGroups/addStories/setManifest`, `HSK.loadLevel(niveau)`, fabrique `HSK.createCtx(nom)` → `{level, levelCode, t, store, words, wordById, groups, stories, characters, openChar, ui}` | On crée un module, on cherche un helper |
 | `core/store.js` (156 l.) | `HSK.store.get/set/exportJSON/importJSON/reset` ; clé `hsk_progress_v2`, migration one-shot `hsk1_learned_v1` | On touche à la persistance |
 | `core/ui-modal.js` (73 l.) | `HSK.ui.createModal({className, ariaLabelledBy})` → `{open(buildContent), close()}` | On crée une modale |
 | `core/ui-popover.js` (94 l.) | `HSK.ui.createWordPopover()` + `attachWordPopover(root, popover, getLexicon)` | On touche au popover de l'histoire |
@@ -52,7 +58,7 @@
 
 | Fichier | Responsabilité | Ne gère PAS |
 |---|---|---|
-| `features/vocab/render.js` (153 l.) | `HSK.vocab.buildCard/buildSection/buildExamplesBox`, `resolveTokens` (jetons `{w00026-w00030}`), `deaccent` (recherche sans accents) | les événements |
+| `features/vocab/render.js` (153 l.) | `HSK.vocab.hydrateGroups` (listes de mots, plages et numéros dérivés), `buildCard/buildSection/buildExamplesBox`, `resolveTokens` (jetons `{w00107}`, `{w00026-w00030}`), `deaccent` (recherche sans accents) | les événements |
 | `features/vocab/index.js` (233 l.) | Montage vocabulaire : légende tons, sections, onglets, recherche (debounce 150 ms), filtre catégorie dérivé, flou, cases → `store.set('learned')` + évènement `hsk:progress`, clic caractère → `ctx.openChar` | le header/toolbar (coquille) |
 | `features/stories/index.js` (182 l.) | Lexique dérivé des mots + `storyLexiconOverrides`, paragraphes tokenisés cliquables, surlignage auto HSK2 (`.story-above`), quiz ; expose `api.attachPopover` | le tokenizer (lib) |
 | `features/reference/index.js` (76 l.) | 3 SVG statiques (extraits du legacy), titres et plages « N° X–Y » **dérivés** des données | rien d'autre |
@@ -62,9 +68,9 @@
 
 | Fichier | Contenu | À lire seulement si… |
 |---|---|---|
-| `data/manifest.js` | Liste des niveaux → `{code, words, groups, stories}` | On ajoute un niveau (HSK 2) |
-| `data/words/l1.js` | 150 mots `{id:"w00001", n, level, cat, group, zh, syl[], py, fr, en, tip, example}` (jetons `{wNNNNN}` dans `tip`) | On modifie un mot (via le script !) |
-| `data/groups/l1.js` | 6 groupes `{id, title, range, logic (HTML confiance), subgroups[{name, words[ids]}]}` | On modifie la structure des catégories |
+| `data/manifest.js` | Niveaux → `{level, code, chunks[{id,file,count,reviewed,source}], groups, stories}` | On ajoute un lot ou un niveau |
+| `data/words/lN/pNN.js` | ~150 mots/lot, un par ligne : `{id, level, ord, zh, alt?, py, syl[], fr, en, pos, cat, sub, tip, note?, tags, ex[{zh,py,fr}]}` | On modifie ou ajoute un mot (ce lot seulement) |
+| `data/groups/lN.js` | Groupes `{id, title, logic (HTML confiance), subgroups[{id, name}]}` ; **sans liste de mots** (les mots portent `cat` + `sub`) | On modifie la structure des catégories |
 | `data/stories/l1.js` | 1 histoire, 4 nœuds linéaires + quiz | On modifie l'histoire |
 | `data/characters.js` | 174 caractères `{pinyin, tone, definition, etymology, mnemonic}` | Étymologie/mnémo d'un caractère |
 | `data/storyLexiconOverrides.js` | 60 entrées de lexique non dérivables (composés, HSK2, tags) | Un mot de l'histoire s'affiche mal |
@@ -77,8 +83,8 @@
 | `styles/tokens.css` | Variables `:root` (dont `--tone-1..5`) — seule source des couleurs |
 | `styles/base.css` | Structure, toolbar, progression, boutons, flou (`.vocab-pinyin/.vocab-meaning*`), responsive/print, masquage `.vocab-only` hors route vocab |
 | `features/*/[feature].css` | Styles de la feature, préfixés par son nom |
-| `scripts/migrate-l1.mjs` | Régénère tout `data/` depuis `legacy/` |
-| `scripts/validate-data.mjs` | Vérifie ids, références, jetons, couverture caractères |
+| `scripts/migrate-l1.mjs` | Historique : a généré `data/` du niveau 1 depuis `legacy/`. Refuse d'écraser (`--force`) |
+| `scripts/validate-data.mjs` | Charge le vrai `registry.js` + manifeste ; vérifie schéma, ids, `syl`/`py`, `cat`/`sub`, jetons, notes internes, histoires, couverture caractères |
 | `legacy/`, `docs/` | Référence figée et contrats — ne jamais modifier le contenu applicatif à partir de `legacy/` |
 
 ## 2. Table de routage : tâche → fichiers à lire (et à ignorer)
@@ -88,19 +94,19 @@
 | Corriger/modifier une **chaîne affichée** | `i18n/fr.js` | tout le JS |
 | Changer une **couleur / style d'une feature** | `styles/tokens.css` + le `*.css` de la feature | le JS |
 | Changer le **style de la coquille** (header, toolbar, responsive) | `styles/base.css` + `index.html` (classes) | features |
-| Modifier **un mot / les données** | `scripts/migrate-l1.mjs` (modifier la source dans le script ou le legacy), puis régénérer + `scripts/validate-data.mjs` | features, core |
+| Modifier **un mot / les données** | `docs/CONTRACT.md` §3 + le lot concerné `data/words/lN/pNN.js`, puis `node scripts/validate-data.mjs` | features, core, autres lots |
 | Étymologie / mnémo d'un **caractère** | `data/characters.js` | tout le reste |
 | Mot d'**histoire** mal tokenisé/tagué | `data/storyLexiconOverrides.js` (+ `features/stories/index.js` si la règle de dérivation change) | features autres |
 | Bug **recherche / filtres / cases / flou** | `features/vocab/index.js` (+ `render.js` si rendu) | stories, chars, reference |
 | Bug **affichage d'une carte** | `features/vocab/render.js` + `<template>` dans `index.html` + `features/vocab/vocab.css` | core |
 | Bug **histoire / popover / quiz** | `features/stories/index.js` + `lib/tokenizer.js` + `core/ui-popover.js` | vocab, chars |
-| Bug **schémas / plages N° X–Y** | `features/reference/index.js` + `data/words/l1.js` (en lecture) | les autres |
+| Bug **schémas / plages N° X–Y** | `features/reference/index.js` + `data/words/lN/pNN.js` (en lecture) | les autres |
 | Bug **modale caractère / tracé** | `features/chars/index.js` + `core/ui-modal.js` + `data/characters.js` | les autres |
 | **Persistance / progression / migration** | `core/store.js` (+ `core/app.js` pour la barre) | features |
 | Ajouter une **route / section** | `core/router.js` + `core/registry.js` + `index.html` (script + menu) | features existantes |
 | Créer un **module** nouveau | `core/registry.js` (modèle `createCtx`), copier la structure d'une feature | — |
 | Ajouter un **test** | `lib/test-harness.js` + un `lib/*.test.js` existant comme modèle | features |
-| Étendre vers **HSK 2** | `scripts/migrate-l1.mjs` (modèle), `data/manifest.js`, `core/app.js` (dérivation `level`) | — |
+| Ajouter un **niveau** | `docs/CONTRACT.md` §3, `data/manifest.js`, un lot existant comme modèle | features |
 
 ## 3. Contrats à ne jamais violer
 
@@ -119,11 +125,14 @@
    au bootstrap, ex. `chars`) ; `body[data-route]` masque `.vocab-only`.
 7. **Fichiers ≤ ~300 lignes, une IIFE chacun, un fichier = une responsabilité.**
 
-## 4. Étendre vers HSK 2
+## 4. Ajouter un niveau (HSK 2 à 9) ou un lot de mots
 
-1. Écrire un script de migration `scripts/migrate-l2.mjs` sur le modèle de
-   `migrate-l1.mjs` pour générer `data/words/l2.js`, `data/groups/l2.js`,
-   `data/stories/l2.js`, puis les référencer dans `data/manifest.js`.
-2. Les features itèrent sur `ctx.words({ level })` / `ctx.groups(level)` /
-   `ctx.stories(level)` : aucune logique à dupliquer.
-3. Compléter l'étymologie des nouveaux caractères dans `data/characters.js`.
+1. Créer `data/words/lN/p01.js` (`HSK.addWords("lN-p01", [...])`, ~150 mots, ids
+   suivants non utilisés) en suivant `docs/CONTRACT.md` §3. Un lot = un fichier.
+2. Déclarer le lot (et, pour un nouveau niveau, `{level, code, chunks, groups?, stories?}`)
+   dans `data/manifest.js`, avec `reviewed:false`.
+3. `node scripts/validate-data.mjs` doit afficher « Aucune erreur ».
+4. Les features lisent `ctx.words({level})` / `ctx.groups(level)` / `ctx.stories(level)` ;
+   `ctx.level` est le niveau courant. **Reste à faire pour le niveau 2** : un sélecteur de
+   niveau (aujourd'hui `HSK.currentLevel = 1`) et une vue sans `groups` (fallback par `cat`).
+5. Compléter l'étymologie des nouveaux caractères dans `data/characters.js`.

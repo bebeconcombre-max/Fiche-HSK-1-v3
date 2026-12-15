@@ -68,8 +68,9 @@ Sous Node (optionnel, pour la CI) : `node scripts/run-tests.mjs`.
 
 ## Étendre (HSK 2…)
 
-- Générer `data/words/l2.js`, `data/groups/l2.js`, `data/stories/l2.js` sur le
-  modèle de `scripts/migrate-l1.mjs`, puis les déclarer dans `data/manifest.js`.
+- Ajouter des lots `data/words/lN/pNN.js` (~150 mots, schéma dans `docs/CONTRACT.md`)
+  et les déclarer dans `data/manifest.js` : aucune balise `<script>` à ajouter.
+  Vérifier avec `node scripts/validate-data.mjs`.
 - Compléter l'étymologie des nouveaux caractères dans `data/characters.js`.
 - Les mots composés de l'histoire non dérivables vont dans
   `data/storyLexiconOverrides.js`.

@@ -10,11 +10,11 @@
   ];
 
   function rangeOf(words, ctx) {
-    const all = ctx.words({ level: 1 });
+    const all = ctx.words({ level: ctx.level });
     const nums = [];
     words.forEach((zh) => {
-      const w = all.find((x) => x.zh === zh || x.zh.startsWith(zh + ' ('));
-      if (w) nums.push(w.n);
+      const w = all.find((x) => x.zh === zh);
+      if (w) nums.push(w.ord);
     });
     if (!nums.length) return '';
     return 'N\u00b0 ' + Math.min.apply(null, nums) + '\u2013' + Math.max.apply(null, nums);

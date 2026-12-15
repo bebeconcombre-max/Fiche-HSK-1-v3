@@ -12,52 +12,79 @@
 
 ## 2. Ordre de chargement (`index.html`)
 
-1. `core/registry.js` (crée `window.HSK`)
+1. `core/registry.js` (crée `window.HSK` et `window.DATA`, définit `HSK.addWords/addGroups/addStories/setManifest/loadLevel`)
 2. `i18n/fr.js` (`HSK.i18n`)
-3. `data/manifest.js`, `data/words/l1.js`, `data/groups/l1.js`, `data/stories/l1.js`, `data/characters.js`, `data/storyLexiconOverrides.js` (remplissent `window.DATA`)
+3. `data/manifest.js`, `data/characters.js`, `data/storyLexiconOverrides.js`
 4. `lib/tones.js`, `lib/pinyin.js`, `lib/tokenizer.js` (`HSK.lib.*`, pur, sans DOM)
 5. `core/store.js`, `core/ui-modal.js`, `core/ui-popover.js`, `core/router.js`
 6. `features/<x>/index.js` (enregistrent via `HSK.registry.register`)
-7. `core/app.js` (bootstrap)
+7. `core/app.js` : appelle `HSK.loadLevel(niveau)` puis démarre.
+
+**Les mots, groupes et histoires n'ont aucune balise `<script>`** : `HSK.loadLevel` charge à la demande, via le manifeste, tous les fichiers d'un niveau (`HSK.loadScript`, compatible `file://`). Ajouter un lot de mots = une entrée dans `data/manifest.js`, rien d'autre.
 
 ## 3. Données (`window.DATA`)
 
-### Mot (`data/words/l1.js` → `DATA.words[]`)
+Les fichiers de `data/` sont de la donnée pure : ils ne font qu'appeler `HSK.addWords(...)`, `HSK.addGroups(...)`, `HSK.addStories(...)` ou `HSK.setManifest(...)`. **Ils sont la source de vérité et s'éditent directement** (un lot à la fois), puis `node scripts/validate-data.mjs`. `scripts/migrate-l1.mjs` est historique : il refuse d'écraser des données existantes.
+
+### Mot (`data/words/lN/pNN.js` → `HSK.addWords("lN-pNN", [ … ])`, un mot par ligne)
 
 ```js
-{ id: "w00001", n: 1, level: 1, cat: "pronoun", group: "…", zh: "我们",
-  syl: ["wǒ", "men"], py: "wǒmen", fr: "nous", en: "we, us (pl.)",
-  tip: "…", example: "…" }
+{"id":"w00098","level":1,"ord":98,"zh":"东西","py":"dōngxi","syl":["dōng","xi"],
+ "fr":"chose, objet, truc","en":"thing","pos":null,"cat":"noun","sub":"noun-6",
+ "tip":"东 (est) + 西 (ouest) = …","hsk2":1,"tags":[],
+ "ex":[{"zh":"买东西。","py":"Mǎi dōngxi.","fr":"Faire des achats."}]}
 ```
 
-- `id` : `"w"` + numéro sur 5 chiffres. Clé de progression et de liaison entre fichiers.
-- `syl` : syllabes pré-découpées (générées par `scripts/migrate-l1.mjs`). **Ne jamais éditer à la main**, ni relancer le script sans nécessité.
-- `tip` peut contenir des jetons `{w00107}` (remplacés à l'affichage par le `zh` du mot visé).
-- `group.logic` peut contenir des plages `{w00026-w00030}` (rendues « N° 26–30 »).
+| Champ | Règle |
+|---|---|
+| `id` | `wNNNNN`, **définitif** : jamais renuméroté ni réutilisé. 1–150 = ancien HSK 1. Clé de progression |
+| `level` | 1…9 |
+| `ord` | Numéro d'affichage dans le niveau (« N° 98 »), unique par niveau |
+| `zh`, `py` | Forme principale, **sans parenthèses** (la variante va dans `alt`) |
+| `syl` | Pinyin **découpé en syllabes** (tableau). `syl.join('')` doit recoller `py`. Sert à colorer les tons |
+| `alt` | Variante facultative `{zh, py, syl}` (ex. 这 → 这儿). Affichée « 这 (这儿) » |
+| `pos` | `n v adj adv pron num mw prep conj part interj expr aux pref`, ou `null` tant que non produit. **Requis avant le quiz** |
+| `cat`, `sub` | Catégorie et sous-groupe (`data/groups/lN.js`). C'est **le mot** qui porte son rattachement |
+| `tip` | Mnémo affichée. Jeton `{w00107}` → « 不客气 (107) » (hanzi + numéro du mot visé) |
+| `note` | **Jamais affichée.** Remarques internes de contenu |
+| `ex` | Exemples `{zh, py, fr}` rattachés au mot (au moins un) |
+| `hsk2` / `tags` | `hsk2:1` si le mot figurait dans la liste 2.0 ; `tags` libre |
 
-### Groupe (`data/groups/l1.js` → `DATA.groups[]`)
+### Groupe (`data/groups/lN.js` → `HSK.addGroups(niveau, [ … ])`)
 
 ```js
-{ id: "pronoun", level: 1, title: "…", range: "N° 1 à 15", logic: "…",
-  subgroups: [ { name: "…", words: ["w00001", …] } ] }
+{ id: "noun", title: "Noms (par familles thématiques)", logic: "… ({w00026-w00030}) …",
+  subgroups: [ { id: "noun-6", name: "F. Notions générales, Études & Mobilier {range}" } ] }
 ```
 
-### Histoire (`data/stories/l1.js` → `DATA.stories[]`)
+- **Aucune liste de mots** : `HSK.vocab.hydrateGroups` les calcule (mots dont `cat` et `sub` correspondent, triés par `ord`).
+- Calculés, jamais écrits en dur : la numérotation des titres (« 4. Noms… »), les plages (« N° 44 à 105 »), le jeton `{range}` des noms de sous-groupes (→ « (98–105) ») et les plages `{w00026-w00030}` de `logic` (→ « N° 26–30 »).
+- `logic` est du HTML de confiance (`<strong>`, `<code>`).
+- Fichier **facultatif** pour un niveau : sans lui, la vue vocabulaire n'a pas de sections (à gérer à l'ajout du niveau 2).
+
+### Histoire (`data/stories/lN.js` → `HSK.addStories(niveau, [ … ])`)
 
 Récit linéaire : chaque nœud a **un seul** successeur.
 
 ```js
-{ id: "l1", level: 1, title: "« Une journée à Pékin » (北京的一天)",
+{ id: "l1", title: "« Une journée à Pékin » (北京的一天)",
   nodes: [ { id: "l1s1", tag: "…", zh: "…", py: "…", fr: "…", next: "l1s2" },
            … { id: "l1s4", …, next: null } ],
   quiz: [ { id: "l1q1", q: "…", a: "…" } ] }
 ```
 
-### Manifest (`data/manifest.js`)
+### Manifeste (`data/manifest.js` → `HSK.setManifest({...})`)
 
 ```js
-{ levels: [ { level: 1, code: "HSK1", words: "words/l1", groups: "groups/l1", stories: "stories/l1" } ] }
+{ schema: 2,
+  levels: [ { level: 1, code: "HSK1",
+              chunks: [ { id: "l1-p01", file: "words/l1/p01.js", count: 150, reviewed: false, source: "…" } ],
+              groups: "groups/l1.js", stories: "stories/l1.js" } ] }
 ```
+
+- Un lot = ~150 mots (30 à 50 Ko), pour la relecture humaine et pour limiter le contexte donné aux agents.
+- `count` doit égaler le nombre de mots du fichier (vérifié).
+- `reviewed:true` **uniquement** après relecture humaine du lot.
 
 ### Caractères
 
@@ -87,10 +114,13 @@ Clé `localStorage` : `hsk_progress_v2`.
 - `HSK.registry.register(name, module)` ; module = `{ meta: { order, route, titleKey }, mount(view, ctx), unmount() }`.
 - `HSK.createCtx(name)` → `ctx` :
   - `t(key, vars)`, `store`,
-  - `words({level})`, `wordById(id)`, `groups(level)`,
+  - `level` (niveau courant), `levelCode()` (« HSK1 »),
+  - `words({level})`, `wordById(id)`, `groups(level)`, `stories(level)`,
   - `characters()`,
   - `openChar(ch)` (délègue à la feature `chars`),
   - `ui` : `createModal(…)` (core/ui-modal.js), `createWordPopover()` (core/ui-popover.js).
+- `HSK.loadLevel(niveau)` : charge les fichiers du niveau déclarés dans le manifeste, trie les mots par `ord`, fixe `HSK.currentLevel`. `HSK.levelEntry(niveau)` renvoie son entrée de manifeste.
+- `HSK.vocab.hydrateGroups(groupes, mots)` : renseigne `subgroups[].words`, `range`, `displayTitle`, `displayName`.
 - `HSK.loadScript(url)` : injection `<script>` à la demande (hanzi-writer), promesse mémorisée.
 - `HSK.lib.tones.detectTone(syllabe)` → 1..5 ; `HSK.lib.pinyin` : `colorizeSyllables(word)`, `displayPinyin(word)`, `hanziTones(word)` ; `HSK.lib.tokenizer.tokenize(texte, lexique[, clés])`.
 - Routeur : routes `#/vocab`, `#/stories`, `#/reference` dérivées de `meta.route`/`meta.order` ; route par défaut `#/vocab`.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fiche de Révision Intelligente — HSK 1 (150 Mots Complets)</title>
+<title>Fiche de Révision Intelligente</title>
 <link rel="stylesheet" href="styles/tokens.css">
 <link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="features/vocab/vocab.css">
@@ -14,8 +14,8 @@
 <body data-route="vocab">
 
 <header>
-  <h1 data-i18n="app.h1">CN - HSK1 (150 mots)</h1>
-  <div class="progress-wrap" id="progressWrap" role="progressbar" aria-label="Progression d'apprentissage" data-i18n-aria="app.progressAria" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0"><div class="progress-bar" id="progressBar"></div></div>
+  <h1 data-i18n="app.h1">CN - HSK</h1>
+  <div class="progress-wrap" id="progressWrap" role="progressbar" aria-label="Progression d'apprentissage" data-i18n-aria="app.progressAria" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div class="progress-bar" id="progressBar"></div></div>
   <div class="progress-text" id="progressText"></div>
 </header>
 
@@ -23,7 +23,7 @@
   <div class="route-menu" id="routeMenu"></div>
   <div class="tab-group vocab-only" role="tablist" aria-label="Filtre d'apprentissage" data-i18n-aria="toolbar.filterAria">
     <button class="btn" id="tabAllWords">∞ Tous</button>
-    <button class="btn" id="tabUnlearnedWords">🎯 À réviser (<span id="unlearnedCountBadge">150</span>)</button>
+    <button class="btn" id="tabUnlearnedWords">🎯 À réviser (<span id="unlearnedCountBadge">0</span>)</button>
   </div>
   <input type="text" id="searchInput" class="search-box vocab-only" data-i18n-placeholder="toolbar.searchPlaceholder" data-i18n-aria="toolbar.searchAria">
   <button class="btn vocab-only" id="btnHidePinyin">👂 Pinyin</button>
@@ -56,9 +56,6 @@
 <script src="core/registry.js"></script>
 <script src="i18n/fr.js"></script>
 <script src="data/manifest.js"></script>
-<script src="data/words/l1.js"></script>
-<script src="data/groups/l1.js"></script>
-<script src="data/stories/l1.js"></script>
 <script src="data/characters.js"></script>
 <script src="data/storyLexiconOverrides.js"></script>
 <script src="lib/tones.js"></script>
