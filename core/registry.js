@@ -27,6 +27,9 @@
   };
   HSK.levelEntry = (level) => ((DATA.manifest && DATA.manifest.levels) || []).find((l) => l.level === level) || null;
 
+  // Liste des niveaux : unique source = DATA.manifest.levels (triée par niveau croissant).
+  HSK.levels = () => ((DATA.manifest && DATA.manifest.levels) || []).slice().sort((a, b) => a.level - b.level);
+
   HSK.features = features;
   HSK.registry = {
     register(name, module) {
@@ -105,7 +108,9 @@
 
   HSK.createCtx = (featureName) => ({
     feature: featureName,
-    level: HSK.currentLevel,
+    get level() {
+      return HSK.currentLevel;
+    },
     levelCode: () => (HSK.levelEntry(HSK.currentLevel) || {}).code || 'HSK' + HSK.currentLevel,
     t: HSK.t,
     store: HSK.store,

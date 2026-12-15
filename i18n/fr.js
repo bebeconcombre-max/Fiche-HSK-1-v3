@@ -18,6 +18,7 @@
     'nav.reference': '🗂️ Référence',
 
     'toolbar.filterAria': "Filtre d'apprentissage",
+    'toolbar.levelAria': 'Choisir le niveau HSK',
     'toolbar.all': '∞ Tous',
     'toolbar.review': '🎯 À réviser ({count})',
     'toolbar.searchPlaceholder': '🔎 Rechercher (hanzi, pinyin, français, n°)...',
