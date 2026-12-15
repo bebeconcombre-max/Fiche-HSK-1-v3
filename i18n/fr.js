@@ -25,8 +25,6 @@
     'toolbar.hidePinyinOff': '👂 Pinyin',
     'toolbar.hideMeaningOn': '📕 Traduction',
     'toolbar.hideMeaningOff': '📖 Traduction',
-    'toolbar.catAria': 'Filtrer par catégorie',
-    'toolbar.allCategories': '📚 Toutes les catégories ({count})',
     'toolbar.reset': '🔄 Réinitialiser coches',
 
     'vocab.badge': '{range} ({count} mots)',

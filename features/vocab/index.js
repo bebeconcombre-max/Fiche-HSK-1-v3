@@ -59,7 +59,6 @@
       const tabAll = HSK.el('tabAllWords');
       const tabUnlearned = HSK.el('tabUnlearnedWords');
       const searchInput = HSK.el('searchInput');
-      const catFilter = HSK.el('catFilter');
       const btnHidePinyin = HSK.el('btnHidePinyin');
       const btnHideMeaning = HSK.el('btnHideMeaning');
       const labels = {
@@ -67,21 +66,6 @@
         meaning: { on: ctx.t('toolbar.hideMeaningOn'), off: ctx.t('toolbar.hideMeaningOff') },
       };
       let currentStatusTab = store.get('settings.statusTab', 'all');
-
-      catFilter.replaceChildren();
-      const optAll = document.createElement('option');
-      optAll.value = 'all';
-      optAll.textContent = ctx.t('toolbar.allCategories', { count: words.length });
-      catFilter.appendChild(optAll);
-      groups.forEach((g) => {
-        const opt = document.createElement('option');
-        opt.value = g.id;
-        const shortTitle = String(g.displayTitle).split(' (')[0];
-        const nums = String(g.range).replace(/^N\u00b0 /, '').replace(/ \u00e0 /, '\u2013');
-        opt.textContent = shortTitle + ' (' + nums + ')';
-        catFilter.appendChild(opt);
-      });
-      catFilter.value = store.get('settings.catFilter', 'all');
 
       function updateReviewBadge() {
         const badge = HSK.el('unlearnedCountBadge');
@@ -93,15 +77,9 @@
 
       function filterWords() {
         const query = deaccent(searchInput.value.toLowerCase().trim());
-        const selectedCat = catFilter.value;
         let totalVisibleCards = 0;
 
         view.querySelectorAll('.vocab-section').forEach((sec) => {
-          const catMatch = selectedCat === 'all' || sec.dataset.cat === selectedCat;
-          if (!catMatch) {
-            sec.style.display = 'none';
-            return;
-          }
           let visibleCardsInSec = 0;
           sec.querySelectorAll('.vocab-subgroup').forEach((sgWrap) => {
             let visibleCardsInSg = 0;
@@ -199,10 +177,6 @@
       on(tabAll, 'click', () => setTab('all'));
       on(tabUnlearned, 'click', () => setTab('unlearned'));
       on(searchInput, 'input', HSK.debounce(filterWords, SEARCH_DEBOUNCE_MS));
-      on(catFilter, 'change', () => {
-        store.set('settings.catFilter', catFilter.value);
-        filterWords();
-      });
       on(btnHidePinyin, 'click', () => applyBlur(btnHidePinyin, 'pinyin', !document.body.classList.contains('hide-pinyin')));
       on(btnHideMeaning, 'click', () => applyBlur(btnHideMeaning, 'meaning', !document.body.classList.contains('hide-meaning')));
       on(view, 'click', (e) => {

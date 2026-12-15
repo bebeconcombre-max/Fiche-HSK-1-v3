@@ -8,7 +8,6 @@
 
   const defaultSettings = () => ({
     statusTab: 'all',
-    catFilter: 'all',
     hidePinyin: false,
     hideMeaning: false,
     storyHidePinyin: false,
