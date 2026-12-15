@@ -2,8 +2,6 @@
   'use strict';
   const HSK = (window.HSK = window.HSK || {});
   HSK.i18n = {
-    'app.title': 'Fiche de Révision Intelligente — {level} ({count} Mots Complets)',
-    'app.h1': 'CN - {level} ({count} mots)',
     'app.progressAria': "Progression d'apprentissage",
     'app.progressText': 'Progression : {done} / {count} mots maîtrisés ({pct}%)',
     'app.confirmReset': 'Réinitialiser toutes vos cases cochées ?',

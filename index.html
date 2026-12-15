@@ -13,12 +13,6 @@
 </head>
 <body data-route="vocab">
 
-<header>
-  <h1 data-i18n="app.h1">CN - HSK</h1>
-  <div class="progress-wrap" id="progressWrap" role="progressbar" aria-label="Progression d'apprentissage" data-i18n-aria="app.progressAria" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div class="progress-bar" id="progressBar"></div></div>
-  <div class="progress-text" id="progressText"></div>
-</header>
-
 <nav class="toolbar" aria-label="Outils de révision">
   <div class="route-menu" id="routeMenu"></div>
   <div class="tab-group vocab-only" role="tablist" aria-label="Filtre d'apprentissage" data-i18n-aria="toolbar.filterAria">
@@ -33,6 +27,8 @@
   <button class="btn" id="btnImportProgress">📂 Importer</button>
   <input type="file" id="importProgressInput" accept=".json,application/json" style="display:none">
   <button class="btn" id="btnResetProgress">🔄 Réinitialiser coches</button>
+  <div class="progress-wrap" id="progressWrap" role="progressbar" aria-label="Progression d'apprentissage" data-i18n-aria="app.progressAria" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="progress-text" id="progressText"></div>
 </nav>
 
 <main class="main-container" id="view"></main>

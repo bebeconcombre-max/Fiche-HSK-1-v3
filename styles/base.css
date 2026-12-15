@@ -9,20 +9,6 @@ body {
   padding-bottom: 4rem;
 }
 
-header {
-  background: linear-gradient(135deg, #991b1b 0%, #dc2626 55%, #b45309 100%);
-  color: white;
-  padding: 2rem 1.5rem;
-  text-align: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-}
-
-header h1 {
-  font-size: 1.9rem;
-  margin-bottom: 0.4rem;
-  letter-spacing: -0.02em;
-}
-
 .main-container {
   max-width: 1200px;
   margin: 1.5rem auto;
@@ -75,25 +61,27 @@ header h1 {
   color: white;
 }
 
-/* Progression */
+/* Progression (intégrée à la toolbar) */
 .progress-wrap {
-  max-width: 500px;
-  margin: 0 auto;
-  background: rgba(255,255,255,0.25);
-  border-radius: 999px;
+  flex: 1 1 200px;
+  max-width: 340px;
+  min-width: 140px;
   height: 12px;
+  align-self: center;
+  background: #e2e8f0;
+  border-radius: 999px;
   overflow: hidden;
 }
 .progress-bar {
   height: 100%;
-  background: #fde047;
+  background: var(--primary);
   width: 0%;
   transition: width 0.3s ease;
 }
 .progress-text {
   font-size: 0.82rem;
-  margin-top: 0.35rem;
   font-weight: 600;
+  align-self: center;
 }
 
 /* Boutons & recherche */
@@ -196,17 +184,29 @@ body:not([data-route="vocab"]) .vocab-only { display: none !important; }
 
 /* Responsive commun */
 @media (max-width: 768px) {
-  header h1 {
-    font-size: 1.5rem;
-  }
   .toolbar {
     padding: 0.7rem 0.9rem;
     gap: 0.5rem;
   }
+  .progress-wrap {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .progress-text {
+    flex-basis: 100%;
+    text-align: center;
+  }
 }
 
 @media print {
-  .toolbar, .vocab-check { display: none !important; }
+  .toolbar {
+    display: flex !important;
+    position: static;
+    box-shadow: none;
+    border: none;
+  }
+  .toolbar > :not(.progress-wrap):not(.progress-text) { display: none !important; }
+  .vocab-check { display: none !important; }
   .vocab-card { break-inside: avoid; }
   body { background: white; }
 }
