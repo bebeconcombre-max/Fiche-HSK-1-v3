@@ -33,14 +33,14 @@
 | Fichier | Contient | À lire seulement si… |
 |---|---|---|
 | `index.html` (~80 l.) | Header, toolbar (`#routeMenu`, onglets, `#searchInput`, `#catFilter`, export/import/reset), `<main id="view">`, `<template id="word-card-template">` (classes `.vocab-*`), **l'ordre des scripts** | On touche aux IDs DOM, au template de carte, ou on ajoute un script |
-| `core/app.js` (108 l.) | Bootstrap : i18n de la coquille (`data-i18n*`), barre de progression, reset/export/import, montage des features sans route | On touche à la coquille, à la progression globale, à l'export/import |
+| `core/app.js` (155 l.) | Bootstrap : i18n de la coquille (`data-i18n*`), sélecteur de niveau (dérivé du manifeste, mémorisé dans `settings.level`), barre de progression, reset/export/import, montage des features sans route | On touche à la coquille, à la progression globale, à l'export/import, au changement de niveau |
 | `core/router.js` (70 l.) | `HSK.router` : routes `#/vocab` `#/stories` `#/reference`, montage/démontage des features, `body[data-route]` | On ajoute/modifie une route |
 
 ### Socle technique
 
 | Fichier | API exposée | À lire seulement si… |
 |---|---|---|
-| `core/registry.js` (87 l.) | `HSK.registry.register/list/get`, `HSK.t(clef, vars)`, helpers `el/escHtml/escAttr/debounce/loadScript`, enregistrement des données `addWords/addGroups/addStories/setManifest`, `HSK.loadLevel(niveau)`, fabrique `HSK.createCtx(nom)` → `{level, levelCode, t, store, words, wordById, groups, stories, characters, openChar, ui}` | On crée un module, on cherche un helper |
+| `core/registry.js` (129 l.) | `HSK.registry.register/list/get`, `HSK.t(clef, vars)`, helpers `el/escHtml/escAttr/debounce/loadScript`, enregistrement des données `addWords/addGroups/addStories/setManifest`, `HSK.levels()`, `HSK.loadLevel(niveau)`, fabrique `HSK.createCtx(nom)` → `{level, levelCode, t, store, words, wordById, groups, stories, characters, openChar, ui}` | On crée un module, on cherche un helper |
 | `core/store.js` (156 l.) | `HSK.store.get/set/exportJSON/importJSON/reset` ; clé `hsk_progress_v2`, migration one-shot `hsk1_learned_v1` | On touche à la persistance |
 | `core/ui-modal.js` (73 l.) | `HSK.ui.createModal({className, ariaLabelledBy})` → `{open(buildContent), close()}` | On crée une modale |
 | `core/ui-popover.js` (94 l.) | `HSK.ui.createWordPopover()` + `attachWordPopover(root, popover, getLexicon)` | On touche au popover de l'histoire |
@@ -135,8 +135,10 @@
    dans `data/manifest.js`, avec `reviewed:false`.
 3. `node scripts/validate-data.mjs` doit afficher « Aucune erreur ».
 4. Les features lisent `ctx.words({level})` / `ctx.groups(level)` / `ctx.stories(level)` ;
-   `ctx.level` est le niveau courant. **Reste à faire pour le niveau 2** : un sélecteur de
-   niveau (aujourd'hui `HSK.currentLevel = 1`) et une vue sans `groups` (fallback par `cat`).
+   `ctx.level` est le niveau courant. Le **sélecteur de niveau** existe (toolbar, construit
+   par `core/app.js` depuis `HSK.levels()` = `DATA.manifest.levels` ; choix mémorisé dans
+   `HSK.store` → `settings.level`, défaut = premier niveau du manifeste). **Reste à faire
+   pour le niveau 2** : une vue sans `groups` (fallback par `cat`).
 5. Compléter l'étymologie des nouveaux caractères dans `data/characters.js`.
 
 ## 5. Recette : ajouter une fonctionnalité (flashcards, quiz, histoires à choix…)

@@ -4,6 +4,55 @@
 
   const levelWords = () => (window.DATA.words || []).filter((w) => w.level === HSK.currentLevel);
 
+  // Niveau au démarrage : settings.level du store s'il existe encore dans le manifeste, sinon le premier niveau du manifeste.
+  function resolveLevel() {
+    const levels = HSK.levels();
+    if (!levels.length) return HSK.currentLevel;
+    const saved = HSK.store.get('settings.level', null);
+    const found = levels.find((l) => l.level === saved);
+    return (found || levels[0]).level;
+  }
+
+  function buildLevelSelect() {
+    const toolbar = document.querySelector('.toolbar');
+    if (!toolbar || HSK.el('levelSelect')) return;
+    const select = document.createElement('select');
+    select.id = 'levelSelect';
+    select.className = 'btn';
+    select.setAttribute('aria-label', HSK.t('toolbar.levelAria'));
+    HSK.levels().forEach((entry) => {
+      const option = document.createElement('option');
+      option.value = String(entry.level);
+      option.textContent = entry.code || 'HSK' + entry.level;
+      select.appendChild(option);
+    });
+    select.value = String(HSK.currentLevel);
+    select.addEventListener('change', () => switchLevel(Number(select.value)));
+    toolbar.prepend(select);
+  }
+
+  function switchLevel(level) {
+    if (level === HSK.currentLevel) return;
+    const select = HSK.el('levelSelect');
+    if (select) select.disabled = true;
+    HSK.loadLevel(level).then(() => {
+      HSK.store.set('settings.level', level);
+      if (select) {
+        select.value = String(HSK.currentLevel);
+        select.disabled = false;
+      }
+      applyI18n();
+      updateProgress();
+      HSK.router.rerender();
+    }, () => {
+      if (select) {
+        select.value = String(HSK.currentLevel);
+        select.disabled = false;
+      }
+      window.alert(HSK.t('app.loadError'));
+    });
+  }
+
   function levelCode() {
     return (HSK.levelEntry(HSK.currentLevel) || {}).code || 'HSK' + HSK.currentLevel;
   }
@@ -78,6 +127,7 @@
   }
 
   function bindShell() {
+    buildLevelSelect();
     const tabUnlearned = HSK.el('tabUnlearnedWords');
     if (tabUnlearned) {
       tabUnlearned.innerHTML = HSK.t('toolbar.review', { count: '<span id="unlearnedCountBadge"></span>' });
@@ -110,7 +160,7 @@
   }
 
   // Les données du niveau sont chargées à la demande (manifeste), puis l'app démarre.
-  HSK.loadLevel(HSK.currentLevel).then(start, (err) => {
+  HSK.loadLevel(resolveLevel()).then(start, (err) => {
     console.error('chargement des données impossible', err);
     const view = HSK.el('view');
     if (view) view.textContent = HSK.t('app.loadError');
