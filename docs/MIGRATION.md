@@ -52,3 +52,19 @@
 - Les 4 paragraphes d'histoire forment **une seule histoire** (`l1`) de 4 nœuds linéaires + 1 quiz, conformément au rendu legacy.
 - `hsk1_learned_v1` reste en place après migration ; les nouvelles cases n'y sont plus écrites (uniquement `hsk_progress_v2`).
 - **Non-régression vérifiée** (suite headless jsdom + double-clic `tests.html`) : 150 cartes rendues, 6 catégories/17 sous-groupes, migration `[1, 2, 98]` → `w00001/w00002/w00098` (ancienne clé conservée), recherche « dongxi »/« chose »/« 98 » (insensible aux accents), filtre catégorie, flou, couleurs de tons, modale caractère + étymologie, histoire + popover + quiz, 3 schémas avec plages dérivées, export/import JSON. Environnement headless uniquement : l'animation hanzi-writer (CDN) ne peut pas s'y charger — le repli « tracé indisponible hors ligne » est confirmé.
+
+## Alignement des données sur le contrat (PR « data-contract-alignment »)
+
+Constat : la migration initiale gardait un seul fichier `data/words/l1.js` chargé par balise `<script>`, des exemples en chaînes à parser, et perdait les corrections de contenu. Changements :
+
+- **Données** : lots `data/words/l1/p01.js`, chargement paresseux (`HSK.loadLevel`, manifeste schéma 2), exemples structurés `ex[{zh,py,fr}]`, variante `alt` (这/这儿), `ord` à la place de `n`, `sub`/`cat` portés par le mot, groupes sans liste de mots, champs `pos` (vide), `note` (jamais affichée), `tags`.
+- **Calculé au lieu d'écrit en dur** : numéros de titres, plages « N° a à b », « (a–b) » des sous-groupes, plages des notes, renvois `{w00107}` → « 不客气 (107) ».
+- **Contenu corrigé** (script `migrate-l1.mjs`) : n° 6, 7, 11, 34, 55, 67, 132 ; notes internes « PDF » déplacées dans `note` (n° 16, 55, 120, 122, 147, 148) ; titres « Noms (par familles thématiques) » et « Adjectifs ».
+- **Bug corrigé** : le pinyin de 这/那 s'affichait « zhèzhèr » / « nànàr » (maintenant « zhè (zhèr) »).
+- **Bug corrigé (déjà présent sur `main`)** : au chargement, les mots appris comptaient dans la progression mais leurs cases n'étaient plus recochées (ni grisées). `features/vocab/index.js` restaure maintenant l'état depuis le store.
+- **Niveau courant** : `HSK.currentLevel` / `ctx.level` remplacent les `1` et « HSK 1 » en dur ; plus aucun « 150 » dans `index.html`.
+- **Outils** : `validate-data.mjs` charge le vrai `registry.js` ; `migrate-l1.mjs` refuse d'écraser les données.
+- **Vérifié** : rendu comparé à `main` dans Chromium en `file://` (150 cartes, filtres, recherche, migration `[1,2,98]`, coche + rechargement, modale, histoires, popover, références) : 7 écarts de cartes, tous voulus. 36 tests unitaires et validateur OK.
+
+### Restant avant HSK 2+
+Sélecteur de niveau ; vue vocabulaire sans `groups` ; `pos` à produire (quiz) ; relecture humaine du lot 1 (`reviewed`) ; `data/characters.js` par niveau.

@@ -9,9 +9,9 @@
 
     mount(view, ctx) {
       const store = ctx.store;
-      const words = ctx.words({ level: 1 });
+      const words = ctx.words({ level: ctx.level });
       const wordsById = Object.fromEntries(words.map((w) => [w.id, w]));
-      const groups = ctx.groups(1);
+      const groups = HSK.vocab.hydrateGroups(ctx.groups(ctx.level), words);
       const template = HSK.el('word-card-template');
       const listeners = [];
       const on = (target, type, fn, opts) => {
@@ -48,6 +48,14 @@
       groups.forEach((group) => fragment.appendChild(HSK.vocab.buildSection(group, wordsById, ctx, template)));
       view.replaceChildren(fragment);
 
+      // Restaure l'état « appris » de la progression enregistrée (cases cochées + style).
+      const learnedAtMount = store.get('learned', {});
+      view.querySelectorAll('.vocab-card').forEach((card) => {
+        const isLearned = Boolean(learnedAtMount[card.dataset.id]);
+        card.classList.toggle('learned', isLearned);
+        card.querySelector('.vocab-check').checked = isLearned;
+      });
+
       const tabAll = HSK.el('tabAllWords');
       const tabUnlearned = HSK.el('tabUnlearnedWords');
       const searchInput = HSK.el('searchInput');
@@ -68,7 +76,7 @@
       groups.forEach((g) => {
         const opt = document.createElement('option');
         opt.value = g.id;
-        const shortTitle = String(g.title).split(' (')[0];
+        const shortTitle = String(g.displayTitle).split(' (')[0];
         const nums = String(g.range).replace(/^N\u00b0 /, '').replace(/ \u00e0 /, '\u2013');
         opt.textContent = shortTitle + ' (' + nums + ')';
         catFilter.appendChild(opt);
@@ -79,7 +87,7 @@
         const badge = HSK.el('unlearnedCountBadge');
         if (badge) {
           const learnedMap = store.get('learned', {});
-          badge.textContent = String(words.length - Object.keys(learnedMap).length);
+          badge.textContent = String(words.filter((w) => !learnedMap[w.id]).length);
         }
       }
 
@@ -98,18 +106,17 @@
           sec.querySelectorAll('.vocab-subgroup').forEach((sgWrap) => {
             let visibleCardsInSg = 0;
             let allSgLearned = true;
-            const visibleNums = new Set();
+            const visibleIds = new Set();
 
             sgWrap.querySelectorAll('.vocab-card').forEach((card) => {
               const text = deaccent(card.getAttribute('data-search'));
-              const num = card.dataset.n;
-              const wordId = 'w' + String(num).padStart(5, '0');
+              const wordId = card.dataset.id;
               const isLearned = Boolean(store.get('learned.' + wordId));
               if (!isLearned) allSgLearned = false;
               const queryMatch = !query || text.includes(query);
               const statusMatch = currentStatusTab === 'all' || !isLearned;
               if (statusMatch && queryMatch) {
-                visibleNums.add(num);
+                visibleIds.add(wordId);
                 card.style.display = 'flex';
                 visibleCardsInSg++;
                 visibleCardsInSec++;
@@ -120,9 +127,9 @@
             });
 
             sgWrap.querySelectorAll('.vocab-examples li').forEach((li) => {
-              const n = li.getAttribute('data-n');
-              li.style.display = !query || visibleNums.has(n) ? '' : 'none';
-              li.classList.toggle('vocab-ex-hit', Boolean(query) && visibleNums.has(n) && deaccent(li.getAttribute('data-search')).includes(query));
+              const id = li.getAttribute('data-id');
+              li.style.display = !query || visibleIds.has(id) ? '' : 'none';
+              li.classList.toggle('vocab-ex-hit', Boolean(query) && visibleIds.has(id) && deaccent(li.getAttribute('data-search')).includes(query));
             });
             const exBox = sgWrap.querySelector('.vocab-examples');
             if (exBox) exBox.style.display = query && visibleCardsInSg === 0 ? 'none' : '';
@@ -156,7 +163,7 @@
       }
 
       function toggleLearned(card, checked) {
-        const id = 'w' + String(card.dataset.n).padStart(5, '0');
+        const id = card.dataset.id;
         const learnedMap = store.get('learned', {});
         if (checked) learnedMap[id] = Date.now();
         else delete learnedMap[id];

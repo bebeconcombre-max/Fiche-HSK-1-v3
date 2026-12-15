@@ -11,6 +11,7 @@
     'app.export': '💾 Exporter',
     'app.import': '📂 Importer',
     'app.importError': 'Fichier de progression invalide.',
+    'app.loadError': 'Impossible de charger les données du niveau.',
 
     'nav.vocab': '📖 Vocabulaire',
     'nav.stories': '📕 Histoires',
@@ -43,7 +44,7 @@
     'story.translationBtn': '📖 Traduction',
     'story.quizTitle': '🧩 Mini-Quiz de Compréhension (Survolez les zones floutées pour vérifier)',
     'story.aboveLevel': 'HSK 2',
-    'story.tag': 'HSK 1 — N°{n}',
+    'story.tag': 'HSK {lvl} — N°{n}',
 
     'chars.panelLabel': '🖌️ Ordre & Épaisseur Calligraphique',
     'chars.replay': '▶ Rejouer',

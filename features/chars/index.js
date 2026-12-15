@@ -112,10 +112,14 @@
 
       function getWordsUsingChar(ch) {
         const matches = ctx
-          .words({ level: 1 })
-          .filter((w) => w.zh.includes(ch))
+          .words({ level: ctx.level })
+          .filter((w) => w.zh.includes(ch) || (w.alt && w.alt.zh.includes(ch)))
           .slice(0, 4)
-          .map((w) => '<strong>' + HSK.escHtml(w.zh) + '</strong> (' + HSK.escHtml(w.py) + ' : ' + HSK.escHtml(w.fr) + ')');
+          .map((w) => {
+            const zh = w.alt ? w.zh + ' (' + w.alt.zh + ')' : w.zh;
+            const py = w.alt ? w.py + ' (' + w.alt.py + ')' : w.py;
+            return '<strong>' + HSK.escHtml(zh) + '</strong> (' + HSK.escHtml(py) + ' : ' + HSK.escHtml(w.fr) + ')';
+          });
         return matches.join(' \u2022 ');
       }
 
@@ -271,8 +275,8 @@
             const usage = dialog.querySelector('#charsEtymUsage');
             const usages = getWordsUsingChar(ch);
             usage.innerHTML = usages
-              ? ctx.t('chars.usage', { level: 'HSK 1', char: HSK.escHtml(ch), words: usages })
-              : ctx.t('chars.usageNone', { level: 'HSK 1', char: HSK.escHtml(ch), pinyin: HSK.escHtml(data.pinyin) });
+              ? ctx.t('chars.usage', { level: 'HSK ' + ctx.level, char: HSK.escHtml(ch), words: usages })
+              : ctx.t('chars.usageNone', { level: 'HSK ' + ctx.level, char: HSK.escHtml(ch), pinyin: HSK.escHtml(data.pinyin) });
 
             renderCalligraphy(ch);
           } catch (err) {

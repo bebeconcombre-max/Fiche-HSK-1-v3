@@ -2,14 +2,14 @@
   'use strict';
   const HSK = (window.HSK = window.HSK || {});
 
+  const levelWords = () => (window.DATA.words || []).filter((w) => w.level === HSK.currentLevel);
+
   function levelCode() {
-    const manifest = (window.DATA && window.DATA.manifest) || { levels: [] };
-    const first = manifest.levels[0] || {};
-    return first.code || 'HSK1';
+    return (HSK.levelEntry(HSK.currentLevel) || {}).code || 'HSK' + HSK.currentLevel;
   }
 
   function i18nVars() {
-    return { level: levelCode(), count: (window.DATA.words || []).length };
+    return { level: levelCode(), count: levelWords().length };
   }
 
   function applyI18n() {
@@ -34,8 +34,9 @@
     const bar = HSK.el('progressBar');
     const text = HSK.el('progressText');
     if (!wrap || !bar || !text) return;
-    const total = (window.DATA.words || []).length;
-    const done = Object.keys(HSK.store.get('learned', {})).length;
+    const levelIds = new Set(levelWords().map((w) => w.id));
+    const total = levelIds.size;
+    const done = Object.keys(HSK.store.get('learned', {})).filter((id) => levelIds.has(id)).length;
     const pct = total ? Math.round((done / total) * 100) : 0;
     bar.style.width = pct + '%';
     text.textContent = HSK.t('app.progressText', { done, count: total, pct });
@@ -97,12 +98,21 @@
     document.addEventListener('hsk:progress', updateProgress);
   }
 
-  applyI18n();
-  bindShell();
-  updateProgress();
-  HSK.router.start(HSK.el('view'));
-  HSK.registry
-    .list()
-    .filter((f) => !f.meta || !f.meta.route)
-    .forEach((f) => f.mount(document.createElement('div'), HSK.createCtx(f.name)));
+  function start() {
+    applyI18n();
+    bindShell();
+    updateProgress();
+    HSK.router.start(HSK.el('view'));
+    HSK.registry
+      .list()
+      .filter((f) => !f.meta || !f.meta.route)
+      .forEach((f) => f.mount(document.createElement('div'), HSK.createCtx(f.name)));
+  }
+
+  // Les données du niveau sont chargées à la demande (manifeste), puis l'app démarre.
+  HSK.loadLevel(HSK.currentLevel).then(start, (err) => {
+    console.error('chargement des données impossible', err);
+    const view = HSK.el('view');
+    if (view) view.textContent = HSK.t('app.loadError');
+  });
 })();

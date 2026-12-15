@@ -8,11 +8,11 @@
     if (state.lexicon) return state.lexicon;
     const lex = {};
     (window.DATA.words || [])
-      .filter((w) => w.level === 1)
+      .filter((w) => w.level === HSK.currentLevel)
       .forEach((w) => {
-        const zh = w.zh.replace(/\s*\(.*\)\s*/, '').trim();
+        const zh = w.zh;
         if (/^[\u4e00-\u9fff]+$/.test(zh) && !lex[zh]) {
-          lex[zh] = { py: w.py, fr: w.fr, tag: HSK.t('story.tag', { n: w.n }), above: false };
+          lex[zh] = { py: w.py, fr: w.fr, tag: HSK.t('story.tag', { lvl: w.level, n: w.ord }), above: false };
         }
       });
     Object.entries(window.DATA.storyLexiconOverrides || {}).forEach(([zh, info]) => {
@@ -54,7 +54,7 @@
 
       const fragment = document.createDocumentFragment();
 
-      ctx.stories(1).forEach((story) => {
+      ctx.stories(ctx.level).forEach((story) => {
         const section = document.createElement('section');
         section.className = 'story-section';
 

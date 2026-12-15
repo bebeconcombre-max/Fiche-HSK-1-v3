@@ -10,15 +10,32 @@
       .replace(/\{w(\d{5})-w(\d{5})\}/g, (m, a, b) => 'N\u00b0 ' + parseInt(a, 10) + '\u2013' + parseInt(b, 10))
       .replace(/\{w(\d{5})\}/g, (m, a) => {
         const w = wordsById['w' + a];
-        return w ? w.zh : m;
+        return w ? w.zh + ' (' + w.ord + ')' : m;
       });
 
   HSK.vocab.deaccent = (text) =>
     String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-  function buildHanziContent(word, ctx) {
-    const frag = document.createDocumentFragment();
-    HSK.lib.pinyin.hanziTones(word).forEach(({ ch, tone }) => {
+  // Regroupe les mots par sous-groupe (word.cat + word.sub) : les groupes ne contiennent aucune liste de mots.
+  // Calcule aussi les plages « N° a à b » et la numérotation des titres, qui ne sont donc jamais écrites en dur.
+  HSK.vocab.hydrateGroups = (groups, words) =>
+    groups.map((g, gi) => {
+      const subgroups = g.subgroups.map((sg) => {
+        const ws = words.filter((w) => w.cat === g.id && w.sub === sg.id).sort((a, b) => a.ord - b.ord);
+        const span = ws.length ? '(' + ws[0].ord + '–' + ws[ws.length - 1].ord + ')' : '';
+        return Object.assign({}, sg, {
+          words: ws.map((w) => w.id),
+          displayName: sg.name.replace('{range}', span).replace(/\s+/g, ' ').trim(),
+        });
+      });
+      const ords = words.filter((w) => w.cat === g.id).map((w) => w.ord);
+      const range = ords.length ? 'N° ' + Math.min.apply(null, ords) + ' à ' + Math.max.apply(null, ords) : '';
+      return Object.assign({}, g, { subgroups, range, displayTitle: gi + 1 + '. ' + g.title });
+    });
+
+  // form = { zh, syl } : le mot lui-même ou sa variante `alt`.
+  function appendHanzi(frag, form, ctx) {
+    HSK.lib.pinyin.hanziTones(form).forEach(({ ch, tone }) => {
       if (!HANZI_RE.test(ch)) {
         frag.appendChild(document.createTextNode(ch));
         return;
@@ -30,26 +47,39 @@
       span.textContent = ch;
       frag.appendChild(span);
     });
+  }
+
+  function buildHanziContent(word, ctx) {
+    const frag = document.createDocumentFragment();
+    appendHanzi(frag, word, ctx);
+    if (word.alt) {
+      frag.appendChild(document.createTextNode(' ('));
+      appendHanzi(frag, word.alt, ctx);
+      frag.appendChild(document.createTextNode(')'));
+    }
     return frag;
   }
 
+  const pinyinOf = (word) =>
+    HSK.lib.pinyin.displayPinyin(word) + (word.alt ? ' (' + HSK.lib.pinyin.displayPinyin(word.alt) + ')' : '');
+
   HSK.vocab.buildCard = (word, isLearned, ctx, template, wordsById) => {
     const card = template.content.firstElementChild.cloneNode(true);
-    card.id = 'card-' + word.n;
-    card.dataset.n = String(word.n);
+    card.id = 'card-' + word.id;
+    card.dataset.id = word.id;
     card.dataset.search = [
-      word.n, word.zh, word.py, word.fr, word.en,
-      HSK.lib.pinyin.displayPinyin(word), HSK.vocab.deaccent(word.py),
+      word.ord, word.zh, word.alt ? word.alt.zh : '', word.py, word.alt ? word.alt.py : '', word.fr, word.en,
+      pinyinOf(word), HSK.vocab.deaccent(word.py),
     ].join(' ').toLowerCase();
     card.classList.toggle('learned', isLearned);
-    card.querySelector('.vocab-num').textContent = ctx.t('vocab.cardNum', { n: word.n });
+    card.querySelector('.vocab-num').textContent = ctx.t('vocab.cardNum', { n: word.ord });
     const check = card.querySelector('.vocab-check');
     check.checked = isLearned;
     check.setAttribute('aria-label', ctx.t('vocab.learnAria'));
     check.setAttribute('title', ctx.t('vocab.learnAria'));
     const hanzi = card.querySelector('.vocab-hanzi');
     hanzi.replaceChildren(buildHanziContent(word, ctx));
-    card.querySelector('.vocab-pinyin').textContent = HSK.lib.pinyin.displayPinyin(word);
+    card.querySelector('.vocab-pinyin').textContent = pinyinOf(word);
     card.querySelector('.vocab-meaning').textContent = word.fr;
     card.querySelector('.vocab-meaning-en').textContent = '(' + word.en + ')';
     card.querySelector('.vocab-tip').textContent = ctx.t('vocab.tip', {
@@ -66,33 +96,28 @@
     heading.textContent = ctx.t('vocab.examplesTitle');
 
     const list = document.createElement('ul');
-    subgroup.words.forEach((id, idx) => {
+    subgroup.words.forEach((id) => {
       const word = wordsById[id];
-      if (!word || !word.example) return;
-      const ex = word.example;
-      const colonIdx = ex.indexOf(':');
-      const rest = colonIdx !== -1 ? ex.slice(colonIdx + 1).trim() : ex;
-      const parenIdx = rest.indexOf('(');
-      const zhPart = parenIdx !== -1 ? rest.slice(0, parenIdx).trim() : rest;
-      const transPart = parenIdx !== -1 ? rest.slice(parenIdx).trim() : '';
+      if (!word || !Array.isArray(word.ex)) return;
+      word.ex.forEach((ex) => {
+        const li = document.createElement('li');
+        li.dataset.id = word.id;
+        li.dataset.search = [ex.zh, ex.py, ex.fr].join(' ').toLowerCase();
 
-      const li = document.createElement('li');
-      li.dataset.n = String(word.n);
-      li.dataset.search = ex.toLowerCase();
+        const label = document.createElement('span');
+        label.className = 'vocab-ex-num';
+        label.textContent = ctx.t('vocab.exNum', { n: word.ord });
+        li.appendChild(label);
+        li.appendChild(document.createTextNode(' '));
 
-      const label = document.createElement('span');
-      label.className = 'vocab-ex-num';
-      label.textContent = ctx.t('vocab.exNum', { n: word.n });
-      li.appendChild(label);
-      li.appendChild(document.createTextNode(' '));
+        const zh = document.createElement('span');
+        zh.className = 'vocab-ex-zh';
+        zh.textContent = ex.zh;
+        li.appendChild(zh);
 
-      const zh = document.createElement('span');
-      zh.className = 'vocab-ex-zh';
-      zh.textContent = zhPart;
-      li.appendChild(zh);
-
-      if (transPart) li.appendChild(document.createTextNode(' ' + transPart));
-      list.appendChild(li);
+        li.appendChild(document.createTextNode(' (' + ex.py + ' - ' + ex.fr + ')'));
+        list.appendChild(li);
+      });
     });
     void group;
 
@@ -109,7 +134,7 @@
     const header = document.createElement('div');
     header.className = 'vocab-header';
     const h2 = document.createElement('h2');
-    h2.textContent = group.title;
+    h2.textContent = group.displayTitle || group.title;
     const badge = document.createElement('span');
     badge.className = 'vocab-badge';
     badge.textContent = ctx.t('vocab.badge', { range: group.range, count: wordsCount(group, wordsById) });
@@ -125,11 +150,11 @@
     group.subgroups.forEach((sg) => {
       const wrapper = document.createElement('div');
       wrapper.className = 'vocab-subgroup';
-      wrapper.dataset.subgroupName = sg.name;
+      wrapper.dataset.subgroupName = sg.displayName || sg.name;
 
       const title = document.createElement('div');
       title.className = 'vocab-subgroup-title';
-      title.textContent = sg.name;
+      title.textContent = sg.displayName || sg.name;
       wrapper.appendChild(title);
 
       const grid = document.createElement('ul');
