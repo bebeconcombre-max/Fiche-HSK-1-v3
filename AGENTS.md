@@ -103,7 +103,9 @@
 | Bug **schémas / plages N° X–Y** | `features/reference/index.js` + `data/words/lN/pNN.js` (en lecture) | les autres |
 | Bug **modale caractère / tracé** | `features/chars/index.js` + `core/ui-modal.js` + `data/characters.js` | les autres |
 | **Persistance / progression / migration** | `core/store.js` (+ `core/app.js` pour la barre) | features |
-| Ajouter une **route / section** | `core/router.js` + `core/registry.js` + `index.html` (script + menu) | features existantes |
+| Ajouter une **route / section** | `core/router.js` + `core/registry.js` + `index.html` (`<link>` CSS + `<script>` ; le menu se construit tout seul depuis `meta`) | features existantes |
+| Créer une **fonctionnalité** nouvelle (flashcards, quiz…) | §5 ci-dessous, puis `features/reference/index.js` comme modèle (le plus court) | autres features |
+| Histoire **interactive (à choix)** | `docs/CONTRACT.md` §3 « Histoire interactive » (le contrat d'abord), `features/stories/index.js`, `scripts/validate-data.mjs`, `data/stories/lN.js` | vocab, chars, reference |
 | Créer un **module** nouveau | `core/registry.js` (modèle `createCtx`), copier la structure d'une feature | — |
 | Ajouter un **test** | `lib/test-harness.js` + un `lib/*.test.js` existant comme modèle | features |
 | Ajouter un **niveau** | `docs/CONTRACT.md` §3, `data/manifest.js`, un lot existant comme modèle | features |
@@ -136,3 +138,34 @@
    `ctx.level` est le niveau courant. **Reste à faire pour le niveau 2** : un sélecteur de
    niveau (aujourd'hui `HSK.currentLevel = 1`) et une vue sans `groups` (fallback par `cat`).
 5. Compléter l'étymologie des nouveaux caractères dans `data/characters.js`.
+
+## 5. Recette : ajouter une fonctionnalité (flashcards, quiz, histoires à choix…)
+
+Une fonctionnalité = **un dossier**, quatre points de contact, rien d'autre.
+
+1. **`features/<nom>/index.js`** (une IIFE) : `HSK.registry.register('<nom>', { meta: { order, route: '<nom>', titleKey: 'nav.<nom>' }, mount(view, ctx) { … view.replaceChildren(…) }, unmount() {} })`.
+   Données et services **uniquement via `ctx`** (`ctx.words`, `ctx.store`, `ctx.t`, `ctx.openChar`…). Modèle : `features/reference/index.js`.
+2. **`features/<nom>/<nom>.css`** : classes préfixées `<nom>-`, couleurs via `styles/tokens.css`.
+3. **`index.html`** : un `<link>` CSS avec les autres, un `<script src="features/<nom>/index.js">` **après** les autres features et **avant** `core/app.js`. Le bouton de menu et la route apparaissent automatiquement.
+4. **`i18n/fr.js`** : `nav.<nom>` (libellé du menu) et `<nom>.*` (tous les textes). Aucun texte en dur dans le JS.
+
+Règles associées :
+
+- Ne **pas** modifier une autre feature. Besoin d'un service partagé → le proposer dans `core/` (demander d'abord).
+- Logique pure (calcul, tri, tirage de cartes…) → `lib/` + un `lib/*.test.js` + une ligne dans `tests.html`.
+- Besoin de **sauvegarder** quelque chose (révision, scores) → nouvelle section dans `core/store.js` **sans toucher à `learned`** ; mettre à jour `docs/CONTRACT.md` §4 dans le même changement.
+- Nouveau format de données → **le contrat (`docs/CONTRACT.md`) d'abord**, le code ensuite.
+- Terminer en ajoutant une ligne à la table §1 et au `README`.
+
+## 6. Modèle de demande (pour l'humain)
+
+Coller ce message, rempli, à chaque demande. Il évite de lire des fichiers inutiles.
+
+```
+Tâche : (texte / style / bug / mot / nouvelle fonctionnalité)
+Lis seulement : (fichiers indiqués dans AGENTS.md §2)
+Je veux : …
+Ne touche pas à : …
+```
+
+Une demande = un objectif = une branche/PR. Les idées en vrac vont dans `ROADMAP.md`, une seule à la fois est confiée à l'agent.

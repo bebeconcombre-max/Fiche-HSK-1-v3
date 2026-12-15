@@ -1,8 +1,16 @@
-# Fiche de Révision Intelligente — HSK 1 (150 mots)
+# Fiche de Révision Intelligente — HSK (chinois)
 
-Application statique d'apprentissage du vocabulaire HSK 1 : cartes de vocabulaire,
+Application statique d'apprentissage du chinois : cartes de vocabulaire,
 progression persistée, histoire de synthèse cliquable, inspection calligraphique
 des caractères (ordre des traits via [hanzi-writer](https://hanziwriter.org/)).
+
+**État actuel** : le niveau 1 est disponible (150 mots, issus de l'ancienne liste
+HSK 2.0). L'objectif est d'étendre l'application aux niveaux 1 à 9 de la liste
+**HSK 3.0** et d'y ajouter de nouvelles fonctionnalités (flashcards, quiz,
+histoires interactives…), une à la fois.
+
+> **Vous êtes un agent de code ?** Lisez d'abord `AGENTS.md` (table « tâche →
+> fichiers à lire ») puis, si vous touchez aux données, `docs/CONTRACT.md`.
 
 ## Structure
 
@@ -14,7 +22,7 @@ styles/
 core/
   registry.js                     Espace de noms HSK, registre des modules, helpers, i18n t()
   store.js                        Persistance (hsk_progress_v2, migration hsk1_learned_v1)
-  router.js                       Routes #/vocab, #/stories, #/reference
+  router.js                       Routes #/vocab, #/stories, #/reference (menu généré)
   ui-modal.js / ui-popover.js     Composants d'interface réutilisables
   app.js                          Bootstrap : i18n, barre de progression, export/import
 i18n/fr.js                        Toutes les chaînes d'interface (français)
@@ -26,19 +34,22 @@ features/
   stories/                        Histoire cliquable, popover, quiz
   reference/                      Schémas SVG (tons, espace, syntaxe)
   chars/                          Modale caractère : calligraphie, étymologie, mnémos
-data/                             Données pures (générées — ne pas éditer à la main)
+data/                             Données pures — source de vérité, éditées directement, un lot à la fois
   words/ groups/ stories/ manifest.js
   characters.js storyLexiconOverrides.js
-legacy/                           Copie figée de l'ancienne version monolithique
-scripts/                          Migration/validatedes données, tests optionnels sous Node
+legacy/                           Copie figée de l'ancienne version monolithique (ne pas lire ni modifier)
+scripts/                          Validation des données (Node), migration historique, tests optionnels sous Node
 docs/                             CONTRAT (formats, ordre de chargement) + suivi de migration
+AGENTS.md                         Guide pour les agents de code : carte des fichiers, routage des tâches, recettes
 ```
 
 ## Architecture
 
 - **Source unique de vérité** : les données vivent dans `data/` (scripts classiques
-  exposant `window.DATA`). Compteurs, lexique de l'histoire et plages « N° X–Y »
-  des schémas en sont dérivés automatiquement — rien n'est codé en dur.
+  exposant `window.DATA`). Elles **s'éditent directement**, un lot à la fois, puis
+  se vérifient avec `node scripts/validate-data.mjs` (voir `docs/CONTRACT.md` §3).
+  Compteurs, lexique de l'histoire et plages « N° X–Y » des schémas en sont
+  dérivés automatiquement — rien n'est codé en dur.
 - **Modules** : chaque fichier JS est une IIFE qui s'enregistre dans le namespace
   global `HSK` (registre + contexte `HSK.createCtx`). Aucun import/export, aucun
   build, aucune dépendance : l'ordre des `<script>` dans `index.html` est un
@@ -66,11 +77,17 @@ Ouvrir `tests.html` dans un navigateur : les tests de `lib/` (tons, pinyin,
 tokenisation) s'exécutent et affichent le rapport — **aucun Node requis**.
 Sous Node (optionnel, pour la CI) : `node scripts/run-tests.mjs`.
 
-## Étendre (HSK 2…)
+## Étendre
 
-- Ajouter des lots `data/words/lN/pNN.js` (~150 mots, schéma dans `docs/CONTRACT.md`)
-  et les déclarer dans `data/manifest.js` : aucune balise `<script>` à ajouter.
-  Vérifier avec `node scripts/validate-data.mjs`.
+- **Nouveau lot de mots / nouveau niveau** : ajouter `data/words/lN/pNN.js`
+  (~150 mots, schéma dans `docs/CONTRACT.md`) et le déclarer dans
+  `data/manifest.js` (`reviewed:false`) : aucune balise `<script>` à ajouter.
+  Vérifier avec `node scripts/validate-data.mjs`. Procédure complète :
+  `AGENTS.md` §4.
+- **Nouvelle fonctionnalité** : un dossier `features/<nom>/` + 4 points de contact
+  (CSS, `index.html`, `i18n/fr.js`) — recette dans `AGENTS.md` §5.
+- **Nouveau format de données** (ex. histoires à choix, voir `docs/CONTRACT.md`) :
+  le contrat est mis à jour **avant** le code.
 - Compléter l'étymologie des nouveaux caractères dans `data/characters.js`.
 - Les mots composés de l'histoire non dérivables vont dans
   `data/storyLexiconOverrides.js`.
