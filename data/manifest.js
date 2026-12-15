@@ -11,7 +11,7 @@ HSK.setManifest({
           "id": "l1-p01",
           "file": "words/l1/p01.js",
           "count": 150,
-          "reviewed": false,
+          "reviewed": true,
           "source": "legacy-hsk2.0-l1"
         }
       ],
