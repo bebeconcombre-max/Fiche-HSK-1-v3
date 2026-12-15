@@ -73,6 +73,43 @@ Récit linéaire : chaque nœud a **un seul** successeur.
   quiz: [ { id: "l1q1", q: "…", a: "…" } ] }
 ```
 
+#### Histoire interactive (à choix) — contrat prévu, pas encore implémenté
+
+> **Statut : prévu.** `features/stories/index.js` et `scripts/validate-data.mjs` ne
+> connaissent que le format linéaire ci-dessus. Quand la fonctionnalité sera
+> développée, ce contrat est **la référence** : on adapte le code et le validateur
+> à ce texte, jamais l'inverse. Le format linéaire reste valide (rétrocompatible).
+
+Un nœud peut proposer des **choix** au lieu d'un unique `next` :
+
+```js
+{ id: "l1-b1", title: "« Au marché » (在市场)", start: "l1-b1s1",
+  nodes: [
+    { id: "l1-b1s1", tag: "…", zh: "…", py: "…", fr: "…",
+      choices: [ { id: "c1", zh: "买苹果。", py: "Mǎi píngguǒ.", fr: "Acheter des pommes.", next: "l1-b1s2" },
+                 { id: "c2", zh: "买茶。",   py: "Mǎi chá.",      fr: "Acheter du thé.",     next: "l1-b1s3" } ] },
+    { id: "l1-b1s2", …, next: "l1-b1s4" },
+    { id: "l1-b1s3", …, next: "l1-b1s4" },
+    { id: "l1-b1s4", …, next: null, ending: true }   // fin de l'histoire
+  ],
+  quiz: [ … ] }   // facultatif, inchangé
+```
+
+| Champ | Règle |
+|---|---|
+| `start` | Id du premier nœud. **Facultatif** : à défaut, le premier de `nodes` (comme aujourd'hui) |
+| `choices` | Tableau de 2 à 4 choix `{id, zh, py, fr, next}`. Un nœud a **soit** `next`, **soit** `choices`, jamais les deux |
+| `choices[].next` | Id d'un nœud existant de la même histoire. Jamais `null` (une fin = un nœud avec `ending:true`) |
+| `ending` | `true` sur un nœud final (`next:null`, pas de `choices`). Une histoire a au moins une fin |
+| Textes | `zh`/`py`/`fr` de chaque nœud **et de chaque choix** suivent les mêmes règles que les nœuds linéaires (tokenisés, jamais en `innerHTML`) |
+| Vocabulaire | Les mots d'une histoire doivent exister dans les données du niveau, sinon `storyLexiconOverrides` |
+
+À faire **dans le même changement** que la fonctionnalité : étendre `scripts/validate-data.mjs`
+(ids de `choices[].next` connus, pas de `next` + `choices` ensemble, toute branche mène à une fin,
+pas de nœud orphelin) et ajouter les clés i18n (`story.choose`, `story.restart`, …).
+L'état de lecture (nœud courant, choix faits) est **volatil** par défaut ; le stocker dans
+`HSK.store` demande d'abord d'étendre §4.
+
 ### Manifeste (`data/manifest.js` → `HSK.setManifest({...})`)
 
 ```js
