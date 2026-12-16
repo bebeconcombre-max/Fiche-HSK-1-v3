@@ -23,25 +23,6 @@
   align-items: center;
   gap: 0.5rem;
 }
-.story-controls {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-.story-btn {
-  background: rgba(255, 255, 255, 0.2);
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  padding: 0.35rem 0.75rem;
-  border-radius: 6px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-.story-btn:hover {
-  background: rgba(255, 255, 255, 0.35);
-}
 .story-intro {
   padding: 0.85rem 1.4rem;
   background: #fef2f2;

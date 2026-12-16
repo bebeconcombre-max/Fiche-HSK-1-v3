@@ -59,12 +59,6 @@
       const tabAll = HSK.el('tabAllWords');
       const tabUnlearned = HSK.el('tabUnlearnedWords');
       const searchInput = HSK.el('searchInput');
-      const btnHidePinyin = HSK.el('btnHidePinyin');
-      const btnHideMeaning = HSK.el('btnHideMeaning');
-      const labels = {
-        pinyin: { on: ctx.t('toolbar.hidePinyinOn'), off: ctx.t('toolbar.hidePinyinOff') },
-        meaning: { on: ctx.t('toolbar.hideMeaningOn'), off: ctx.t('toolbar.hideMeaningOff') },
-      };
       let currentStatusTab = store.get('settings.statusTab', 'all');
 
       function updateReviewBadge() {
@@ -132,14 +126,6 @@
         filterWords();
       }
 
-      function applyBlur(btn, kind, active) {
-        document.body.classList.toggle('hide-' + kind, active);
-        btn.classList.toggle('active', active);
-        btn.textContent = active ? labels[kind].on : labels[kind].off;
-        const key = 'settings.hide' + kind.charAt(0).toUpperCase() + kind.slice(1);
-        store.set(key, active);
-      }
-
       function toggleLearned(card, checked) {
         const id = card.dataset.id;
         const learnedMap = store.get('learned', {});
@@ -177,8 +163,6 @@
       on(tabAll, 'click', () => setTab('all'));
       on(tabUnlearned, 'click', () => setTab('unlearned'));
       on(searchInput, 'input', HSK.debounce(filterWords, SEARCH_DEBOUNCE_MS));
-      on(btnHidePinyin, 'click', () => applyBlur(btnHidePinyin, 'pinyin', !document.body.classList.contains('hide-pinyin')));
-      on(btnHideMeaning, 'click', () => applyBlur(btnHideMeaning, 'meaning', !document.body.classList.contains('hide-meaning')));
       on(view, 'click', (e) => {
         const charSpan = e.target.closest('.vocab-char');
         if (charSpan && charSpan.dataset.char) ctx.openChar(charSpan.dataset.char);
@@ -189,8 +173,6 @@
         if (card) toggleLearned(card, e.target.checked);
       });
 
-      applyBlur(btnHidePinyin, 'pinyin', Boolean(store.get('settings.hidePinyin')));
-      applyBlur(btnHideMeaning, 'meaning', Boolean(store.get('settings.hideMeaning')));
       tabAll.classList.toggle('active', currentStatusTab === 'all');
       tabUnlearned.classList.toggle('active', currentStatusTab === 'unlearned');
       updateReviewBadge();
@@ -207,7 +189,6 @@
       this.unmount = () => {
         listeners.forEach((off) => off());
         if (detachPopover) detachPopover();
-        document.body.classList.remove('hide-pinyin', 'hide-meaning');
       };
     },
   });

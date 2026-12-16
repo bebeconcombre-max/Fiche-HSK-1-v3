@@ -148,8 +148,7 @@ body {
   transition: all 0.2s;
 }
 .btn:hover { background: #e2e8f0; }
-.btn.active,
-.story-btn.active {
+.btn.active {
   background: repeating-linear-gradient(45deg, #fee2e2, #fee2e2 6px, #fecaca 6px, #fecaca 12px) !important;
   font-weight: 700;
 }
@@ -196,17 +195,18 @@ body {
 }
 
 /* Mode rappel actif : flou pinyin / traduction (vocabulaire + histoire) */
-body.hide-pinyin .vocab-pinyin,
+body.hide-pinyin .vocab-pinyin, body.hide-pinyin .story-py,
 body.hide-meaning .vocab-meaning, body.hide-meaning .vocab-meaning-en, body.hide-meaning .vocab-tip,
-.story-section.blur-story-py .story-py,
-.story-section.blur-story-fr .story-fr { filter: blur(5px); user-select: none; cursor: pointer; }
-body.hide-pinyin .vocab-pinyin:hover,
+body.hide-meaning .story-fr { filter: blur(5px); user-select: none; cursor: pointer; }
+body.hide-pinyin .vocab-pinyin:hover, body.hide-pinyin .story-py:hover,
 body.hide-meaning .vocab-meaning:hover, body.hide-meaning .vocab-meaning-en:hover, body.hide-meaning .vocab-tip:hover,
-.story-section.blur-story-py .story-py:hover,
-.story-section.blur-story-fr .story-fr:hover { filter: none; }
+body.hide-meaning .story-fr:hover { filter: none; }
 
 /* Contrôles propres au vocabulaire : masqués sur les autres routes */
 body:not([data-route="vocab"]) .vocab-only { display: none !important; }
+
+/* Boutons de flou pinyin/traduction : visibles sur vocab et histoire uniquement */
+body:not([data-route="vocab"]):not([data-route="stories"]) .blur-toggle { display: none !important; }
 
 /* Modale Paramètres */
 .settings-modal-backdrop {

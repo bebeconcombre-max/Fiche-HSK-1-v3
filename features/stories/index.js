@@ -42,13 +42,6 @@
     meta: { order: 2, route: 'stories', titleKey: 'nav.stories' },
 
     mount(view, ctx) {
-      const store = ctx.store;
-      const listeners = [];
-      const on = (target, type, fn, opts) => {
-        target.addEventListener(type, fn, opts);
-        listeners.push(() => target.removeEventListener(type, fn, opts));
-      };
-
       const lexicon = buildLexicon();
       const keys = HSK.lib.tokenizer.buildKeys(lexicon);
 
@@ -62,16 +55,7 @@
         header.className = 'story-header';
         const h2 = document.createElement('h2');
         h2.textContent = ctx.t('story.title', { title: story.title });
-        const controls = document.createElement('div');
-        controls.className = 'story-controls';
-        const btnPy = document.createElement('button');
-        btnPy.className = 'story-btn';
-        const btnFr = document.createElement('button');
-        btnFr.className = 'story-btn';
-        controls.appendChild(btnPy);
-        controls.appendChild(btnFr);
         header.appendChild(h2);
-        header.appendChild(controls);
         section.appendChild(header);
 
         const intro = document.createElement('div');
@@ -136,21 +120,6 @@
         }
 
         fragment.appendChild(section);
-
-        const applyBlur = (btn, kind, active) => {
-          section.classList.toggle('blur-story-' + kind, active);
-          btn.classList.toggle('active', active);
-          btn.textContent = kind === 'py'
-            ? ctx.t(active ? 'toolbar.hidePinyinOn' : 'toolbar.hidePinyinOff')
-            : ctx.t(active ? 'toolbar.hideMeaningOn' : 'toolbar.hideMeaningOff');
-          store.set('settings.storyHide' + (kind === 'py' ? 'Pinyin' : 'Translation'), active);
-        };
-        btnPy.textContent = ctx.t('toolbar.hidePinyinOff');
-        btnFr.textContent = ctx.t('toolbar.hideMeaningOff');
-        on(btnPy, 'click', () => applyBlur(btnPy, 'py', !section.classList.contains('blur-story-py')));
-        on(btnFr, 'click', () => applyBlur(btnFr, 'fr', !section.classList.contains('blur-story-fr')));
-        applyBlur(btnPy, 'py', Boolean(store.get('settings.storyHidePinyin')));
-        applyBlur(btnFr, 'fr', Boolean(store.get('settings.storyHideTranslation')));
       });
 
       view.replaceChildren(fragment);
@@ -158,7 +127,6 @@
       const detachPopover = this.api.attachPopover(view);
 
       this.unmount = () => {
-        listeners.forEach((off) => off());
         detachPopover();
       };
     },
