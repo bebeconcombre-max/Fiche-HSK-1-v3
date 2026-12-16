@@ -301,5 +301,35 @@ window.DATA.storyLexiconOverrides = {
     "py": "shíyī",
     "fr": "onze (11)",
     "tag": "HSK 1 (N°25 + N°16)"
+  },
+  "前面": {
+    "py": "qiánmiàn",
+    "fr": "devant, avant",
+    "tag": "HSK 2"
+  },
+  "后面": {
+    "py": "hòumiàn",
+    "fr": "derrière, arrière",
+    "tag": "HSK 2"
+  },
+  "里面": {
+    "py": "lǐmiàn",
+    "fr": "dedans, à l'intérieur",
+    "tag": "HSK 2"
+  },
+  "小姐": {
+    "py": "xiǎojiě",
+    "fr": "Mademoiselle",
+    "tag": "HSK 5"
+  },
+  "没": {
+    "py": "méi",
+    "fr": "ne... pas (pour 有 yǒu et actions passées)",
+    "tag": "Bonus (hors liste HSK 3.0)"
+  },
+  "北京": {
+    "py": "Běijīng",
+    "fr": "Pékin",
+    "tag": "Bonus (hors liste HSK 3.0)"
   }
 };

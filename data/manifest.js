@@ -10,7 +10,7 @@ HSK.setManifest({
         {
           "id": "l1-p01",
           "file": "words/l1/p01.js",
-          "count": 150,
+          "count": 144,
           "reviewed": true,
           "source": "legacy-hsk2.0-l1"
         },
@@ -20,6 +20,27 @@ HSK.setManifest({
       ],
       "groups": "groups/l1.js",
       "stories": "stories/l1.js"
+    },
+    {
+      "level": 2,
+      "code": "HSK2",
+      "chunks": [
+        { "id": "l2-p01", "file": "words/l2/p01.js", "count": 3, "reviewed": false, "source": "legacy-hsk2.0-l1" }
+      ]
+    },
+    {
+      "level": 5,
+      "code": "HSK5",
+      "chunks": [
+        { "id": "l5-p01", "file": "words/l5/p01.js", "count": 1, "reviewed": false, "source": "legacy-hsk2.0-l1" }
+      ]
+    },
+    {
+      "level": 10,
+      "code": "Bonus",
+      "chunks": [
+        { "id": "l10-p01", "file": "words/l10/p01.js", "count": 2, "reviewed": false, "source": "legacy-hsk2.0-l1" }
+      ]
     }
   ]
 });

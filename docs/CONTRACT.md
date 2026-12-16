@@ -38,7 +38,7 @@ Les fichiers de `data/` sont de la donnée pure : ils ne font qu'appeler `HSK.ad
 | Champ | Règle |
 |---|---|
 | `id` | `wNNNNN`, **définitif** : jamais renuméroté ni réutilisé. 1–150 = ancien HSK 1. Clé de progression |
-| `level` | 1…9 |
+| `level` | 1…9 = niveaux HSK 3.0 ; 10 = « Bonus » (mots hors listes officielles) |
 | `ord` | Numéro d'affichage dans le niveau (« N° 98 »), unique par niveau |
 | `zh`, `py` | Forme principale, **sans parenthèses** (la variante va dans `alt`) |
 | `syl` | Pinyin **découpé en syllabes** (tableau). `syl.join('')` doit recoller `py`. Sert à colorer les tons |
@@ -49,7 +49,7 @@ Les fichiers de `data/` sont de la donnée pure : ils ne font qu'appeler `HSK.ad
 | `note` | **Jamais affichée.** Remarques internes de contenu |
 | `ex` | Exemples `{zh, py, fr}` rattachés au mot (au moins un) |
 | `hsk2` | `hsk2:1` si le mot figurait dans la liste 2.0 |
-| `hsk3` | Facultatif : `hsk3:1` si le mot figure dans la liste officielle 3.0 du niveau 1 ; `hsk3:0` s'il en est absent (mot à relocaliser). Toute autre valeur = erreur (validateur) |
+| `hsk3` | Facultatif : `hsk3:1` si le mot figure dans la liste officielle 3.0 du niveau indiqué par `level` ; `hsk3:0` s'il en est absent (niveau Bonus). Toute autre valeur = erreur (validateur) |
 | `tags` | Libre |
 
 ### Groupe (`data/groups/lN.js` → `HSK.addGroups(niveau, [ … ])`)
