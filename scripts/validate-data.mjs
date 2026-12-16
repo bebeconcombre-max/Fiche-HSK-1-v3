@@ -82,6 +82,7 @@ for (const w of D.words) {
   if (w.alt) checkForm(at, w.alt, 'alt');
   if (w.pos == null) noPos++; else if (!POS.has(w.pos)) err(`${at} : pos « ${w.pos} » inconnu`);
   if (!Array.isArray(w.tags)) err(`${at} : tags doit être un tableau`);
+  if (w.hsk3 != null && w.hsk3 !== 0 && w.hsk3 !== 1) err(`${at} : hsk3 « ${w.hsk3} » invalide (0 ou 1 uniquement, facultatif)`);
   for (const f of ['fr', 'en', 'tip']) {
     const v = w[f];
     if (typeof v !== 'string') continue;
