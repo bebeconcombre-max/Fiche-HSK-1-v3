@@ -55,7 +55,7 @@ body {
   gap: 0.25rem;
 }
 
-.route-menu button {
+.route-menu button,
 .sidebar-btn {
   border: none;
   border-radius: 8px;
