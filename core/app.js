@@ -14,8 +14,8 @@
   }
 
   function buildLevelSelect() {
-    const toolbar = document.querySelector('.toolbar');
-    if (!toolbar || HSK.el('levelSelect')) return;
+    const sidebar = document.querySelector('.sidebar');
+    if (!sidebar || HSK.el('levelSelect')) return;
     const select = document.createElement('select');
     select.id = 'levelSelect';
     select.className = 'btn';
@@ -28,7 +28,7 @@
     });
     select.value = String(HSK.currentLevel);
     select.addEventListener('change', () => switchLevel(Number(select.value)));
-    toolbar.prepend(select);
+    sidebar.insertBefore(select, HSK.el('btnSettings'));
   }
 
   function switchLevel(level) {
@@ -87,7 +87,7 @@
     const done = Object.keys(HSK.store.get('learned', {})).filter((id) => levelIds.has(id)).length;
     const pct = total ? Math.round((done / total) * 100) : 0;
     bar.style.width = pct + '%';
-    text.textContent = HSK.t('app.progressText', { done, count: total, pct });
+    text.textContent = HSK.t('app.progressPct', { pct });
     wrap.setAttribute('aria-valuenow', String(done));
     wrap.setAttribute('aria-valuemax', String(total));
   }
@@ -125,8 +125,63 @@
     reader.readAsText(file);
   }
 
+  function buildSettingsContent(dialog) {
+    const title = document.createElement('h2');
+    title.id = 'settingsTitle';
+    title.textContent = HSK.t('nav.settings');
+    const list = document.createElement('div');
+    list.className = 'settings-list';
+
+    const section = document.createElement('section');
+    section.className = 'settings-section';
+    const heading = document.createElement('h3');
+    heading.textContent = HSK.t('settings.progress');
+    section.appendChild(heading);
+
+    const exportBtn = document.createElement('button');
+    exportBtn.type = 'button';
+    exportBtn.id = 'btnExportProgress';
+    exportBtn.className = 'btn';
+    exportBtn.dataset.i18n = 'app.export';
+    exportBtn.textContent = HSK.t('app.export');
+
+    const importBtn = document.createElement('button');
+    importBtn.type = 'button';
+    importBtn.id = 'btnImportProgress';
+    importBtn.className = 'btn';
+    importBtn.dataset.i18n = 'app.import';
+    importBtn.textContent = HSK.t('app.import');
+
+    const importInput = document.createElement('input');
+    importInput.type = 'file';
+    importInput.id = 'importProgressInput';
+    importInput.accept = '.json,application/json';
+    importInput.style.display = 'none';
+
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.id = 'btnResetProgress';
+    resetBtn.className = 'btn';
+    resetBtn.dataset.i18n = 'toolbar.reset';
+    resetBtn.textContent = HSK.t('toolbar.reset');
+
+    section.append(exportBtn, importBtn, importInput, resetBtn);
+    list.appendChild(section);
+    dialog.append(title, list);
+  }
+
+  function setupSettings() {
+    const btnSettings = HSK.el('btnSettings');
+    if (!btnSettings || !HSK.ui || typeof HSK.ui.createModal !== 'function') return;
+    const modal = HSK.ui.createModal({ className: 'settings-modal', ariaLabelledBy: 'settingsTitle' });
+    buildSettingsContent(modal.dialog);
+    document.body.appendChild(modal.backdrop);
+    btnSettings.addEventListener('click', () => modal.open());
+  }
+
   function bindShell() {
     buildLevelSelect();
+    setupSettings();
     const tabUnlearned = HSK.el('tabUnlearnedWords');
     if (tabUnlearned) {
       tabUnlearned.innerHTML = HSK.t('toolbar.review', { count: '<span id="unlearnedCountBadge"></span>' });

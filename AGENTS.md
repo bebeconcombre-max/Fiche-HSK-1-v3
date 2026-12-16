@@ -32,9 +32,9 @@
 
 | Fichier | Contient | À lire seulement si… |
 |---|---|---|
-| `index.html` (~80 l.) | Header, toolbar (`#routeMenu`, onglets, `#searchInput`, `#catFilter`, export/import/reset), `<main id="view">`, `<template id="word-card-template">` (classes `.vocab-*`), **l'ordre des scripts** | On touche aux IDs DOM, au template de carte, ou on ajoute un script |
-| `core/app.js` (155 l.) | Bootstrap : i18n de la coquille (`data-i18n*`), sélecteur de niveau (dérivé du manifeste, mémorisé dans `settings.level`), barre de progression, reset/export/import, montage des features sans route | On touche à la coquille, à la progression globale, à l'export/import, au changement de niveau |
-| `core/router.js` (70 l.) | `HSK.router` : routes `#/vocab` `#/stories` `#/reference`, montage/démontage des features, `body[data-route]` | On ajoute/modifie une route |
+| `index.html` (~70 l.) | Sidebar (`#routeMenu` vertical, `#searchInput`, `#btnSettings`), toolbar (filtre Tous/À réviser, Pinyin, Traduction, progression), `<main id="view">`, `<template id="word-card-template">` (classes `.vocab-*`), **l'ordre des scripts** | On touche aux IDs DOM, au template de carte, ou on ajoute un script |
+| `core/app.js` (~222 l.) | Bootstrap : i18n de la coquille (`data-i18n*`), sélecteur de niveau (dérivé du manifeste, inséré dans la sidebar, mémorisé dans `settings.level`), barre de progression (pourcentage seul), modale Paramètres (export/import/reset, câblés par ID après insertion dans le DOM) | On touche à la coquille, à la progression globale, à l'export/import, au changement de niveau, à la modale Paramètres |
+| `core/router.js` (70 l.) | `HSK.router` : routes `#/vocab` `#/stories` `#/reference`, menu vertical de la sidebar (`buildMenu`), montage/démontage des features, `body[data-route]` | On ajoute/modifie une route |
 
 ### Socle technique
 
@@ -79,9 +79,9 @@
 
 | Fichier | Rôle |
 |---|---|
-| `i18n/fr.js` (85 l.) | **Toutes** les chaînes d'interface, clés `app.* nav.* toolbar.* vocab.* story.* chars.* ref.* legend.*`, variables `{level} {count} {done} {pct} {range} {n}` |
+| `i18n/fr.js` (85 l.) | **Toutes** les chaînes d'interface, clés `app.* nav.* settings.* toolbar.* vocab.* story.* chars.* ref.* legend.*`, variables `{level} {count} {pct} {range} {n}` |
 | `styles/tokens.css` | Variables `:root` (dont `--tone-1..5`) — seule source des couleurs |
-| `styles/base.css` | Structure, toolbar, progression, boutons, flou (`.vocab-pinyin/.vocab-meaning*`), responsive/print, masquage `.vocab-only` hors route vocab |
+| `styles/base.css` (~316 l.) | Structure, sidebar, toolbar, progression (pourcentage), boutons, modale Paramètres, flou (`.vocab-pinyin/.vocab-meaning*`), responsive (sidebar en bandeau haut ≤768px)/print, masquage `.vocab-only` hors route vocab |
 | `features/*/[feature].css` | Styles de la feature, préfixés par son nom |
 | `scripts/migrate-l1.mjs` | Historique : a généré `data/` du niveau 1 depuis `legacy/`. Refuse d'écraser (`--force`) |
 | `scripts/validate-data.mjs` | Charge le vrai `registry.js` + manifeste ; vérifie schéma, ids, `syl`/`py`, `cat`/`sub`, jetons, notes internes, histoires, couverture caractères |
@@ -93,7 +93,7 @@
 |---|---|---|
 | Corriger/modifier une **chaîne affichée** | `i18n/fr.js` | tout le JS |
 | Changer une **couleur / style d'une feature** | `styles/tokens.css` + le `*.css` de la feature | le JS |
-| Changer le **style de la coquille** (header, toolbar, responsive) | `styles/base.css` + `index.html` (classes) | features |
+| Changer le **style de la coquille** (sidebar, toolbar, responsive) | `styles/base.css` + `index.html` (classes) | features |
 | Modifier **un mot / les données** | `docs/CONTRACT.md` §3 + le lot concerné `data/words/lN/pNN.js`, puis `node scripts/validate-data.mjs` | features, core, autres lots |
 | Étymologie / mnémo d'un **caractère** | `data/characters.js` | tout le reste |
 | Mot d'**histoire** mal tokenisé/tagué | `data/storyLexiconOverrides.js` (+ `features/stories/index.js` si la règle de dérivation change) | features autres |
