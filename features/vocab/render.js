@@ -33,6 +33,28 @@
       return Object.assign({}, g, { subgroups, range, displayTitle: gi + 1 + '. ' + g.title });
     });
 
+  // Repli sans groupes : un pseudo-groupe par catégorie présente dans les mots, ordonnés par plus petit ord.
+  // Titre via la clé i18n vocab.cat.<cat> (repli sur l'id si la clé manque) ; sous-groupe unique sans nom.
+  HSK.vocab.groupsFromCats = (words) => {
+    const cats = new Map();
+    words.forEach((w) => {
+      if (!w || !w.cat || cats.has(w.cat)) return;
+      cats.set(w.cat, w.ord);
+    });
+    return Array.from(cats, ([id, minOrd]) => ({ id, minOrd }))
+      .sort((a, b) => a.minOrd - b.minOrd)
+      .map(({ id }) => {
+        const key = 'vocab.cat.' + id;
+        const title = HSK.t(key);
+        return {
+          id: id,
+          title: title === key ? id : title,
+          logic: '',
+          subgroups: [{ id: id + '-all', name: '' }],
+        };
+      });
+  };
+
   // form = { zh, syl } : le mot lui-même ou sa variante `alt`.
   function appendHanzi(frag, form, ctx) {
     HSK.lib.pinyin.hanziTones(form).forEach(({ ch, tone }) => {
@@ -142,20 +164,24 @@
     header.appendChild(badge);
     section.appendChild(header);
 
-    const logic = document.createElement('div');
-    logic.className = 'vocab-logic';
-    logic.innerHTML = HSK.vocab.resolveTokens(group.logic || '', wordsById);
-    section.appendChild(logic);
+    if (group.logic) {
+      const logic = document.createElement('div');
+      logic.className = 'vocab-logic';
+      logic.innerHTML = HSK.vocab.resolveTokens(group.logic, wordsById);
+      section.appendChild(logic);
+    }
 
     group.subgroups.forEach((sg) => {
       const wrapper = document.createElement('div');
       wrapper.className = 'vocab-subgroup';
       wrapper.dataset.subgroupName = sg.displayName || sg.name;
 
-      const title = document.createElement('div');
-      title.className = 'vocab-subgroup-title';
-      title.textContent = sg.displayName || sg.name;
-      wrapper.appendChild(title);
+      if (sg.displayName || sg.name) {
+        const title = document.createElement('div');
+        title.className = 'vocab-subgroup-title';
+        title.textContent = sg.displayName || sg.name;
+        wrapper.appendChild(title);
+      }
 
       const grid = document.createElement('ul');
       grid.className = 'vocab-grid';
