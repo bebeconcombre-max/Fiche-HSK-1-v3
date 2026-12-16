@@ -31,7 +31,7 @@ Les fichiers de `data/` sont de la donnée pure : ils ne font qu'appeler `HSK.ad
 ```js
 {"id":"w00098","level":1,"ord":98,"zh":"东西","py":"dōngxi","syl":["dōng","xi"],
  "fr":"chose, objet, truc","en":"thing","pos":null,"cat":"noun","sub":"noun-6",
- "tip":"东 (est) + 西 (ouest) = …","hsk2":1,"tags":[],
+ "tip":"东 (est) + 西 (ouest) = …","hsk2":1,"hsk3":1,"tags":[],
  "ex":[{"zh":"买东西。","py":"Mǎi dōngxi.","fr":"Faire des achats."}]}
 ```
 
@@ -48,7 +48,9 @@ Les fichiers de `data/` sont de la donnée pure : ils ne font qu'appeler `HSK.ad
 | `tip` | Mnémo affichée. Jeton `{w00107}` → « 不客气 (107) » (hanzi + numéro du mot visé) |
 | `note` | **Jamais affichée.** Remarques internes de contenu |
 | `ex` | Exemples `{zh, py, fr}` rattachés au mot (au moins un) |
-| `hsk2` / `tags` | `hsk2:1` si le mot figurait dans la liste 2.0 ; `tags` libre |
+| `hsk2` | `hsk2:1` si le mot figurait dans la liste 2.0 |
+| `hsk3` | Facultatif : `hsk3:1` si le mot figure dans la liste officielle 3.0 du niveau 1 ; `hsk3:0` s'il en est absent (mot à relocaliser). Toute autre valeur = erreur (validateur) |
+| `tags` | Libre |
 
 ### Groupe (`data/groups/lN.js` → `HSK.addGroups(niveau, [ … ])`)
 
