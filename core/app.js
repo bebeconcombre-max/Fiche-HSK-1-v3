@@ -16,8 +16,9 @@
   function buildLevelSelect() {
     const sidebar = document.querySelector('.sidebar');
     if (!sidebar || HSK.el('levelSelect')) return;
-    const row = document.createElement('div');
-    row.className = 'level-select-row';
+    const wrap = document.createElement('div');
+    wrap.id = 'levelSelectWrap';
+    wrap.className = 'level-select';
     const select = document.createElement('select');
     select.id = 'levelSelect';
     select.className = 'btn';
@@ -40,10 +41,10 @@
     bar.id = 'levelProgressBar';
     bar.className = 'progress-bar';
     barWrap.appendChild(bar);
-    row.append(select, barWrap);
+    wrap.append(select, barWrap);
     select.value = String(HSK.currentLevel);
     select.addEventListener('change', () => switchLevel(Number(select.value)));
-    sidebar.insertBefore(row, HSK.el('btnSettings'));
+    sidebar.insertBefore(wrap, HSK.el('btnSettings'));
   }
 
   function switchLevel(level) {
@@ -92,7 +93,7 @@
     });
   }
 
-  // Calcul de progression des fiches « connues » du niveau courant (source unique, réutilisée par la toolbar et le sélecteur).
+  // Calcul de progression des fiches « connues » du niveau courant (source unique, affichée dans le sélecteur de niveau).
   function levelProgress() {
     const levelIds = new Set(levelWords().map((w) => w.id));
     const total = levelIds.size;
@@ -100,7 +101,8 @@
     return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
   }
 
-  function updateLevelProgress(progress) {
+  function updateProgress() {
+    const progress = levelProgress();
     const wrap = HSK.el('levelProgressWrap');
     const bar = HSK.el('levelProgressBar');
     if (wrap && bar) {
@@ -118,19 +120,6 @@
         ? HSK.t('toolbar.levelOption', { level: code, pct: progress.pct })
         : code;
     });
-  }
-
-  function updateProgress() {
-    const wrap = HSK.el('progressWrap');
-    const bar = HSK.el('progressBar');
-    const text = HSK.el('progressText');
-    const progress = levelProgress();
-    updateLevelProgress(progress);
-    if (!wrap || !bar || !text) return;
-    bar.style.width = progress.pct + '%';
-    text.textContent = HSK.t('app.progressPct', { pct: progress.pct });
-    wrap.setAttribute('aria-valuenow', String(progress.done));
-    wrap.setAttribute('aria-valuemax', String(progress.total));
   }
 
   function resetProgress() {
