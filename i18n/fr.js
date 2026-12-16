@@ -3,7 +3,7 @@
   const HSK = (window.HSK = window.HSK || {});
   HSK.i18n = {
     'app.progressAria': "Progression d'apprentissage",
-    'app.progressText': 'Progression : {done} / {count} mots maîtrisés ({pct}%)',
+    'app.progressPct': '{pct} %',
     'app.confirmReset': 'Réinitialiser toutes vos cases cochées ?',
     'app.emptyDone': '🎉 Bravo ! Tous les mots affichés sont déjà cochés comme connus.',
     'app.export': '💾 Exporter',
@@ -14,10 +14,12 @@
     'nav.vocab': '📖 Vocabulaire',
     'nav.stories': '📕 Histoires',
     'nav.reference': '🗂️ Référence',
+    'nav.settings': '⚙️ Paramètres',
+
+    'settings.progress': 'Progression',
 
     'toolbar.filterAria': "Filtre d'apprentissage",
     'toolbar.levelAria': 'Choisir le niveau HSK',
-    'toolbar.all': '∞ Tous',
     'toolbar.review': '🎯 À réviser ({count})',
     'toolbar.searchPlaceholder': '🔎 Rechercher (hanzi, pinyin, français, n°)...',
     'toolbar.searchAria': 'Rechercher un mot',
