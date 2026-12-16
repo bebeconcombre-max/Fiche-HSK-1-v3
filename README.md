@@ -81,7 +81,7 @@ Sous Node (optionnel, pour la CI) : `node scripts/run-tests.mjs`.
 ## Étendre
 
 - **Nouveau lot de mots / nouveau niveau** : ajouter `data/words/lN/pNN.js`
-  (~150 mots, schéma dans `docs/CONTRACT.md`) et le déclarer dans
+  (50 à 150 mots, schéma dans `docs/CONTRACT.md`) et le déclarer dans
   `data/manifest.js` (`reviewed:false`) : aucune balise `<script>` à ajouter.
   Vérifier avec `node scripts/validate-data.mjs`. Procédure complète :
   `AGENTS.md` §4.
