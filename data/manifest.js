@@ -15,7 +15,8 @@ HSK.setManifest({
           "source": "legacy-hsk2.0-l1"
         },
         { "id": "l1-p02", "file": "words/l1/p02.js", "count": 52, "reviewed": false, "source": "hsk3.0-l1" },
-        { "id": "l1-p03", "file": "words/l1/p03.js", "count": 52, "reviewed": false, "source": "hsk3.0-l1" }
+        { "id": "l1-p03", "file": "words/l1/p03.js", "count": 52, "reviewed": false, "source": "hsk3.0-l1" },
+        { "id": "l1-p04", "file": "words/l1/p04.js", "count": 50, "reviewed": false, "source": "hsk3.0-l1" }
       ],
       "groups": "groups/l1.js",
       "stories": "stories/l1.js"
