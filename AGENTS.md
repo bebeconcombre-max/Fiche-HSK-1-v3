@@ -85,6 +85,7 @@
 | `features/*/[feature].css` | Styles de la feature, préfixés par son nom |
 | `scripts/migrate-l1.mjs` | Historique : a généré `data/` du niveau 1 depuis `legacy/`. Refuse d'écraser (`--force`) |
 | `scripts/validate-data.mjs` | Charge le vrai `registry.js` + manifeste ; vérifie schéma, ids, `syl`/`py`, `cat`/`sub`, jetons, notes internes, histoires, couverture caractères |
+| `scripts/renumber-ord.mjs` | Renumérote `ord` par groupe/sous-groupe (contigu 1..N) ; à relancer après tout ajout ou retrait de mots (`--write` pour appliquer) |
 | `legacy/`, `docs/` | Référence figée et contrats — ne jamais modifier le contenu applicatif à partir de `legacy/` |
 
 ## 2. Table de routage : tâche → fichiers à lire (et à ignorer)
