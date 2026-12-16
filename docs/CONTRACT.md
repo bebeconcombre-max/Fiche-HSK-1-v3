@@ -121,7 +121,7 @@ L'état de lecture (nœud courant, choix faits) est **volatil** par défaut ; le
               groups: "groups/l1.js", stories: "stories/l1.js" } ] }
 ```
 
-- Un lot = ~150 mots (30 à 50 Ko), pour la relecture humaine et pour limiter le contexte donné aux agents.
+- Un lot = 50 à 150 mots (30 à 50 Ko), pour la relecture humaine et pour limiter le contexte donné aux agents.
 - `count` doit égaler le nombre de mots du fichier (vérifié).
 - `reviewed:true` **uniquement** après relecture humaine du lot.
 
@@ -138,8 +138,7 @@ Clé `localStorage` : `hsk_progress_v2`.
 ```js
 { version: 2,
   learned: { "w00001": 1730000000000, … },   // id → date d'apprentissage
-  settings: { catFilter: "all",
-              hidePinyin: false, hideMeaning: false,
+  settings: { hidePinyin: false, hideMeaning: false,
               storyHidePinyin: false, storyHideTranslation: false },
   meta: { createdAt, updatedAt, migratedV1 } }
 ```

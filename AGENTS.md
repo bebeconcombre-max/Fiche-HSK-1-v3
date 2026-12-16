@@ -59,7 +59,7 @@
 | Fichier | Responsabilité | Ne gère PAS |
 |---|---|---|
 | `features/vocab/render.js` (153 l.) | `HSK.vocab.hydrateGroups` (listes de mots, plages et numéros dérivés), `buildCard/buildSection/buildExamplesBox`, `resolveTokens` (jetons `{w00107}`, `{w00026-w00030}`), `deaccent` (recherche sans accents) | les événements |
-| `features/vocab/index.js` (233 l.) | Montage des routes `vocab` (« Tous ») et `review` (« À réviser », compteur en menu) : légende tons, sections, recherche (debounce 150 ms), filtre catégorie dérivé, flou, cases → `store.set('learned')` + évènement `hsk:progress`, clic caractère → `ctx.openChar` | le header/toolbar (coquille) |
+| `features/vocab/index.js` (233 l.) | Montage des routes `vocab` (« Tous ») et `review` (« À réviser », compteur en menu) : légende tons, sections, recherche (debounce 150 ms), flou, cases → `store.set('learned')` + évènement `hsk:progress`, clic caractère → `ctx.openChar` | le header/toolbar (coquille) |
 | `features/stories/index.js` (182 l.) | Lexique dérivé des mots + `storyLexiconOverrides`, paragraphes tokenisés cliquables, surlignage auto HSK2 (`.story-above`), quiz ; expose `api.attachPopover` | le tokenizer (lib) |
 | `features/reference/index.js` (76 l.) | 3 SVG statiques (extraits du legacy), titres et plages « N° X–Y » **dérivés** des données | rien d'autre |
 | `features/chars/index.js` (287 l.) | Modale caractère : hanzi-writer chargé à la demande via `HSK.loadScript` (CDN, mémoïsé), repli KaiTi « hors ligne », tracé pas-à-pas, mots utilisant le caractère ; expose `api.openChar` | les autres modales |
@@ -69,10 +69,10 @@
 | Fichier | Contenu | À lire seulement si… |
 |---|---|---|
 | `data/manifest.js` | Niveaux → `{level, code, chunks[{id,file,count,reviewed,source}], groups, stories}` | On ajoute un lot ou un niveau |
-| `data/words/lN/pNN.js` | ~150 mots/lot, un par ligne : `{id, level, ord, zh, alt?, py, syl[], fr, en, pos, cat, sub, tip, note?, tags, ex[{zh,py,fr}]}` | On modifie ou ajoute un mot (ce lot seulement) |
+| `data/words/lN/pNN.js` | 50 à 150 mots/lot, un par ligne : `{id, level, ord, zh, alt?, py, syl[], fr, en, pos, cat, sub, tip, note?, tags, ex[{zh,py,fr}]}` | On modifie ou ajoute un mot (ce lot seulement) |
 | `data/groups/lN.js` | Groupes `{id, title, logic (HTML confiance), subgroups[{id, name}]}` ; **sans liste de mots** (les mots portent `cat` + `sub`) | On modifie la structure des catégories |
 | `data/stories/l1.js` | 1 histoire, 4 nœuds linéaires + quiz | On modifie l'histoire |
-| `data/characters.js` | 174 caractères `{pinyin, tone, definition, etymology, mnemonic}` | Étymologie/mnémo d'un caractère |
+| `data/characters.js` | 250 caractères `{pinyin, tone, definition, etymology, mnemonic}` | Étymologie/mnémo d'un caractère |
 | `data/storyLexiconOverrides.js` | 60 entrées de lexique non dérivables (composés, HSK2, tags) | Un mot de l'histoire s'affiche mal |
 
 ### Périphérie
@@ -130,10 +130,14 @@
 
 ## 4. Ajouter un niveau (HSK 2 à 9) ou un lot de mots
 
-1. Créer `data/words/lN/p01.js` (`HSK.addWords("lN-p01", [...])`, ~150 mots, ids
-   suivants non utilisés) en suivant `docs/CONTRACT.md` §3. Un lot = un fichier.
+1. Créer `data/words/lN/p01.js` (`HSK.addWords("lN-p01", [...])`, 50 à 150 mots
+   (les lots du niveau 1 HSK 3.0 font ~50 mots), ids suivants non utilisés) en
+   suivant `docs/CONTRACT.md` §3. Un lot = un fichier. Après tout ajout ou retrait
+   de mots, relancer `node scripts/renumber-ord.mjs --write` (renumérotation de
+   `ord`).
 2. Déclarer le lot (et, pour un nouveau niveau, `{level, code, chunks, groups?, stories?}`)
-   dans `data/manifest.js`, avec `reviewed:false`.
+   dans `data/manifest.js`, avec `reviewed:false`. Le niveau `10` = « Bonus »
+   (mots hors listes officielles).
 3. `node scripts/validate-data.mjs` doit afficher « Aucune erreur ».
 4. Les features lisent `ctx.words({level})` / `ctx.groups(level)` / `ctx.stories(level)` ;
    `ctx.level` est le niveau courant. Le **sélecteur de niveau** existe (toolbar, construit

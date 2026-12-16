@@ -4,10 +4,11 @@ Application statique d'apprentissage du chinois : cartes de vocabulaire,
 progression persistée, histoire de synthèse cliquable, inspection calligraphique
 des caractères (ordre des traits via [hanzi-writer](https://hanziwriter.org/)).
 
-**État actuel** : le niveau 1 est disponible (150 mots, issus de l'ancienne liste
-HSK 2.0). L'objectif est d'étendre l'application aux niveaux 1 à 9 de la liste
-**HSK 3.0** et d'y ajouter de nouvelles fonctionnalités (flashcards, quiz,
-histoires interactives…), une à la fois.
+**État actuel** : le niveau 1 suit la liste **HSK 3.0** (298 mots, lots l1-p02 à
+l1-p04 en relecture) ; les niveaux 2, 5 et « Bonus » (niveau 10) sont créés avec
+respectivement 3, 1 et 2 mots. L'objectif est d'étendre l'application aux niveaux
+1 à 9 de la liste **HSK 3.0** et d'y ajouter de nouvelles fonctionnalités
+(flashcards, quiz, histoires interactives…), une à la fois.
 
 > **Vous êtes un agent de code ?** Lisez d'abord `AGENTS.md` (table « tâche →
 > fichiers à lire ») puis, si vous touchez aux données, `docs/CONTRACT.md`.
@@ -30,7 +31,7 @@ lib/
   tones.js / pinyin.js / tokenizer.js   Logique pure (tons, pinyin, tokenisation)
   *.test.js + tests.html          Tests exécutables dans le navigateur (double-clic, sans Node)
 features/
-  vocab/                          Cartes, recherche, filtres, flou, progression
+  vocab/                          Cartes, recherche, flou, progression
   stories/                        Histoire cliquable, popover, quiz
   reference/                      Schémas SVG (tons, espace, syntaxe)
   chars/                          Modale caractère : calligraphie, étymologie, mnémos
@@ -80,7 +81,7 @@ Sous Node (optionnel, pour la CI) : `node scripts/run-tests.mjs`.
 ## Étendre
 
 - **Nouveau lot de mots / nouveau niveau** : ajouter `data/words/lN/pNN.js`
-  (~150 mots, schéma dans `docs/CONTRACT.md`) et le déclarer dans
+  (50 à 150 mots, schéma dans `docs/CONTRACT.md`) et le déclarer dans
   `data/manifest.js` (`reviewed:false`) : aucune balise `<script>` à ajouter.
   Vérifier avec `node scripts/validate-data.mjs`. Procédure complète :
   `AGENTS.md` §4.
