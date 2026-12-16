@@ -87,6 +87,7 @@ body {
   margin-top: auto;
 }
 
+.sidebar .search-wrap,
 .sidebar .search-box,
 .sidebar select.btn {
   width: 100%;
@@ -131,6 +132,43 @@ body {
   transition: border-color 0.2s;
 }
 .search-box:focus { border-color: var(--primary); }
+
+/* Recherche : bouton loupe / effacer superposé dans le champ */
+.search-wrap {
+  position: relative;
+}
+.search-wrap .search-box {
+  padding-right: 2.7rem;
+}
+.search-btn {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.search-btn:hover { color: var(--text); }
+.search-btn .search-icon { pointer-events: none; }
+.search-wrap.is-active .search-icon { display: none; }
+.search-wrap.is-active .search-btn {
+  color: var(--text);
+  cursor: pointer;
+}
+.search-wrap.is-active .search-btn::before { content: '✕'; }
 
 .btn {
   padding: 0.5rem 0.9rem;
@@ -287,7 +325,7 @@ body:not([data-route="vocab"]):not([data-route="review"]):not([data-route="stori
     padding: 0.45rem 0.7rem;
     font-size: 0.85rem;
   }
-  .sidebar .search-box { flex: 1 1 150px; }
+  .sidebar .search-wrap { flex: 1 1 150px; }
   .sidebar select.btn { width: auto; }
   .level-select { width: auto; }
   .sidebar-btn { margin-top: 0; margin-left: auto; }

@@ -15,7 +15,10 @@
 
 <aside class="sidebar" aria-label="Menu principal">
   <nav class="route-menu" id="routeMenu" aria-label="Navigation principale"></nav>
-  <input type="text" id="searchInput" class="search-box vocab-only" data-i18n-placeholder="toolbar.searchPlaceholder" data-i18n-aria="toolbar.searchAria">
+  <div class="search-wrap">
+    <input type="text" id="searchInput" class="search-box" data-i18n-placeholder="toolbar.searchPlaceholder" data-i18n-aria="toolbar.searchAria">
+    <button type="button" id="searchBtn" class="search-btn" data-i18n-aria="search.submitAria" data-i18n-aria-active="search.clearAria"><span class="search-icon">🔎</span></button>
+  </div>
   <button type="button" class="sidebar-btn" id="btnSettings" data-i18n="nav.settings">⚙️ Paramètres</button>
 </aside>
 
