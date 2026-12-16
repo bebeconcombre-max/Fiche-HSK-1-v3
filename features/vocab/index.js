@@ -2,8 +2,6 @@
   'use strict';
   const HSK = (window.HSK = window.HSK || {});
 
-  const SEARCH_DEBOUNCE_MS = 150;
-
   function reviewCount() {
     const learned = HSK.store.get('learned', {});
     return (window.DATA.words || []).filter((w) => w.level === HSK.currentLevel && !learned[w.id]).length;
@@ -20,8 +18,6 @@
       target.addEventListener(type, fn, opts);
       listeners.push(() => target.removeEventListener(type, fn, opts));
     };
-    const deaccent = HSK.vocab.deaccent;
-
     const fragment = document.createDocumentFragment();
 
     const legend = document.createElement('div');
@@ -58,10 +54,7 @@
       card.querySelector('.vocab-check').checked = isLearned;
     });
 
-    const searchInput = HSK.el('searchInput');
-
     function filterWords() {
-      const query = deaccent(searchInput.value.toLowerCase().trim());
       let totalVisibleCards = 0;
 
       view.querySelectorAll('.vocab-section').forEach((sec) => {
@@ -69,17 +62,13 @@
         sec.querySelectorAll('.vocab-subgroup').forEach((sgWrap) => {
           let visibleCardsInSg = 0;
           let allSgLearned = true;
-          const visibleIds = new Set();
 
           sgWrap.querySelectorAll('.vocab-card').forEach((card) => {
-            const text = deaccent(card.getAttribute('data-search'));
             const wordId = card.dataset.id;
             const isLearned = Boolean(store.get('learned.' + wordId));
             if (!isLearned) allSgLearned = false;
-            const queryMatch = !query || text.includes(query);
             const statusMatch = statusTab === 'all' || !isLearned;
-            if (statusMatch && queryMatch) {
-              visibleIds.add(wordId);
+            if (statusMatch) {
               card.style.display = 'flex';
               visibleCardsInSg++;
               visibleCardsInSec++;
@@ -89,24 +78,16 @@
             }
           });
 
-          sgWrap.querySelectorAll('.vocab-examples li').forEach((li) => {
-            const id = li.getAttribute('data-id');
-            li.style.display = !query || visibleIds.has(id) ? '' : 'none';
-            li.classList.toggle('vocab-ex-hit', Boolean(query) && visibleIds.has(id) && deaccent(li.getAttribute('data-search')).includes(query));
-          });
-          const exBox = sgWrap.querySelector('.vocab-examples');
-          if (exBox) exBox.style.display = query && visibleCardsInSg === 0 ? 'none' : '';
-
           if (statusTab === 'unlearned' && allSgLearned) {
             sgWrap.style.display = 'none';
           } else {
-            sgWrap.style.display = visibleCardsInSg > 0 || !query ? 'block' : 'none';
+            sgWrap.style.display = visibleCardsInSg > 0 ? 'block' : 'none';
           }
         });
         sec.style.display = visibleCardsInSec > 0 ? 'block' : 'none';
       });
 
-      emptyMsg.style.display = statusTab === 'unlearned' && totalVisibleCards === 0 && !query ? 'block' : 'none';
+      emptyMsg.style.display = statusTab === 'unlearned' && totalVisibleCards === 0 ? 'block' : 'none';
     }
 
     function toggleLearned(card, checked) {
@@ -142,7 +123,6 @@
       });
     };
 
-    on(searchInput, 'input', HSK.debounce(filterWords, SEARCH_DEBOUNCE_MS));
     on(view, 'click', (e) => {
       const charSpan = e.target.closest('.vocab-char');
       if (charSpan && charSpan.dataset.char) ctx.openChar(charSpan.dataset.char);
