@@ -32,9 +32,9 @@
 
 | Fichier | Contient | À lire seulement si… |
 |---|---|---|
-| `index.html` (~70 l.) | Sidebar (`#routeMenu` vertical, `#searchInput`, `#btnSettings`), toolbar (filtre Tous/À réviser, Pinyin, Traduction, progression), `<main id="view">`, `<template id="word-card-template">` (classes `.vocab-*`), **l'ordre des scripts** | On touche aux IDs DOM, au template de carte, ou on ajoute un script |
+| `index.html` (~70 l.) | Sidebar (`#routeMenu` vertical, `#searchInput`, `#btnSettings`), toolbar (Pinyin, Traduction, progression), `<main id="view">`, `<template id="word-card-template">` (classes `.vocab-*`), **l'ordre des scripts** | On touche aux IDs DOM, au template de carte, ou on ajoute un script |
 | `core/app.js` (~222 l.) | Bootstrap : i18n de la coquille (`data-i18n*`), sélecteur de niveau (dérivé du manifeste, inséré dans la sidebar, mémorisé dans `settings.level`), barre de progression (pourcentage seul), modale Paramètres (export/import/reset, câblés par ID après insertion dans le DOM) | On touche à la coquille, à la progression globale, à l'export/import, au changement de niveau, à la modale Paramètres |
-| `core/router.js` (70 l.) | `HSK.router` : routes `#/vocab` `#/stories` `#/reference`, menu vertical de la sidebar (`buildMenu`), montage/démontage des features, `body[data-route]` | On ajoute/modifie une route |
+| `core/router.js` (70 l.) | `HSK.router` : routes `#/vocab` `#/review` `#/stories` `#/reference`, menu vertical de la sidebar (`buildMenu`, compteurs via `meta.badgeCount`), montage/démontage des features, `body[data-route]` | On ajoute/modifie une route |
 
 ### Socle technique
 
@@ -59,7 +59,7 @@
 | Fichier | Responsabilité | Ne gère PAS |
 |---|---|---|
 | `features/vocab/render.js` (153 l.) | `HSK.vocab.hydrateGroups` (listes de mots, plages et numéros dérivés), `buildCard/buildSection/buildExamplesBox`, `resolveTokens` (jetons `{w00107}`, `{w00026-w00030}`), `deaccent` (recherche sans accents) | les événements |
-| `features/vocab/index.js` (233 l.) | Montage vocabulaire : légende tons, sections, onglets, recherche (debounce 150 ms), filtre catégorie dérivé, flou, cases → `store.set('learned')` + évènement `hsk:progress`, clic caractère → `ctx.openChar` | le header/toolbar (coquille) |
+| `features/vocab/index.js` (233 l.) | Montage des routes `vocab` (« Tous ») et `review` (« À réviser », compteur en menu) : légende tons, sections, recherche (debounce 150 ms), filtre catégorie dérivé, flou, cases → `store.set('learned')` + évènement `hsk:progress`, clic caractère → `ctx.openChar` | le header/toolbar (coquille) |
 | `features/stories/index.js` (182 l.) | Lexique dérivé des mots + `storyLexiconOverrides`, paragraphes tokenisés cliquables, surlignage auto HSK2 (`.story-above`), quiz ; expose `api.attachPopover` | le tokenizer (lib) |
 | `features/reference/index.js` (76 l.) | 3 SVG statiques (extraits du legacy), titres et plages « N° X–Y » **dérivés** des données | rien d'autre |
 | `features/chars/index.js` (287 l.) | Modale caractère : hanzi-writer chargé à la demande via `HSK.loadScript` (CDN, mémoïsé), repli KaiTi « hors ligne », tracé pas-à-pas, mots utilisant le caractère ; expose `api.openChar` | les autres modales |

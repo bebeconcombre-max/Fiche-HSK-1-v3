@@ -12,15 +12,14 @@
     'app.loadError': 'Impossible de charger les données du niveau.',
 
     'nav.vocab': '📖 Vocabulaire',
+    'nav.review': '🎯 À réviser',
     'nav.stories': '📕 Histoires',
     'nav.reference': '🗂️ Référence',
     'nav.settings': '⚙️ Paramètres',
 
     'settings.progress': 'Progression',
 
-    'toolbar.filterAria': "Filtre d'apprentissage",
     'toolbar.levelAria': 'Choisir le niveau HSK',
-    'toolbar.review': '🎯 À réviser ({count})',
     'toolbar.searchPlaceholder': '🔎 Rechercher (hanzi, pinyin, français, n°)...',
     'toolbar.searchAria': 'Rechercher un mot',
     'toolbar.hidePinyinOn': '🔇 Pinyin',

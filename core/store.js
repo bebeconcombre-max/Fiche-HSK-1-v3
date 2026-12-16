@@ -7,7 +7,6 @@
   const VERSION = 2;
 
   const defaultSettings = () => ({
-    statusTab: 'all',
     hidePinyin: false,
     hideMeaning: false,
     storyHidePinyin: false,

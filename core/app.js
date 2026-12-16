@@ -202,10 +202,6 @@
     buildLevelSelect();
     bindBlurButtons();
     setupSettings();
-    const tabUnlearned = HSK.el('tabUnlearnedWords');
-    if (tabUnlearned) {
-      tabUnlearned.innerHTML = HSK.t('toolbar.review', { count: '<span id="unlearnedCountBadge"></span>' });
-    }
     const btnReset = HSK.el('btnResetProgress');
     if (btnReset) btnReset.addEventListener('click', resetProgress);
     const btnExport = HSK.el('btnExportProgress');
