@@ -179,8 +179,28 @@
     btnSettings.addEventListener('click', () => modal.open());
   }
 
+  function applyBlur(kind, active) {
+    const btn = HSK.el(kind === 'pinyin' ? 'btnHidePinyin' : 'btnHideMeaning');
+    if (!btn) return;
+    const cap = kind.charAt(0).toUpperCase() + kind.slice(1);
+    document.body.classList.toggle('hide-' + kind, active);
+    btn.classList.toggle('active', active);
+    btn.textContent = HSK.t(active ? 'toolbar.hide' + cap + 'On' : 'toolbar.hide' + cap + 'Off');
+    HSK.store.set('settings.hide' + cap, active);
+  }
+
+  function bindBlurButtons() {
+    [['btnHidePinyin', 'pinyin'], ['btnHideMeaning', 'meaning']].forEach(([id, kind]) => {
+      const btn = HSK.el(id);
+      if (!btn) return;
+      btn.addEventListener('click', () => applyBlur(kind, !document.body.classList.contains('hide-' + kind)));
+      applyBlur(kind, Boolean(HSK.store.get('settings.hide' + kind.charAt(0).toUpperCase() + kind.slice(1))));
+    });
+  }
+
   function bindShell() {
     buildLevelSelect();
+    bindBlurButtons();
     setupSettings();
     const tabUnlearned = HSK.el('tabUnlearnedWords');
     if (tabUnlearned) {
