@@ -33,7 +33,7 @@
 | Fichier | Contient | À lire seulement si… |
 |---|---|---|
 | `index.html` (~70 l.) | Sidebar (`#routeMenu` vertical, `#searchInput`, `#btnSettings`), toolbar (Pinyin, Traduction, progression), `<main id="view">`, `<template id="word-card-template">` (classes `.vocab-*`), **l'ordre des scripts** | On touche aux IDs DOM, au template de carte, ou on ajoute un script |
-| `core/app.js` (~222 l.) | Bootstrap : i18n de la coquille (`data-i18n*`), sélecteur de niveau (dérivé du manifeste, inséré dans la sidebar, mémorisé dans `settings.level`), barre de progression (pourcentage seul), modale Paramètres (export/import/reset, câblés par ID après insertion dans le DOM) | On touche à la coquille, à la progression globale, à l'export/import, au changement de niveau, à la modale Paramètres |
+| `core/app.js` (~280 l.) | Bootstrap : i18n de la coquille (`data-i18n*`), sélecteur de niveau (dérivé du manifeste, inséré dans la sidebar, mémorisé dans `settings.level`, avec mini barre de progression + pourcentage à côté du niveau, réutilisant le calcul de `levelProgress()`), barre de progression de la toolbar (pourcentage seul), modale Paramètres (export/import/reset, câblés par ID après insertion dans le DOM) | On touche à la coquille, à la progression globale, à l'export/import, au changement de niveau, à la modale Paramètres |
 | `core/router.js` (70 l.) | `HSK.router` : routes `#/vocab` `#/review` `#/stories` `#/reference`, menu vertical de la sidebar (`buildMenu`, compteurs via `meta.badgeCount`), montage/démontage des features, `body[data-route]` | On ajoute/modifie une route |
 
 ### Socle technique
@@ -79,9 +79,9 @@
 
 | Fichier | Rôle |
 |---|---|
-| `i18n/fr.js` (85 l.) | **Toutes** les chaînes d'interface, clés `app.* nav.* settings.* toolbar.* vocab.* story.* chars.* ref.* legend.*`, variables `{level} {count} {pct} {range} {n}` |
+| `i18n/fr.js` (86 l.) | **Toutes** les chaînes d'interface, clés `app.* nav.* settings.* toolbar.* vocab.* story.* chars.* ref.* legend.*`, variables `{level} {count} {pct} {range} {n}` |
 | `styles/tokens.css` | Variables `:root` (dont `--tone-1..5`) — seule source des couleurs |
-| `styles/base.css` (~316 l.) | Structure, sidebar, toolbar, progression (pourcentage), boutons, modale Paramètres, flou (`.vocab-pinyin/.vocab-meaning*`), responsive (sidebar en bandeau haut ≤768px)/print, masquage `.vocab-only` hors route vocab |
+| `styles/base.css` (~330 l.) | Structure, sidebar, toolbar, progression (toolbar + mini barre du sélecteur de niveau), boutons, modale Paramètres, flou (`.vocab-pinyin/.vocab-meaning*`), responsive (sidebar en bandeau haut ≤768px)/print, masquage `.vocab-only` hors route vocab |
 | `features/*/[feature].css` | Styles de la feature, préfixés par son nom |
 | `scripts/migrate-l1.mjs` | Historique : a généré `data/` du niveau 1 depuis `legacy/`. Refuse d'écraser (`--force`) |
 | `scripts/validate-data.mjs` | Charge le vrai `registry.js` + manifeste ; vérifie schéma, ids, `syl`/`py`, `cat`/`sub`, jetons, notes internes, histoires, couverture caractères |

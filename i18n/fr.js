@@ -20,6 +20,8 @@
     'settings.progress': 'Progression',
 
     'toolbar.levelAria': 'Choisir le niveau HSK',
+    'toolbar.levelOption': '{level} · {pct} %',
+    'toolbar.levelProgressAria': 'Progression du niveau {level}',
     'toolbar.searchPlaceholder': '🔎 Rechercher (hanzi, pinyin, français, n°)...',
     'toolbar.searchAria': 'Rechercher un mot',
     'toolbar.hidePinyinOn': '🔇 Pinyin',

@@ -115,6 +115,26 @@ body {
   white-space: nowrap;
 }
 
+/* Sélecteur de niveau (sidebar) : mini barre de progression à côté du niveau */
+.level-select-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.sidebar .level-select-row select.btn {
+  width: auto;
+  flex: 1;
+  min-width: 0;
+}
+
+.progress-wrap.level-progress {
+  width: 44px;
+  height: 10px;
+  flex: none;
+}
+
 /* Boutons & recherche */
 .search-box {
   padding: 0.5rem 0.9rem;
@@ -284,6 +304,7 @@ body:not([data-route="vocab"]):not([data-route="review"]):not([data-route="stori
   }
   .sidebar .search-box { flex: 1 1 150px; }
   .sidebar select.btn { width: auto; }
+  .level-select-row { width: auto; flex: 0 1 auto; }
   .sidebar-btn { margin-top: 0; margin-left: auto; }
   .toolbar {
     padding: 0.7rem 0.9rem;

@@ -16,6 +16,8 @@
   function buildLevelSelect() {
     const sidebar = document.querySelector('.sidebar');
     if (!sidebar || HSK.el('levelSelect')) return;
+    const row = document.createElement('div');
+    row.className = 'level-select-row';
     const select = document.createElement('select');
     select.id = 'levelSelect';
     select.className = 'btn';
@@ -26,9 +28,22 @@
       option.textContent = entry.code || 'HSK' + entry.level;
       select.appendChild(option);
     });
+    const barWrap = document.createElement('div');
+    barWrap.id = 'levelProgressWrap';
+    barWrap.className = 'progress-wrap level-progress';
+    barWrap.setAttribute('role', 'progressbar');
+    barWrap.setAttribute('aria-label', HSK.t('toolbar.levelProgressAria', { level: levelCode() }));
+    barWrap.setAttribute('aria-valuemin', '0');
+    barWrap.setAttribute('aria-valuemax', '0');
+    barWrap.setAttribute('aria-valuenow', '0');
+    const bar = document.createElement('div');
+    bar.id = 'levelProgressBar';
+    bar.className = 'progress-bar';
+    barWrap.appendChild(bar);
+    row.append(select, barWrap);
     select.value = String(HSK.currentLevel);
     select.addEventListener('change', () => switchLevel(Number(select.value)));
-    sidebar.insertBefore(select, HSK.el('btnSettings'));
+    sidebar.insertBefore(row, HSK.el('btnSettings'));
   }
 
   function switchLevel(level) {
@@ -77,19 +92,45 @@
     });
   }
 
+  // Calcul de progression des fiches « connues » du niveau courant (source unique, réutilisée par la toolbar et le sélecteur).
+  function levelProgress() {
+    const levelIds = new Set(levelWords().map((w) => w.id));
+    const total = levelIds.size;
+    const done = Object.keys(HSK.store.get('learned', {})).filter((id) => levelIds.has(id)).length;
+    return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+  }
+
+  function updateLevelProgress(progress) {
+    const wrap = HSK.el('levelProgressWrap');
+    const bar = HSK.el('levelProgressBar');
+    if (wrap && bar) {
+      bar.style.width = progress.pct + '%';
+      wrap.setAttribute('aria-valuenow', String(progress.done));
+      wrap.setAttribute('aria-valuemax', String(progress.total));
+    }
+    const select = HSK.el('levelSelect');
+    if (!select) return;
+    HSK.levels().forEach((entry) => {
+      const option = select.querySelector('option[value="' + entry.level + '"]');
+      if (!option) return;
+      const code = entry.code || 'HSK' + entry.level;
+      option.textContent = entry.level === HSK.currentLevel
+        ? HSK.t('toolbar.levelOption', { level: code, pct: progress.pct })
+        : code;
+    });
+  }
+
   function updateProgress() {
     const wrap = HSK.el('progressWrap');
     const bar = HSK.el('progressBar');
     const text = HSK.el('progressText');
+    const progress = levelProgress();
+    updateLevelProgress(progress);
     if (!wrap || !bar || !text) return;
-    const levelIds = new Set(levelWords().map((w) => w.id));
-    const total = levelIds.size;
-    const done = Object.keys(HSK.store.get('learned', {})).filter((id) => levelIds.has(id)).length;
-    const pct = total ? Math.round((done / total) * 100) : 0;
-    bar.style.width = pct + '%';
-    text.textContent = HSK.t('app.progressPct', { pct });
-    wrap.setAttribute('aria-valuenow', String(done));
-    wrap.setAttribute('aria-valuemax', String(total));
+    bar.style.width = progress.pct + '%';
+    text.textContent = HSK.t('app.progressPct', { pct: progress.pct });
+    wrap.setAttribute('aria-valuenow', String(progress.done));
+    wrap.setAttribute('aria-valuemax', String(progress.total));
   }
 
   function resetProgress() {
