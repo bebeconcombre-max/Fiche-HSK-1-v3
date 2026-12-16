@@ -1485,5 +1485,271 @@ window.DATA.characters = {
     "definition": "Bouche ; (classificateur : personnes d'une famille)",
     "etymology": "Pictogramme d'une bouche ouverte.",
     "mnemonic": "Un carré ouvert : la bouche grande ouverte, la voix qui pique soudain (3e ton kǒu)."
+  },
+  "两": {
+    "pinyin": "liǎng",
+    "tone": 3,
+    "definition": "Deux (devant un classificateur)",
+    "etymology": "Pictogramme ancien d'un joug de chariot attelé de deux chevaux ; d'où le sens « deux », réservé aux comptages avec classificateur.",
+    "mnemonic": "Deux jambages jumeaux sous un même toit : on dit liǎng devant un classificateur, jamais 二 (3e ton)."
+  },
+  "零": {
+    "pinyin": "líng",
+    "tone": 2,
+    "definition": "Zéro (0)",
+    "etymology": "雨 (pluie) + 令 (líng, phonétique) : des gouttes éparses qui tombent, d'où « fragmentaire », puis « zéro ».",
+    "mnemonic": "Des gouttes de pluie (雨) qui tombent une à une jusqu'à zéro, sur un 2e ton qui s'élève (líng)."
+  },
+  "卖": {
+    "pinyin": "mài",
+    "tone": 4,
+    "definition": "Vendre",
+    "etymology": "Forme simplifiée : 十 au-dessus de 买 (acheter) — l'opération inverse d'acheter.",
+    "mnemonic": "On empile la marchandise (十) sur ce qu'on achète (买) et on fait l'inverse : vendre (4e ton mài qui claque)."
+  },
+  "忙": {
+    "pinyin": "máng",
+    "tone": 2,
+    "definition": "Occupé ; être occupé",
+    "etymology": "Clé du cœur (忄) + 亡 (wáng, phonétique et « perdu ») : le cœur trop occupé qui s'en va.",
+    "mnemonic": "Ton cœur (忄) s'en va (亡) tellement tu es occupé (2e ton máng qui monte)."
+  },
+  "事": {
+    "pinyin": "shì",
+    "tone": 4,
+    "definition": "Affaire, chose (à faire)",
+    "etymology": "Pictogramme ancien d'une main tenant un objet confié (une tâche à accomplir) ; l'analyse des composants est débattue, à retenir comme un bloc.",
+    "mnemonic": "Un bloc dense d'encre : « quelque chose à faire » qui pique soudain (4e ton shì)."
+  },
+  "妹": {
+    "pinyin": "mèi",
+    "tone": 4,
+    "definition": "Petite sœur",
+    "etymology": "Clé de la femme (女) + 未 (wèi, phonétique) : la fille pas encore grande, la cadette.",
+    "mnemonic": "Une fille (女) qui n'est pas encore (未) grande : la petite sœur (4e ton mèi)."
+  },
+  "条": {
+    "pinyin": "tiáo",
+    "tone": 2,
+    "definition": "Long brin ; (classificateur : objets fins et longs)",
+    "etymology": "Forme simplifiée : 夂 + 木 (arbre), évocation des longues branches d'un arbre, d'où « brin, tige ».",
+    "mnemonic": "Un long rameau qui pend de l'arbre (木) : les nouilles 面条儿 (2e ton tiáo)."
+  },
+  "男": {
+    "pinyin": "nán",
+    "tone": 2,
+    "definition": "Masculin, homme",
+    "etymology": "田 (champ) + 力 (force) : la force au champ, l'homme.",
+    "mnemonic": "La force (力) au champ (田) : l'homme au travail (2e ton nán qui monte)."
+  },
+  "您": {
+    "pinyin": "nín",
+    "tone": 2,
+    "definition": "Vous (forme de politesse)",
+    "etymology": "你 (tu) + 心 (cœur) : le « tu » dit avec le cœur, la politesse.",
+    "mnemonic": "Tu (你) avec un cœur (心) en dessous : vous, avec respect (2e ton nín)."
+  },
+  "牛": {
+    "pinyin": "niú",
+    "tone": 2,
+    "definition": "Bœuf, vache",
+    "etymology": "Pictogramme d'une tête de bovin vue de face : les cornes en haut, les oreilles de chaque côté.",
+    "mnemonic": "Deux cornes fièrement dressées : la vache qui mugit (2e ton niú qui monte)."
+  },
+  "奶": {
+    "pinyin": "nǎi",
+    "tone": 3,
+    "definition": "Lait",
+    "etymology": "Clé de la femme (女) + 乃 (nǎi, phonétique) : le lait maternel, d'où le lait.",
+    "mnemonic": "La femme (女) + 乃 : le lait qu'on boit le matin avec la voix qui pique (3e ton nǎi)."
+  },
+  "士": {
+    "pinyin": "shì",
+    "tone": 4,
+    "definition": "Personne de valeur ; (dans 女士 : madame)",
+    "etymology": "Pictogramme ancien d'une hache d'apparat ou d'un personnage debout ; l'analyse précise est débattue.",
+    "mnemonic": "Une silhouette droite et digne : la dame (女士), le lettré (4e ton shì)."
+  },
+  "便": {
+    "pinyin": "pián",
+    "tone": 2,
+    "definition": "Bon marché (dans 便宜)",
+    "etymology": "Clé de la personne (亻) + 更 (gèng, phonétique) : le confort de la personne.",
+    "mnemonic": "Dans 便宜 (pas cher), il se lit pián (2e ton) ; ailleurs il dit le plus souvent biàn."
+  },
+  "宜": {
+    "pinyin": "yi",
+    "tone": 5,
+    "definition": "Bon marché (dans 便宜)",
+    "etymology": "Caractère composé de 宀 (toit) + 且 ; l'analyse précise est débattue.",
+    "mnemonic": "Sous le toit (宀), tout est approprié — ici caché dans 便宜 avec un ton neutre (yi)."
+  },
+  "床": {
+    "pinyin": "chuáng",
+    "tone": 2,
+    "definition": "Lit",
+    "etymology": "广 (abri) + 木 (bois) : un meuble en bois à l'abri, le lit.",
+    "mnemonic": "Du bois (木) sous un toit (广) : le lit qu'on quitte pour 起床 (2e ton chuáng)."
+  },
+  "千": {
+    "pinyin": "qiān",
+    "tone": 1,
+    "definition": "Mille (1 000)",
+    "etymology": "Pictogramme ancien d'une personne dont un trait marque la jambe, emprunté pour « mille » ; l'analyse exacte est débattue.",
+    "mnemonic": "Un 一 posé sur une traverse penchée : mille pas de plus après cent (1er ton qiān tout plat)."
+  },
+  "问": {
+    "pinyin": "wèn",
+    "tone": 4,
+    "definition": "Demander",
+    "etymology": "门 (porte) + 口 (bouche) : une bouche qui frappe à la porte pour demander.",
+    "mnemonic": "Une bouche (口) qui frappe à la porte (门) pour poser une question (4e ton wèn)."
+  },
+  "日": {
+    "pinyin": "rì",
+    "tone": 4,
+    "definition": "Jour ; soleil",
+    "etymology": "Pictogramme du soleil : un cercle avec un trait central.",
+    "mnemonic": "Un carré traversé d'un trait : le soleil qui pique d'un coup (4e ton rì)."
+  },
+  "班": {
+    "pinyin": "bān",
+    "tone": 1,
+    "definition": "Poste, service (dans 上班 : aller au travail)",
+    "etymology": "Deux morceaux de jade (王) séparés par un couteau : « découper, partager », d'où « équipe, service de travail ».",
+    "mnemonic": "Un couteau partage deux jades (王…王) : l'équipe qui prend son poste (1er ton bān)."
+  },
+  "手": {
+    "pinyin": "shǒu",
+    "tone": 3,
+    "definition": "Main",
+    "etymology": "Pictogramme d'une main avec ses doigts.",
+    "mnemonic": "Cinq doigts dessinés d'un trait : la main qui fouille (3e ton shǒu)."
+  },
+  "它": {
+    "pinyin": "tā",
+    "tone": 1,
+    "definition": "Il, elle (pour un animal ou une chose)",
+    "etymology": "Pictogramme ancien d'un serpent (d'où 蛇), ensuite emprunté comme pronom.",
+    "mnemonic": "Comme 他/她 (même 1er ton tā), mais pour le chat ou la chose."
+  },
+  "外": {
+    "pinyin": "wài",
+    "tone": 4,
+    "definition": "Dehors, extérieur",
+    "etymology": "夕 (soir) + 卜 (divination) : selon l'analyse traditionnelle, la divination du soir, faite au-dehors.",
+    "mnemonic": "Divination (卜) au soir (夕), dehors sous les étoiles (4e ton wài)."
+  },
+  "晚": {
+    "pinyin": "wǎn",
+    "tone": 3,
+    "definition": "Tard ; soir",
+    "etymology": "日 (soleil) + 免 (miǎn, phonétique) : le soleil qui se retire, tard.",
+    "mnemonic": "Le soleil (日) qui s'en va (免) : il est tard, le soir arrive (3e ton wǎn)."
+  },
+  "题": {
+    "pinyin": "tí",
+    "tone": 2,
+    "definition": "Sujet ; (dans 问题 : question, problème)",
+    "etymology": "是 (shì, phonétique) + 页 (tête) : à l'origine le front, d'où « sujet, question ».",
+    "mnemonic": "Le sujet posé sur la tête (页) : la question qui tourne dans l'esprit (2e ton tí)."
+  },
+  "新": {
+    "pinyin": "xīn",
+    "tone": 1,
+    "definition": "Nouveau, neuf",
+    "etymology": "亲 (qīn, phonétique) + 斤 (hache) : ce qui vient d'être coupé, neuf.",
+    "mnemonic": "Du bois tout juste taillé à la hache (斤) : tout neuf (1er ton xīn tout haut)."
+  },
+  "休": {
+    "pinyin": "xiū",
+    "tone": 1,
+    "definition": "Se reposer (dans 休息)",
+    "etymology": "Une personne (亻) appuyée contre un arbre (木) : se poser, souffler.",
+    "mnemonic": "Une personne (亻) qui s'appuie sur un arbre (木) : une pause bien méritée (1er ton xiū)."
+  },
+  "息": {
+    "pinyin": "xi",
+    "tone": 5,
+    "definition": "Respirer ; se reposer (dans 休息)",
+    "etymology": "自 (nez) + 心 (cœur) : le souffle qui passe du nez au cœur, respirer, puis se reposer.",
+    "mnemonic": "Le souffle du nez (自) qui apaise le cœur (心) : un petit repos tout léger (ton neutre xi)."
+  },
+  "雪": {
+    "pinyin": "xuě",
+    "tone": 3,
+    "definition": "Neige",
+    "etymology": "雨 (pluie) + 彐, trace du phonétique ancien 羽 (yǔ) : la pluie figée en flocons.",
+    "mnemonic": "La pluie (雨) qui se fige en flocons blancs, la voix qui descend puis remonte (3e ton xuě)."
+  },
+  "也": {
+    "pinyin": "yě",
+    "tone": 3,
+    "definition": "Aussi",
+    "etymology": "Pictogramme ancien dont l'origine est débattue ; le caractère est un emprunt phonétique pour yě.",
+    "mnemonic": "Lui aussi est étudiant (他也是学生) : 也 balance doucement en 3e ton (yě)."
+  },
+  "元": {
+    "pinyin": "yuán",
+    "tone": 2,
+    "definition": "Yuan (unité monétaire)",
+    "etymology": "Pictogramme d'une personne (儿) dont la tête est soulignée par 二 : « tête », d'où « premier » et l'unité monétaire.",
+    "mnemonic": "Deux traits (二) au-dessus d'un homme (儿) : la tête, le premier yuan en poche (2e ton yuán)."
+  },
+  "早": {
+    "pinyin": "zǎo",
+    "tone": 3,
+    "definition": "Tôt ; matin",
+    "etymology": "日 (soleil) au-dessus d'une traverse : le soleil qui commence à monter, tôt le matin.",
+    "mnemonic": "Le soleil (日) qui pointe sur la traverse (十) : « 你早 », bonjour de bonne heure (3e ton zǎo)."
+  },
+  "找": {
+    "pinyin": "zhǎo",
+    "tone": 3,
+    "definition": "Chercher",
+    "etymology": "Caractère composé de 扌 (main) + 戈 ; l'origine précise est débattue.",
+    "mnemonic": "La main (扌) qui fouille partout jusqu'à l'arme (戈) : chercher (3e ton zhǎo)."
+  },
+  "真": {
+    "pinyin": "zhēn",
+    "tone": 1,
+    "definition": "Vraiment ; vrai",
+    "etymology": "Forme traditionnelle : 匕 + 目 + 乚 + 八 ; l'analyse traditionnelle (« l'être accompli ») est débattue.",
+    "mnemonic": "Vraiment, c'est vrai : un ton 1 bien haut et franc (zhēn)."
+  },
+  "正": {
+    "pinyin": "zhèng",
+    "tone": 4,
+    "definition": "Exactement ; (dans 正在 : être en train de)",
+    "etymology": "一 (ligne) + 止 (pied) : un pas qui s'arrête droit sur la ligne, « droit, exact ».",
+    "mnemonic": "Un pied (止) bien arrêté sur la ligne (一) : 正在, en train de, pile maintenant (4e ton zhèng)."
+  },
+  "只": {
+    "pinyin": "zhī",
+    "tone": 1,
+    "definition": "(Classificateur : animaux, une des deux parties d'une paire)",
+    "etymology": "Classificateur issu de 隻 : 隹 (oiseau) + 又 (main) — un seul oiseau dans la main.",
+    "mnemonic": "Une seule bête dans la main : 一只猫 (1er ton zhī)."
+  },
+  "知": {
+    "pinyin": "zhī",
+    "tone": 1,
+    "definition": "Savoir (dans 知道)",
+    "etymology": "矢 (flèche) + 口 (bouche) : parler vite et juste comme une flèche, d'où « connaître ».",
+    "mnemonic": "La bouche (口) qui parle droit comme une flèche (矢) : je sais (1er ton zhī)."
+  },
+  "道": {
+    "pinyin": "dào",
+    "tone": 4,
+    "definition": "Chemin ; (dans 知道 : savoir)",
+    "etymology": "辶 (marche) + 首 (tête) : le chemin par où passe la tête, d'où « voie, savoir ».",
+    "mnemonic": "La tête (首) qui avance (辶) sur le chemin de la connaissance (4e ton dào)."
+  },
+  "文": {
+    "pinyin": "wén",
+    "tone": 2,
+    "definition": "Écriture, langue (dans 中文)",
+    "etymology": "Pictogramme d'un buste humain orné de motifs tatoués : les dessins, d'où « écriture ».",
+    "mnemonic": "Des motifs gravés sur la poitrine : les premiers signes de l'écriture (2e ton wén)."
   }
 };
