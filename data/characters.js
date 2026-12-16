@@ -1219,5 +1219,271 @@ window.DATA.characters = {
     "definition": "Haut, grand, élevé (高兴)",
     "etymology": "Pictogramme d'une haute tour à deux étages avec un toit pointu et une porte.",
     "mnemonic": "Une grande tour tout en haut de la colline : sa voix est aiguë et élevée (1er ton gāo) !"
+  },
+  "吧": {
+    "pinyin": "ba",
+    "tone": 5,
+    "definition": "Particule de suggestion ou de confirmation (…, d'accord ?)",
+    "etymology": "Clé de la bouche (口) + 巴 (bā, phonétique) : la parole qui clôt la phrase.",
+    "mnemonic": "La bouche (口) qui glisse tout légèrement à la fin de la phrase : « on y va, d'accord ? » (ton neutre ba)."
+  },
+  "白": {
+    "pinyin": "bái",
+    "tone": 2,
+    "definition": "Blanc (白天 : le jour)",
+    "etymology": "Caractère simple dont l'origine graphique exacte (grain de riz ou soleil levant) est débattue.",
+    "mnemonic": "Un nuage blanc, léger, qui monte dans le ciel de la journée (2e ton bái)."
+  },
+  "百": {
+    "pinyin": "bǎi",
+    "tone": 3,
+    "definition": "Cent (100)",
+    "etymology": "Composé de 一 (un) posé sur 白 (bái, phonétique) : après 99, on compte par centaines.",
+    "mnemonic": "Un (一) posé sur le blanc (白) : cent pas d'un coup, et on recommence (3e ton bǎi)."
+  },
+  "半": {
+    "pinyin": "bàn",
+    "tone": 4,
+    "definition": "Moitié, demi (两点半)",
+    "etymology": "À l'origine, un bœuf coupé en deux : la partie haute évoque la division (八).",
+    "mnemonic": "Le gâteau coupé net en deux : la voix tombe sèchement sur la moitié (4e ton bàn)."
+  },
+  "包": {
+    "pinyin": "bāo",
+    "tone": 1,
+    "definition": "Envelopper, emballer (包子 : baozi, petit pain farci)",
+    "etymology": "Composé de 勹 (envelopper) autour de 巳 (fœtus) : ce qui est enveloppé, d'où « emballer ».",
+    "mnemonic": "Un baozi tout chaud enveloppé dans sa pâte (1er ton bāo), encore fumant à la vapeur."
+  },
+  "边": {
+    "pinyin": "biān",
+    "tone": 1,
+    "definition": "Côté, bord (这边, 那边)",
+    "etymology": "Forme simplifiée de 邊 : clé du déplacement (辶) + 力.",
+    "mnemonic": "La marche (辶) qui longe le bord du chemin sans jamais en sortir (1er ton biān)."
+  },
+  "病": {
+    "pinyin": "bìng",
+    "tone": 4,
+    "definition": "Maladie ; être malade (生病)",
+    "etymology": "Radical de la maladie (疒, un homme couché sur un lit) + 丙 (bǐng, phonétique).",
+    "mnemonic": "L'homme couché sur son lit (疒) qui gémit fort (4e ton bìng) : il est malade."
+  },
+  "要": {
+    "pinyin": "yào",
+    "tone": 4,
+    "definition": "Vouloir, devoir (不要 : ne pas)",
+    "etymology": "Forme actuelle : 西 sur 女 ; à l'origine ce caractère désignait la taille du corps (腰), l'analyse exacte reste débattue.",
+    "mnemonic": "La voix qui insiste fermement : « je veux ! » (4e ton yào), sans discussion."
+  },
+  "唱": {
+    "pinyin": "chàng",
+    "tone": 4,
+    "definition": "Chanter",
+    "etymology": "Clé de la bouche (口) + 昌 (chāng, phonétique).",
+    "mnemonic": "La bouche (口) qui s'ouvre grand et laisse tomber la voix sur la chanson (4e ton chàng)."
+  },
+  "超": {
+    "pinyin": "chāo",
+    "tone": 1,
+    "definition": "Dépasser, franchir (超市 : supermarché)",
+    "etymology": "Clé du déplacement (走) + 召 (shào, phonétique) : dépasser en marchant.",
+    "mnemonic": "Le marcheur (走) qui double tout le monde d'une voix haute et claire (1er ton chāo)."
+  },
+  "市": {
+    "pinyin": "shì",
+    "tone": 4,
+    "definition": "Marché, ville (超市 : supermarché)",
+    "etymology": "Caractère ancien lié au marché ; son origine graphique précise est débattue.",
+    "mnemonic": "Au grand marché, la voix descend pour commander : « Combien ça coûte ? » (4e ton shì)."
+  },
+  "穿": {
+    "pinyin": "chuān",
+    "tone": 1,
+    "definition": "Porter, mettre (un vêtement)",
+    "etymology": "Composé de 穴 (trou) + 牙 (dent) : passer quelque chose à travers un trou, comme des dents qui percent.",
+    "mnemonic": "Les dents (牙) percent le trou (穴) de l'aiguille pour enfiler le vêtement (1er ton chuān)."
+  },
+  "到": {
+    "pinyin": "dào",
+    "tone": 4,
+    "definition": "Arriver à, jusqu'à",
+    "etymology": "Composé de 至 (arriver, une flèche atteignant le sol) + 刂 (刀 dāo, phonétique).",
+    "mnemonic": "La flèche (至) qui touche enfin le sol : on est arrivé, la voix chute (4e ton dào)."
+  },
+  "第": {
+    "pinyin": "dì",
+    "tone": 4,
+    "definition": "Préfixe des ordinaux (第一个)",
+    "etymology": "Composé de 竹 (bambou) + 弟 (dì, phonétique) : les rangs inscrits sur des lattes de bambou.",
+    "mnemonic": "Sur les lattes de bambou (竹), on écrit dì (弟) : premier, deuxième, troisième… (4e ton dì)."
+  },
+  "弟": {
+    "pinyin": "dì",
+    "tone": 4,
+    "definition": "Petit frère (弟弟)",
+    "etymology": "Caractère ancien (probablement un fil enroulé sur un support) dont l'origine graphique est débattue.",
+    "mnemonic": "Le petit frère, dernier de la liste familiale : la voix descend sur lui (4e ton dì)."
+  },
+  "房": {
+    "pinyin": "fáng",
+    "tone": 2,
+    "definition": "Pièce, logement (房间 : chambre)",
+    "etymology": "Clé de la porte (户) + 方 (fāng, phonétique) : la pièce derrière une porte.",
+    "mnemonic": "Derrière la porte (户) de la maison carrée (方), la pièce à l'étage (2e ton fáng)."
+  },
+  "间": {
+    "pinyin": "jiān",
+    "tone": 1,
+    "definition": "Entre, espace ; pièce (房间 : chambre)",
+    "etymology": "Simplifié de 間 : porte (门) + soleil (日) visible à travers l'interstice, d'où « entre ».",
+    "mnemonic": "Le soleil (日) qui perce entre les battants de la porte (门) (1er ton jiān)."
+  },
+  "非": {
+    "pinyin": "fēi",
+    "tone": 1,
+    "definition": "Ne pas être, non (非常 : très)",
+    "etymology": "Caractère simple évoquant deux ailes dos à dos ; l'interprétation exacte est débattue.",
+    "mnemonic": "Deux ailes qui se tournent le dos : non, ce n'est pas ça ! (1er ton fēi)"
+  },
+  "常": {
+    "pinyin": "cháng",
+    "tone": 2,
+    "definition": "Souvent, constant (非常 : très)",
+    "etymology": "Composé de 尚 (shàng, phonétique) + 巾 (étoffe) : à l'origine une bannière d'étoffe, puis « habituel ».",
+    "mnemonic": "Une bannière d'étoffe (巾) qu'on déploie toujours pareil, encore et encore (2e ton cháng)."
+  },
+  "歌": {
+    "pinyin": "gē",
+    "tone": 1,
+    "definition": "Chanson",
+    "etymology": "Composé de 哥 (gē, phonétique, « chanson » à l'origine) + 欠 (souffle, bouche ouverte).",
+    "mnemonic": "Le souffle (欠) qui s'échappe en sifflant la mélodie de 哥 (gē), haut dans les airs (1er ton)."
+  },
+  "哥": {
+    "pinyin": "gē",
+    "tone": 1,
+    "definition": "Grand frère (哥哥)",
+    "etymology": "Composé de deux 可 empilés ; à l'origine, écriture ancienne de 歌 (chanson), réemployée pour « grand frère ».",
+    "mnemonic": "Deux 可 empilés comme deux frères, l'aîné au-dessus (1er ton gē)."
+  },
+  "给": {
+    "pinyin": "gěi",
+    "tone": 3,
+    "definition": "Donner à ; à, pour",
+    "etymology": "Forme simplifiée de 給 : clé de la soie (纟) + 合 (hé, phonétique) : offrir de la soie.",
+    "mnemonic": "De la soie (纟) qu'on rassemble (合) pour l'offrir (3e ton gěi)."
+  },
+  "公": {
+    "pinyin": "gōng",
+    "tone": 1,
+    "definition": "Public, commun (公司 : entreprise)",
+    "etymology": "Composé de 八 (partager) + 厶 (privé) : ce qui sort du privé et est partagé, d'où « public ».",
+    "mnemonic": "Huit (八) parts qui sortent du patrimoine privé (厶) : c'est public (1er ton gōng)."
+  },
+  "司": {
+    "pinyin": "sī",
+    "tone": 1,
+    "definition": "Administrer, diriger (公司 : entreprise)",
+    "etymology": "Caractère ancien lié à l'administration ; son origine graphique précise est débattue.",
+    "mnemonic": "Celui qui dirige et tient la voix haute et tenue (1er ton sī), comme un patron."
+  },
+  "贵": {
+    "pinyin": "guì",
+    "tone": 4,
+    "definition": "Cher, coûteux",
+    "etymology": "Forme traditionnelle 貴 : composé de 貝 (coquillage-monnaie) + un élément phonétique (partie haute).",
+    "mnemonic": "Ce qui vaut des coquillages (貝) et pèse lourd dans la bourse : la voix pique (4e ton guì)."
+  },
+  "还": {
+    "pinyin": "hái",
+    "tone": 2,
+    "definition": "Encore, aussi (你还有水吗 ?)",
+    "etymology": "Forme simplifiée de 還 : clé du déplacement (辶) + phonétique (不 dans le simplifié, 睘 huán dans le traditionnel).",
+    "mnemonic": "On remet les pieds (辶) sur le chemin : encore une fois ! (2e ton hái)"
+  },
+  "孩": {
+    "pinyin": "hái",
+    "tone": 2,
+    "definition": "Enfant (孩子)",
+    "etymology": "Composé de 子 (enfant) + 亥 (hài, phonétique).",
+    "mnemonic": "Le petit enfant (子) qui grandit en montant la voix (2e ton hái)."
+  },
+  "玩": {
+    "pinyin": "wán",
+    "tone": 2,
+    "definition": "Jouer, s'amuser (好玩儿 : amusant)",
+    "etymology": "Composé de 王 (clé du jade, 玉) + 元 (yuán, phonétique) : manipuler du jade, s'amuser.",
+    "mnemonic": "Le jade (王) qu'on fait tourner entre les mains, rond comme 元 (2e ton wán)."
+  },
+  "火": {
+    "pinyin": "huǒ",
+    "tone": 3,
+    "definition": "Feu (火车 : train)",
+    "etymology": "Pictogramme d'une flamme montant en pointes avec des étincelles.",
+    "mnemonic": "Une flamme qui crépite et jaillit en pointes (3e ton huǒ)."
+  },
+  "鸡": {
+    "pinyin": "jī",
+    "tone": 1,
+    "definition": "Poule, volaille (鸡蛋 : œuf)",
+    "etymology": "Forme simplifiée de 雞 : 鸟 (oiseau) + 又 (forme de main) ; la forme traditionnelle a 奚 (xī, phonétique).",
+    "mnemonic": "La poule sous la main (又) avec l'oiseau (鸟) : cocotte qui piaille d'une voix haute et claire (1er ton jī)."
+  },
+  "蛋": {
+    "pinyin": "dàn",
+    "tone": 4,
+    "definition": "Œuf (鸡蛋)",
+    "etymology": "Composé de 疋 (yǎ, phonétique) + 虫 (insecte) : à l'origine, les œufs des insectes.",
+    "mnemonic": "Les petits œufs (虫) alignés, ronds comme une boule qu'on lâche (4e ton dàn)."
+  },
+  "件": {
+    "pinyin": "jiàn",
+    "tone": 4,
+    "definition": "(Classificateur : vêtements, affaires)",
+    "etymology": "Composé de 亻 (personne) + 牛 (bœuf) : à l'origine, un bœuf compté par personne, d'où « pièce, morceau ».",
+    "mnemonic": "Un bœuf (牛) par personne (亻) : chaque pièce compte pour un (4e ton jiàn)."
+  },
+  "饺": {
+    "pinyin": "jiǎo",
+    "tone": 3,
+    "definition": "Jiaozi, ravioli chinois (饺子)",
+    "etymology": "Clé de la nourriture (饣) + 交 (jiāo, phonétique).",
+    "mnemonic": "Le petit ravioli farci (饣) qu'on croque et qui fait plier la voix (3e ton jiǎo)."
+  },
+  "得": {
+    "pinyin": "de",
+    "tone": 5,
+    "definition": "Particule après le verbe (说得对) ; (觉得 : trouver, penser)",
+    "etymology": "Composé de 彳 (pas, marche) + 㝵 (旦 + 寸, main) : ce que la main saisit en chemin, d'où « obtenir ».",
+    "mnemonic": "La main (寸) qui attrape ce qu'elle visait en marchant (彳), tout en douceur (ton neutre de dans 觉得)."
+  },
+  "可": {
+    "pinyin": "kě",
+    "tone": 3,
+    "definition": "Pouvoir, approuver (可以 : pouvoir)",
+    "etymology": "Composé de 口 (bouche) + 丂 (kǎo, phonétique) : la voix qui approuve.",
+    "mnemonic": "La bouche (口) qui approuve d'un « oui ! » bref et pincé (3e ton kě)."
+  },
+  "以": {
+    "pinyin": "yǐ",
+    "tone": 3,
+    "definition": "Avec, au moyen de (可以 : pouvoir)",
+    "etymology": "Caractère ancien dont l'origine graphique précise est débattue.",
+    "mnemonic": "La voix qui s'appuie et tient, comme un point d'appui (3e ton yǐ)."
+  },
+  "课": {
+    "pinyin": "kè",
+    "tone": 4,
+    "definition": "Cours, leçon",
+    "etymology": "Clé de la parole (讠) + 果 (guǒ, phonétique) : mettre à l'épreuve par la parole, d'où « leçon ».",
+    "mnemonic": "La parole (讠) qui porte ses fruits (果) à chaque leçon (4e ton kè)."
+  },
+  "口": {
+    "pinyin": "kǒu",
+    "tone": 3,
+    "definition": "Bouche ; (classificateur : personnes d'une famille)",
+    "etymology": "Pictogramme d'une bouche ouverte.",
+    "mnemonic": "Un carré ouvert : la bouche grande ouverte, la voix qui pique soudain (3e ton kǒu)."
   }
 };
