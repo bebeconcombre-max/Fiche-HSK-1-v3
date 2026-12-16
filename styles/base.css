@@ -93,11 +93,8 @@ body {
   min-width: 0;
 }
 
-/* Progression (réduite, dans la toolbar) */
+/* Progression (superposée dans le sélecteur de niveau, sidebar) */
 .progress-wrap {
-  width: 68px;
-  height: 12px;
-  align-self: center;
   background: #e2e8f0;
   border-radius: 999px;
   overflow: hidden;
@@ -108,31 +105,19 @@ body {
   width: 0%;
   transition: width 0.3s ease;
 }
-.progress-text {
-  font-size: 0.72rem;
-  font-weight: 600;
-  align-self: center;
-  white-space: nowrap;
-}
 
-/* Sélecteur de niveau (sidebar) : mini barre de progression à côté du niveau */
-.level-select-row {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
+/* Sélecteur de niveau (sidebar) : barre de progression dans le cadre du niveau */
+.level-select {
+  position: relative;
   width: 100%;
 }
 
-.sidebar .level-select-row select.btn {
-  width: auto;
-  flex: 1;
-  min-width: 0;
-}
-
-.progress-wrap.level-progress {
-  width: 44px;
-  height: 10px;
-  flex: none;
+.level-select .progress-wrap {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 3px;
+  height: 4px;
 }
 
 /* Boutons & recherche */
@@ -304,7 +289,7 @@ body:not([data-route="vocab"]):not([data-route="review"]):not([data-route="stori
   }
   .sidebar .search-box { flex: 1 1 150px; }
   .sidebar select.btn { width: auto; }
-  .level-select-row { width: auto; flex: 0 1 auto; }
+  .level-select { width: auto; }
   .sidebar-btn { margin-top: 0; margin-left: auto; }
   .toolbar {
     padding: 0.7rem 0.9rem;
@@ -321,7 +306,7 @@ body:not([data-route="vocab"]):not([data-route="review"]):not([data-route="stori
     box-shadow: none;
     border: none;
   }
-  .toolbar > :not(.progress-wrap):not(.progress-text) { display: none !important; }
+  .toolbar { display: none !important; }
   .vocab-check { display: none !important; }
   .vocab-card { break-inside: avoid; }
   body { background: white; }

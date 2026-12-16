@@ -2,8 +2,6 @@
   'use strict';
   const HSK = (window.HSK = window.HSK || {});
   HSK.i18n = {
-    'app.progressAria': "Progression d'apprentissage",
-    'app.progressPct': '{pct} %',
     'app.confirmReset': 'Réinitialiser toutes vos cases cochées ?',
     'app.emptyDone': '🎉 Bravo ! Tous les mots affichés sont déjà cochés comme connus.',
     'app.export': '💾 Exporter',
