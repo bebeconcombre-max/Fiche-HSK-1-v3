@@ -70,7 +70,7 @@ for (const w of D.words) {
   if (!/^w\d{5}$/.test(w.id || '')) err(`${at} : id invalide`);
   if (ids.has(w.id)) err(`${at} : id dupliqué`);
   ids.set(w.id, w);
-  if (!Number.isInteger(w.level) || w.level < 1 || w.level > 9) err(`${at} : level hors 1..9`);
+  if (!Number.isInteger(w.level) || w.level < 1 || w.level > 10) err(`${at} : level hors 1..10`);
   if (!Number.isInteger(w.ord)) err(`${at} : ord manquant`);
   const k = `${w.level}:${w.ord}`;
   if (ords.has(k)) err(`${at} : ord ${w.ord} dupliqué au niveau ${w.level}`);
