@@ -22,7 +22,7 @@ styles/
 core/
   registry.js                     Espace de noms HSK, registre des modules, helpers, i18n t()
   store.js                        Persistance (hsk_progress_v2, migration hsk1_learned_v1)
-  router.js                       Routes #/vocab, #/stories, #/reference (menu généré)
+  router.js                       Routes #/vocab, #/review, #/stories, #/reference (menu généré)
   ui-modal.js / ui-popover.js     Composants d'interface réutilisables
   app.js                          Bootstrap : i18n, barre de progression, export/import
 i18n/fr.js                        Toutes les chaînes d'interface (français)

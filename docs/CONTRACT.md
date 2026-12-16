@@ -136,7 +136,7 @@ Clé `localStorage` : `hsk_progress_v2`.
 ```js
 { version: 2,
   learned: { "w00001": 1730000000000, … },   // id → date d'apprentissage
-  settings: { statusTab: "all", catFilter: "all",
+  settings: { catFilter: "all",
               hidePinyin: false, hideMeaning: false,
               storyHidePinyin: false, storyHideTranslation: false },
   meta: { createdAt, updatedAt, migratedV1 } }
@@ -160,4 +160,4 @@ Clé `localStorage` : `hsk_progress_v2`.
 - `HSK.vocab.hydrateGroups(groupes, mots)` : renseigne `subgroups[].words`, `range`, `displayTitle`, `displayName`.
 - `HSK.loadScript(url)` : injection `<script>` à la demande (hanzi-writer), promesse mémorisée.
 - `HSK.lib.tones.detectTone(syllabe)` → 1..5 ; `HSK.lib.pinyin` : `colorizeSyllables(word)`, `displayPinyin(word)`, `hanziTones(word)` ; `HSK.lib.tokenizer.tokenize(texte, lexique[, clés])`.
-- Routeur : routes `#/vocab`, `#/stories`, `#/reference` dérivées de `meta.route`/`meta.order` ; route par défaut `#/vocab`.
+- Routeur : routes `#/vocab`, `#/review`, `#/stories`, `#/reference` dérivées de `meta.route`/`meta.order` ; route par défaut `#/vocab`. Un `meta.badgeCount(niveau)` optionnel affiche un compteur dans le menu.

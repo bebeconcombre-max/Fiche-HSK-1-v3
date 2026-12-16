@@ -55,21 +55,7 @@ body {
   gap: 0.25rem;
 }
 
-.tab-group {
-  display: inline-flex;
-  gap: 0.3rem;
-  background: #f1f5f9;
-  padding: 3px;
-  border-radius: 10px;
-  border: 1.5px solid var(--border);
-}
-
-.tab-group .btn {
-  border: none;
-  border-radius: 7px;
-}
-
-.route-menu button,
+.route-menu button {
 .sidebar-btn {
   border: none;
   border-radius: 8px;
@@ -88,6 +74,11 @@ body {
 .route-menu button.active {
   background: var(--primary);
   color: white;
+}
+
+.route-count {
+  font-weight: 500;
+  opacity: 0.75;
 }
 
 .sidebar-btn {
@@ -203,10 +194,10 @@ body.hide-meaning .vocab-meaning:hover, body.hide-meaning .vocab-meaning-en:hove
 body.hide-meaning .story-fr:hover { filter: none; }
 
 /* Contrôles propres au vocabulaire : masqués sur les autres routes */
-body:not([data-route="vocab"]) .vocab-only { display: none !important; }
+body:not([data-route="vocab"]):not([data-route="review"]) .vocab-only { display: none !important; }
 
-/* Boutons de flou pinyin/traduction : visibles sur vocab et histoire uniquement */
-body:not([data-route="vocab"]):not([data-route="stories"]) .blur-toggle { display: none !important; }
+/* Boutons de flou pinyin/traduction : visibles sur vocab, à réviser et histoire uniquement */
+body:not([data-route="vocab"]):not([data-route="review"]):not([data-route="stories"]) .blur-toggle { display: none !important; }
 
 /* Modale Paramètres */
 .settings-modal-backdrop {
