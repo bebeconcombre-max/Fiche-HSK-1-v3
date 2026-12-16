@@ -13,7 +13,8 @@ HSK.setManifest({
           "count": 150,
           "reviewed": true,
           "source": "legacy-hsk2.0-l1"
-        }
+        },
+        { "id": "l1-p02", "file": "words/l1/p02.js", "count": 52, "reviewed": false, "source": "hsk3.0-l1" }
       ],
       "groups": "groups/l1.js",
       "stories": "stories/l1.js"
