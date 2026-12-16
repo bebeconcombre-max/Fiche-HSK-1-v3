@@ -36,6 +36,13 @@
     return Boolean(wrap && wrap.classList.contains('is-active'));
   }
 
+  // Onglets Vocabulaire et À réviser : le filtrage live de features/vocab/index.js reste maître ;
+  // la recherche par overlay ne s'y applique pas.
+  function isVocabTab() {
+    const route = document.body.dataset.route;
+    return route === 'vocab' || route === 'review';
+  }
+
   function closeSearch(opts) {
     const wasActive = isActive();
     const input = HSK.el('searchInput');
@@ -56,6 +63,7 @@
   }
 
   function runSearch(ctx) {
+    if (isVocabTab()) return;
     const input = HSK.el('searchInput');
     const query = input.value.toLowerCase().trim();
     if (!query || isActive()) return;
@@ -107,8 +115,14 @@
         if (e.key === 'Enter' && !isActive()) runSearch(ctx);
       });
       on(btn, 'click', () => {
-        if (isActive()) closeSearch();
-        else runSearch(ctx);
+        if (isActive()) {
+          closeSearch();
+        } else if (isVocabTab()) {
+          input.value = '';
+          input.dispatchEvent(new Event('input'));
+        } else {
+          runSearch(ctx);
+        }
       });
       on(input, 'input', () => {
         if (isActive() && input.value.trim() === '') closeSearch();
