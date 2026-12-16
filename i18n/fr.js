@@ -35,6 +35,12 @@
 
     'vocab.badge': '{range} ({count} mots)',
     'vocab.cardNum': 'N° {n}',
+    'vocab.cat.pronoun': 'Pronoms',
+    'vocab.cat.number': 'Nombres & Classificateurs',
+    'vocab.cat.adverb': 'Adverbes & Mots-outils',
+    'vocab.cat.noun': 'Noms',
+    'vocab.cat.verb': 'Verbes',
+    'vocab.cat.adj': 'Adjectifs',
     'vocab.examplesTitle': "PHRASES D'EXEMPLE ✍️:",
     'vocab.exNum': 'n°{n} :',
     'vocab.charTitle': "Cliquer pour voir le tracé et l'étymologie",

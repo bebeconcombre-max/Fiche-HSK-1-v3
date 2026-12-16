@@ -62,7 +62,7 @@ Les fichiers de `data/` sont de la donnée pure : ils ne font qu'appeler `HSK.ad
 - **Aucune liste de mots** : `HSK.vocab.hydrateGroups` les calcule (mots dont `cat` et `sub` correspondent, triés par `ord`).
 - Calculés, jamais écrits en dur : la numérotation des titres (« 4. Noms… »), les plages (« N° 44 à 105 »), le jeton `{range}` des noms de sous-groupes (→ « (98–105) ») et les plages `{w00026-w00030}` de `logic` (→ « N° 26–30 »).
 - `logic` est du HTML de confiance (`<strong>`, `<code>`).
-- Fichier **facultatif** pour un niveau : sans lui, la vue vocabulaire n'a pas de sections (à gérer à l'ajout du niveau 2).
+- Fichier **facultatif** pour un niveau : sans lui (`ctx.groups(level)` renvoie une liste vide), la vue vocabulaire affiche un **repli par catégorie** : un pseudo-groupe par `cat` présent dans les mots du niveau, ordonnés par plus petit `ord`. Chaque pseudo-groupe a un titre issu de la clé i18n `vocab.cat.<cat>` (repli sur l'id de la catégorie si la clé manque), pas de `logic`, et un seul sous-groupe sans nom contenant ses mots triés par `ord`. La numérotation des titres (« 1. Noms… ») et les plages (« N° x à y ») restent calculées par `HSK.vocab.hydrateGroups` : rien n'est écrit en dur.
 
 ### Histoire (`data/stories/lN.js` → `HSK.addStories(niveau, [ … ])`)
 

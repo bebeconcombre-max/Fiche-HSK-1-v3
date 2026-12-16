@@ -138,8 +138,8 @@
 4. Les features lisent `ctx.words({level})` / `ctx.groups(level)` / `ctx.stories(level)` ;
    `ctx.level` est le niveau courant. Le **sélecteur de niveau** existe (toolbar, construit
    par `core/app.js` depuis `HSK.levels()` = `DATA.manifest.levels` ; choix mémorisé dans
-   `HSK.store` → `settings.level`, défaut = premier niveau du manifeste). **Reste à faire
-   pour le niveau 2** : une vue sans `groups` (fallback par `cat`).
+   `HSK.store` → `settings.level`, défaut = premier niveau du manifeste). **Sans `groups`
+   pour un niveau** : repli automatique par `cat` (pseudo-groupes, cf. `docs/CONTRACT.md` §3).
 5. Compléter l'étymologie des nouveaux caractères dans `data/characters.js`.
 
 ## 5. Recette : ajouter une fonctionnalité (flashcards, quiz, histoires à choix…)

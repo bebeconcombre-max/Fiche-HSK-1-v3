@@ -11,7 +11,13 @@
     const store = ctx.store;
     const words = ctx.words({ level: ctx.level });
     const wordsById = Object.fromEntries(words.map((w) => [w.id, w]));
-    const groups = HSK.vocab.hydrateGroups(ctx.groups(ctx.level), words);
+    const rawGroups = ctx.groups(ctx.level);
+    const groups = rawGroups.length
+      ? HSK.vocab.hydrateGroups(rawGroups, words)
+      : HSK.vocab.hydrateGroups(
+          HSK.vocab.groupsFromCats(words),
+          words.map((w) => Object.assign({}, w, { sub: w.cat + '-all' })),
+        );
     const template = HSK.el('word-card-template');
     const listeners = [];
     const on = (target, type, fn, opts) => {

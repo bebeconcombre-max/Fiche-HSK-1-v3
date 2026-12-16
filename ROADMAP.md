@@ -5,7 +5,7 @@
 
 | # | Idée / étape | Statut | Fichiers principaux | Remarque |
 |---|---|---|---|---|
-| 1 | Sélecteur de niveau + vue sans `groups` (repli par `cat`) | À faire | `core/router.js`, `core/registry.js`, `features/vocab/` | Prérequis pour tout le reste |
+| 1 | Sélecteur de niveau + vue sans `groups` (repli par `cat`) | ✅ | `core/router.js`, `core/registry.js`, `features/vocab/` | Prérequis pour tout le reste |
 | 2 | HSK 3.0 niveau 1 complet (300 mots (liste 3.0) : 144 anciens mots conservés, 6 à relocaliser, 154 à ajouter (ids w00151 à w00304)) | À faire | `data/words/l1/`, `data/manifest.js` | Ids `w00151+`, lots de ~150, `reviewed:false` ; vérifier le `level` des anciens mots |
 | 3 | Flashcards | À faire | nouveau `features/flashcards/` (recette `AGENTS.md` §5) | Nécessite une section « révision » dans `core/store.js` |
 | 4 | Quiz | À faire | nouveau `features/quiz/` | Nécessite le champ `pos` renseigné |
