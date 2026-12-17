@@ -22,6 +22,36 @@
     return lex;
   }
 
+  function buildHelpBox(node, lexicon, keys, t) {
+    const words = new Set();
+    HSK.lib.tokenizer.tokenize(node.zh, lexicon, keys).forEach((tok) => {
+      if (tok.word && tok.info && tok.info.above === true) words.add(tok.word);
+    });
+    if (!words.size) return null;
+
+    const box = document.createElement('div');
+    box.className = 'story-help';
+
+    const title = document.createElement('div');
+    title.className = 'story-help-title';
+    title.textContent = t('story.helpTitle');
+    box.appendChild(title);
+
+    const list = document.createElement('div');
+    list.className = 'story-help-list';
+    words.forEach((word) => {
+      const info = lexicon[word];
+      const item = document.createElement('span');
+      const hanzi = document.createElement('strong');
+      hanzi.textContent = word;
+      item.appendChild(hanzi);
+      item.appendChild(document.createTextNode(' (' + info.py + ') : ' + info.fr));
+      list.appendChild(item);
+    });
+    box.appendChild(list);
+    return box;
+  }
+
   function tokenizeInto(target, text, lexicon, keys) {
     const frag = document.createDocumentFragment();
     HSK.lib.tokenizer.tokenize(text, lexicon, keys).forEach((tok) => {
@@ -79,6 +109,9 @@
           tag.className = 'story-tag';
           tag.textContent = node.tag;
           para.appendChild(tag);
+
+          const help = buildHelpBox(node, lexicon, keys, ctx.t);
+          if (help) para.appendChild(help);
 
           const zh = document.createElement('div');
           zh.className = 'story-zh';

@@ -76,6 +76,31 @@
   transition: filter 0.2s;
 }
 
+/* Fiche d'aide HSK 2 (au-dessus du texte) */
+.story-help {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 0.7rem;
+  color: #1e3a8a;
+  font-size: 0.88rem;
+}
+.story-help-title {
+  color: #1e40af;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.story-help-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+}
+.story-help-list span { white-space: nowrap; }
+.story-help-list strong { font-weight: 700; }
+
 /* Mini-quiz */
 .story-quiz {
   margin: 0 1.4rem 1.4rem;
