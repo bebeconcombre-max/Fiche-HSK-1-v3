@@ -52,6 +52,7 @@
     'story.pinyinBtn': '👂 Pinyin',
     'story.translationBtn': '📖 Traduction',
     'story.quizTitle': '🧩 Mini-Quiz de Compréhension (Survolez les zones floutées pour vérifier)',
+    'story.helpTitle': "📜 Fiche d'aide (Mots HSK 2)",
     'story.aboveLevel': 'HSK 2',
     'story.tag': 'HSK {lvl} — N°{n}',
 
