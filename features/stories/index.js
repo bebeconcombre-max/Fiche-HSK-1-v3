@@ -137,26 +137,6 @@
         });
         section.appendChild(body);
 
-        if (story.quiz && story.quiz.length) {
-          const quiz = document.createElement('div');
-          quiz.className = 'story-quiz';
-          const quizTitle = document.createElement('h3');
-          quizTitle.textContent = ctx.t('story.quizTitle');
-          const ol = document.createElement('ol');
-          story.quiz.forEach((item) => {
-            const li = document.createElement('li');
-            li.appendChild(document.createTextNode(item.q + ' \u2192 '));
-            const ans = document.createElement('span');
-            ans.className = 'story-quiz-ans';
-            ans.textContent = item.a;
-            li.appendChild(ans);
-            ol.appendChild(li);
-          });
-          quiz.appendChild(quizTitle);
-          quiz.appendChild(ol);
-          section.appendChild(quiz);
-        }
-
         fragment.appendChild(section);
       });
 

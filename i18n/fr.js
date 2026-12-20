@@ -51,7 +51,6 @@
     'story.intro': "🎯 <strong>Objectif mémorisation en contexte :</strong> Ce récit court mobilise plus de <strong>{count} mots distincts du HSK 1</strong> dans une progression chronologique naturelle. <br>👆 <strong>Cliquez sur n'importe quel mot ou caractère chinois</strong> dans le texte ci-dessous pour afficher instantanément son <em>pinyin</em> et sa traduction !",
     'story.pinyinBtn': '👂 Pinyin',
     'story.translationBtn': '📖 Traduction',
-    'story.quizTitle': '🧩 Mini-Quiz de Compréhension (Survolez les zones floutées pour vérifier)',
     'story.helpTitle': "📜 Fiche d'aide (Mots HSK 2)",
     'story.aboveLevel': 'HSK 2',
     'story.tag': 'HSK {lvl} — N°{n}',
