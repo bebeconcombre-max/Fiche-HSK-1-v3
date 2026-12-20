@@ -89,11 +89,6 @@
   box-shadow: 0 6px 14px rgba(0,0,0,0.07);
 }
 
-.vocab-card.learned {
-  opacity: 0.55;
-  background: #f8fafc;
-}
-
 .vocab-card-top {
   display: flex;
   justify-content: space-between;
