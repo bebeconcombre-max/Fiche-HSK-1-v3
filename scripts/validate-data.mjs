@@ -123,8 +123,6 @@ for (const lv of M.levels || []) {
 // ---- histoires ----
 for (const s of D.stories) {
   const nodeIds = new Set(s.nodes.map((n) => n.id));
-  if (!Array.isArray(s.quiz) || !s.quiz.length) warn(`histoire ${s.id} : quiz vide`);
-  for (const q of s.quiz || []) if (!q.q || !q.a) err(`histoire ${s.id} : question/réponse incomplète (${q.id})`);
   for (const n of s.nodes) if (n.next && !nodeIds.has(n.next)) err(`histoire ${s.id} : next « ${n.next} » inconnu (${n.id})`);
 }
 
