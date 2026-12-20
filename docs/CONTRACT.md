@@ -20,6 +20,8 @@
 6. `features/<x>/index.js` (enregistrent via `HSK.registry.register`)
 7. `core/app.js` : appelle `HSK.loadLevel(niveau)` puis démarre.
 
+Un script inline, seul ajout placé avant `core/registry.js`, définit `window.HSK_V` ; les URL locales de `index.html` et les chargements locaux via `HSK.loadScript` reçoivent `?v=<cette version>`.
+
 **Les mots, groupes et histoires n'ont aucune balise `<script>`** : `HSK.loadLevel` charge à la demande, via le manifeste, tous les fichiers d'un niveau (`HSK.loadScript`, compatible `file://`). Ajouter un lot de mots = une entrée dans `data/manifest.js`, rien d'autre.
 
 ## 3. Données (`window.DATA`)

@@ -79,8 +79,11 @@
   HSK.loadScript = (url) => {
     if (!scriptPromises[url]) {
       scriptPromises[url] = new Promise((resolve, reject) => {
+        const versionedUrl = !url.startsWith('http') && window.HSK_V
+          ? url + '?v=' + window.HSK_V
+          : url;
         const script = document.createElement('script');
-        script.src = url;
+        script.src = versionedUrl;
         script.async = true;
         script.onload = () => resolve(url);
         script.onerror = () => {
