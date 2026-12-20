@@ -26,6 +26,8 @@
   `hsk1_learned_v1` — ne jamais supprimer cette ancienne clé). hanzi-writer est
   chargé à la demande depuis un CDN, avec repli typographique KaiTi hors ligne.
 
+- Avant de terminer toute demande qui modifie un fichier chargé par le site (JS, CSS, data) : lancer `node scripts/bump-version.mjs` et inclure `index.html` dans le commit.
+
 ## 1. Carte des fichiers — rôle et API exposée
 
 ### Coquille et orchestration
@@ -84,6 +86,7 @@
 | `styles/base.css` (~315 l.) | Structure, sidebar, toolbar, progression (superposée dans le sélecteur de niveau), boutons, modale Paramètres, flou (`.vocab-pinyin/.vocab-meaning*`), responsive (sidebar en bandeau haut ≤768px)/print, masquage `.vocab-only` hors route vocab |
 | `features/*/[feature].css` | Styles de la feature, préfixés par son nom |
 | `scripts/migrate-l1.mjs` | Historique : a généré `data/` du niveau 1 depuis `legacy/`. Refuse d'écraser (`--force`) |
+| `scripts/bump-version.mjs` | Calcule AAAAMMJJ-HHMM et met à jour `window.HSK_V` ainsi que les `?v=` locaux dans `index.html` |
 | `scripts/validate-data.mjs` | Charge le vrai `registry.js` + manifeste ; vérifie schéma, ids, `syl`/`py`, `cat`/`sub`, jetons, notes internes, histoires, couverture caractères |
 | `scripts/renumber-ord.mjs` | Renumérote `ord` par groupe/sous-groupe (contigu 1..N) ; à relancer après tout ajout ou retrait de mots (`--write` pour appliquer) |
 | `legacy/`, `docs/` | Référence figée et contrats — ne jamais modifier le contenu applicatif à partir de `legacy/` |
