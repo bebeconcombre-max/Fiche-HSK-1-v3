@@ -75,7 +75,7 @@ for (const w of D.words) {
   const k = `${w.level}:${w.ord}`;
   if (ords.has(k)) err(`${at} : ord ${w.ord} dupliqué au niveau ${w.level}`);
   ords.add(k);
-  for (const f of ['zh', 'py', 'fr', 'en', 'cat']) if (!w[f]) err(`${at} : champ « ${f} » manquant`);
+  for (const f of ['zh', 'py', 'fr', 'cat']) if (!w[f]) err(`${at} : champ « ${f} » manquant`);
   if (w.zh && !HAN.test(w.zh)) err(`${at} : zh sans caractère chinois`);
   if (/[()（）]/.test(w.zh || '')) err(`${at} : parenthèses dans zh : utiliser le champ alt`);
   checkForm(at, w, 'mot');
@@ -83,7 +83,7 @@ for (const w of D.words) {
   if (w.pos == null) noPos++; else if (!POS.has(w.pos)) err(`${at} : pos « ${w.pos} » inconnu`);
   if (!Array.isArray(w.tags)) err(`${at} : tags doit être un tableau`);
   if (w.hsk3 != null && w.hsk3 !== 0 && w.hsk3 !== 1) err(`${at} : hsk3 « ${w.hsk3} » invalide (0 ou 1 uniquement, facultatif)`);
-  for (const f of ['fr', 'en', 'tip']) {
+  for (const f of ['fr', 'tip']) {
     const v = w[f];
     if (typeof v !== 'string') continue;
     if (f !== 'tip' && HAN.test(outsideParens(v))) err(`${at} : chinois dans « ${f} » : ${v}`);

@@ -230,10 +230,10 @@ body {
 
 /* Mode rappel actif : flou pinyin / traduction (vocabulaire + histoire) */
 body.hide-pinyin .vocab-pinyin, body.hide-pinyin .story-py,
-body.hide-meaning .vocab-meaning, body.hide-meaning .vocab-meaning-en, body.hide-meaning .vocab-tip,
+body.hide-meaning .vocab-meaning, body.hide-meaning .vocab-tip,
 body.hide-meaning .story-fr { filter: blur(5px); user-select: none; cursor: pointer; }
 body.hide-pinyin .vocab-pinyin:hover, body.hide-pinyin .story-py:hover,
-body.hide-meaning .vocab-meaning:hover, body.hide-meaning .vocab-meaning-en:hover, body.hide-meaning .vocab-tip:hover,
+body.hide-meaning .vocab-meaning:hover, body.hide-meaning .vocab-tip:hover,
 body.hide-meaning .story-fr:hover { filter: none; }
 
 /* Contrôles propres au vocabulaire : masqués sur les autres routes */
