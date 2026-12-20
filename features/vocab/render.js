@@ -90,7 +90,7 @@
     card.id = 'card-' + word.id;
     card.dataset.id = word.id;
     card.dataset.search = [
-      word.ord, word.zh, word.alt ? word.alt.zh : '', word.py, word.alt ? word.alt.py : '', word.fr, word.en,
+      word.ord, word.zh, word.alt ? word.alt.zh : '', word.py, word.alt ? word.alt.py : '', word.fr,
       pinyinOf(word), HSK.vocab.deaccent(word.py),
     ].join(' ').toLowerCase();
     card.classList.toggle('learned', isLearned);
@@ -103,7 +103,6 @@
     hanzi.replaceChildren(buildHanziContent(word, ctx));
     card.querySelector('.vocab-pinyin').textContent = pinyinOf(word);
     card.querySelector('.vocab-meaning').textContent = word.fr;
-    card.querySelector('.vocab-meaning-en').textContent = '(' + word.en + ')';
     card.querySelector('.vocab-tip').textContent = ctx.t('vocab.tip', {
       text: HSK.vocab.resolveTokens(word.tip || '', wordsById || {}),
     });

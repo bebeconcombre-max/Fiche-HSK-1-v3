@@ -71,7 +71,7 @@
 | Fichier | Contenu | À lire seulement si… |
 |---|---|---|
 | `data/manifest.js` | Niveaux → `{level, code, chunks[{id,file,count,reviewed,source}], groups, stories}` | On ajoute un lot ou un niveau |
-| `data/words/lN/pNN.js` | 50 à 150 mots/lot, un par ligne : `{id, level, ord, zh, alt?, py, syl[], fr, en, pos, cat, sub, tip, note?, tags, ex[{zh,py,fr}]}` | On modifie ou ajoute un mot (ce lot seulement) |
+| `data/words/lN/pNN.js` | 50 à 150 mots/lot, un par ligne : `{id, level, ord, zh, alt?, py, syl[], fr, pos, cat, sub, tip, note?, tags, ex[{zh,py,fr}]}` | On modifie ou ajoute un mot (ce lot seulement) |
 | `data/groups/lN.js` | Groupes `{id, title, logic (HTML confiance), subgroups[{id, name}]}` ; **sans liste de mots** (les mots portent `cat` + `sub`) | On modifie la structure des catégories |
 | `data/stories/l1.js` | 1 histoire, 4 nœuds linéaires | On modifie l'histoire |
 | `data/characters.js` | 250 caractères `{pinyin, tone, definition, etymology, mnemonic}` | Étymologie/mnémo d'un caractère |

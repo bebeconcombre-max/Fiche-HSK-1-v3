@@ -32,7 +32,7 @@ Les fichiers de `data/` sont de la donnée pure : ils ne font qu'appeler `HSK.ad
 
 ```js
 {"id":"w00098","level":1,"ord":98,"zh":"东西","py":"dōngxi","syl":["dōng","xi"],
- "fr":"chose, objet, truc","en":"thing","pos":null,"cat":"noun","sub":"noun-6",
+ "fr":"chose, objet, truc","pos":null,"cat":"noun","sub":"noun-6",
  "tip":"东 (est) + 西 (ouest) = …","hsk2":1,"hsk3":1,"tags":[],
  "ex":[{"zh":"买东西。","py":"Mǎi dōngxi.","fr":"Faire des achats."}]}
 ```

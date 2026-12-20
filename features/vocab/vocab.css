@@ -133,12 +133,6 @@
   font-weight: 500;
 }
 
-.vocab-meaning-en {
-  font-size: 0.78rem;
-  color: var(--muted);
-  font-style: italic;
-}
-
 .vocab-tip {
   margin-top: 0.55rem;
   padding-top: 0.45rem;
