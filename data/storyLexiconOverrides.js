@@ -331,5 +331,20 @@ window.DATA.storyLexiconOverrides = {
     "py": "Běijīng",
     "fr": "Pékin",
     "tag": "Bonus (hors liste HSK 3.0)"
+  },
+  "杯": {
+    "py": "bēi",
+    "fr": "verre, tasse (classificateur : une tasse de…)",
+    "tag": "Classificateur (HSK 2)"
+  },
+  "厕所": {
+    "py": "cèsuǒ",
+    "fr": "toilettes",
+    "tag": "Nom (HSK 2)"
+  },
+  "得": {
+    "py": "de",
+    "fr": "particule structurale (relie le verbe au complément de degré : 说得对 = parler juste)",
+    "tag": "Particule (HSK 2)"
   }
 };
