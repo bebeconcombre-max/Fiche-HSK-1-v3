@@ -73,8 +73,7 @@ Récit linéaire : chaque nœud a **un seul** successeur.
 ```js
 { id: "l1", title: "« Une journée à Pékin » (北京的一天)",
   nodes: [ { id: "l1s1", tag: "…", zh: "…", py: "…", fr: "…", next: "l1s2" },
-           … { id: "l1s4", …, next: null } ],
-  quiz: [ { id: "l1q1", q: "…", a: "…" } ] }
+           … { id: "l1s4", …, next: null } ] }
 ```
 
 #### Histoire interactive (à choix) — contrat prévu, pas encore implémenté
@@ -95,8 +94,7 @@ Un nœud peut proposer des **choix** au lieu d'un unique `next` :
     { id: "l1-b1s2", …, next: "l1-b1s4" },
     { id: "l1-b1s3", …, next: "l1-b1s4" },
     { id: "l1-b1s4", …, next: null, ending: true }   // fin de l'histoire
-  ],
-  quiz: [ … ] }   // facultatif, inchangé
+  ] }
 ```
 
 | Champ | Règle |

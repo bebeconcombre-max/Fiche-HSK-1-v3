@@ -32,7 +32,7 @@ lib/
   *.test.js + tests.html          Tests exécutables dans le navigateur (double-clic, sans Node)
 features/
   vocab/                          Cartes, recherche, flou, progression
-  stories/                        Histoire cliquable, popover, quiz
+  stories/                        Histoire cliquable, popover
   reference/                      Schémas SVG (tons, espace, syntaxe)
   chars/                          Modale caractère : calligraphie, étymologie, mnémos
 data/                             Données pures — source de vérité, éditées directement, un lot à la fois
