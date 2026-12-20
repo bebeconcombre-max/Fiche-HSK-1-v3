@@ -7,14 +7,19 @@
   function buildLexicon() {
     if (state.lexicon) return state.lexicon;
     const lex = {};
-    (window.DATA.words || [])
-      .filter((w) => w.level === HSK.currentLevel)
-      .forEach((w) => {
-        const zh = w.zh;
-        if (/^[\u4e00-\u9fff]+$/.test(zh) && !lex[zh]) {
-          lex[zh] = { py: w.py, fr: w.fr, tag: HSK.t('story.tag', { lvl: w.level, n: w.ord }), above: false };
-        }
-      });
+    const words = (window.DATA.words || []).filter((w) => w.level === HSK.currentLevel);
+    words.forEach((w) => {
+      const zh = w.zh;
+      if (/^[\u4e00-\u9fff]+$/.test(zh) && !lex[zh]) {
+        lex[zh] = { py: w.py, fr: w.fr, tag: HSK.t('story.tag', { lvl: w.level, n: w.ord }), above: false };
+      }
+    });
+    words.forEach((w) => {
+      const alt = w.alt;
+      if (alt && alt.zh && /^[\u4e00-\u9fff]+$/.test(alt.zh) && !lex[alt.zh]) {
+        lex[alt.zh] = { py: alt.py, fr: w.fr, tag: HSK.t('story.tag', { lvl: w.level, n: w.ord }), above: false };
+      }
+    });
     Object.entries(window.DATA.storyLexiconOverrides || {}).forEach(([zh, info]) => {
       lex[zh] = { py: info.py, fr: info.fr, tag: info.tag, above: String(info.tag).includes('HSK 2') };
     });
